@@ -562,7 +562,6 @@ li > .note-card, li > .note-editor { margin: 6px 0 8px; }
 .notes-tools .btn, .notes-page-tools .btn { margin: 0; font-size: 12px; padding: 5px 14px; }
 .btn.notes-copy { color: var(--accent); border-color: rgba(74, 222, 128, .45); }
 .btn.notes-clear { color: var(--bad); border-color: rgba(248, 113, 113, .4); }
-.btn.notes-clear.armed { color: #1a0505; background: var(--bad); border-color: var(--bad); }
 .notes-page { padding: 14px 16px; margin-bottom: 12px; }
 .notes-page h2 { font-size: 15px; margin: 0 0 8px; display: flex; gap: 8px; align-items: baseline; }
 .notes-page h2 span { font-size: 12px; color: var(--warn); }

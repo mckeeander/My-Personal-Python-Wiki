@@ -88,7 +88,7 @@ function drawFooter() {
   $("#siteFoot").innerHTML = `Examples are run on Python 3.13.<span class="sep">·</span>` +
     `Full reference: <a href="https://docs.python.org/3.13/" target="_blank" rel="noopener">the official Python docs ↗</a>` +
     (built ? `<span class="sep">·</span>Last built ${esc(built)}` : "") +
-    `<span class="notes-link" hidden><span class="sep">·</span><a href="#/notes">your review notes (<b>0</b>)</a></span>`;
+    `<span class="notes-link" hidden><span class="sep">·</span><a href="#/notes">Your review notes</a></span>`;
 }
 
 /* ------------------------------------------------------------ router */
@@ -721,7 +721,7 @@ const Review = {
     if (c) c.textContent = n ? ` · ${n}` : "";
     const foot = $("#siteFoot .notes-link");
     const total = this.total();
-    if (foot) { foot.hidden = !total; foot.querySelector("b").textContent = total; }
+    if (foot) foot.hidden = !total;
   },
 
   // Find the element a saved note belongs to: by its quote first (survives edits above it), then by position.
@@ -875,7 +875,7 @@ function drawNotes() {
     ${crumbs(`<a href="#/">home</a>`, "notes")}
     <h1>Review notes</h1>
     <p class="lead">${ids.length
-      ? `${Review.total()} notes on ${ids.length} page${ids.length === 1 ? "" : "s"}. Copy them and paste them to Claude in one message. They're kept in this browser only.`
+      ? `${Review.total()} note${Review.total() === 1 ? "" : "s"} on ${ids.length} page${ids.length === 1 ? "" : "s"}.`
       : `No notes yet. On any page, press <b>✎ review</b>, then tap a paragraph, heading or example to note a change or a question.`}</p>
     ${ids.length ? `<div class="notes-tools"><button class="btn notes-copy" type="button">copy all</button></div>${body}
       <div class="notes-tools bottom"><button class="btn notes-clear" type="button">clear all</button></div>` : ""}
@@ -887,18 +887,13 @@ function drawNotes() {
     catch { btn.textContent = "couldn't copy"; }
     setTimeout(() => { btn.textContent = label; }, 1600);
   }));
-  // Clear buttons need two presses: the first arms the button, the second (within 4 seconds) deletes.
+  // Clear buttons ask first, in a pop-up with its own OK and Cancel, so a double tap can't delete by accident.
   document.querySelectorAll(".notes-clear").forEach((btn) => btn.addEventListener("click", () => {
     const page = btn.dataset.page;
-    if (!btn.classList.contains("armed")) {
-      const label = btn.textContent;
-      const n = page ? Review.load()[page].length : Review.total();
-      btn.classList.add("armed");
-      btn.textContent = n === 1 ? "tap again to delete it" : `tap again to delete ${page ? "these" : "all"} ${n} notes`;
-      clearTimeout(btn.timer);
-      btn.timer = setTimeout(() => { btn.classList.remove("armed"); btn.textContent = label; }, 4000);
-      return;
-    }
+    const n = page ? Review.load()[page].length : Review.total();
+    const what = n === 1 ? "this note" : `${page ? "these" : "all"} ${n} notes`;
+    const where = page ? ` on ${byId.get(page)?.title ?? "this page"}` : "";
+    if (!confirm(`Delete ${what}${where}? This can't be undone.`)) return;
     if (page) {
       const all = Review.load();
       delete all[page];
