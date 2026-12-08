@@ -5,3 +5,7 @@
 - Target Python 3.13 (what CI runs). Mark newer features with `since:`.
 - Tools are standard-library only; keep it that way. The site has no build step beyond `tools/build.py` and no JS dependencies.
 - Theme colours live in `:root` in `css/site.css`.
+
+## Git
+
+- After every finished round of edits, commit and push to the session branch **and** to `main` (the live site is served from `main`). No need to ask first.
