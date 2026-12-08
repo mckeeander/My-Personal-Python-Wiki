@@ -1,11 +1,11 @@
 [
-  {"id": "keywords",   "title": "Keywords",          "glyph": "def",  "target": 39,  "blurb": "The reserved words Python's grammar is built from: if, for, def, yield and the rest."},
-  {"id": "builtins",   "title": "Built-in Functions", "glyph": "f()",  "target": 71,  "blurb": "Functions that are always available without an import: print, len, zip, sorted..."},
-  {"id": "types",      "title": "Value Types",        "glyph": "int",  "target": 10,  "blurb": "The basic kinds of value: numbers, text, bytes, booleans and None."},
-  {"id": "structures", "title": "Data Structures",    "glyph": "[ ]",  "target": 11,  "blurb": "Containers for many values: list, tuple, dict, set, and their standard-library cousins."},
-  {"id": "operators",  "title": "Operators",          "glyph": "+=",   "target": 8,   "blurb": "Arithmetic, comparison, logical, bitwise, identity, membership, slicing and unpacking."},
-  {"id": "flow",       "title": "Flow & Concepts",    "glyph": "->",   "target": 30,  "blurb": "How programs run: branching, loops, functions, scope, classes, generators and more."},
-  {"id": "errors",     "title": "Errors",             "glyph": "!!",   "target": 70,  "blurb": "Every built-in exception and warning: what raises it and how to fix it."},
-  {"id": "dunders",    "title": "Dunder Methods",     "glyph": "__",   "target": 10,  "blurb": "The double-underscore methods that let your own classes work with Python's syntax."},
-  {"id": "glossary",   "title": "Glossary",           "glyph": "a-z",  "target": 150, "blurb": "Plain-language definitions of the terms everything else is written in."}
+  {"id": "keywords", "title": "Keywords", "glyph": "def", "target": 39, "blurb": "The reserved words Python's grammar is built from: if, for, def, yield and the rest."},
+  {"id": "builtins", "title": "Built-in Functions", "glyph": "f()", "target": 71, "blurb": "Functions that are always available without an import: print, len, zip, sorted..."},
+  {"id": "types", "title": "Value Types", "glyph": "int", "target": 9, "blurb": "The basic kinds of value: numbers, text, bytes, booleans, None and two special constants."},
+  {"id": "structures", "title": "Data Structures", "glyph": "[ ]", "target": 11, "blurb": "Containers for many values: list, tuple, dict, set, and their standard-library cousins."},
+  {"id": "operators", "title": "Operators", "glyph": "+=", "target": 8, "blurb": "Arithmetic, comparison, logical, bitwise, identity, membership, slicing and unpacking."},
+  {"id": "flow", "title": "Flow & Concepts", "glyph": "->", "target": 30, "blurb": "How programs run: branching, loops, functions, scope, classes, generators and more."},
+  {"id": "errors", "title": "Errors", "glyph": "!!", "target": 70, "blurb": "Every built-in exception and warning: what raises it and how to fix it."},
+  {"id": "dunders", "title": "Dunder Methods", "glyph": "__", "target": 10, "blurb": "The double-underscore methods that let your own classes work with Python's syntax."},
+  {"id": "glossary", "title": "Glossary", "glyph": "a-z", "target": 150, "blurb": "Plain-language definitions of the terms everything else is written in."}
 ]

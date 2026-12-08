@@ -4,6 +4,7 @@ summary: An ordered, changeable sequence of items, written with square brackets.
 signature: list(iterable=())
 aliases: [lists]
 related: [tuple, len(), for, IndexError]
+order: 01
 status: draft
 ---
 A list holds items in order. You can add, remove and replace items after it's made, which makes it mutable. Items can be any type, mixed freely.

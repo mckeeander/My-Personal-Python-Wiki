@@ -184,11 +184,14 @@ class RefIndex:
     def __init__(self, entries: list[dict]):
         self.exact: dict[str, dict] = {}
         self.loose: dict[str, dict] = {}
-        for entry in entries:
+        # Glossary entries go last, so [[class]] means the keyword, not the glossary term.
+        for entry in sorted(entries, key=lambda e: e["section"] == "glossary"):
             self.exact[entry["id"].lower()] = entry
             for name in [entry["title"], *entry["aliases"]]:
                 key = name.strip().lower()
                 if key in self.exact and self.exact[key] is not entry:
+                    if entry["section"] == "glossary":
+                        continue  # the glossary page is still reachable from the glossary and hover cards
                     warnings.append(f"{entry['file']}: '{name}' also names {self.exact[key]['file']}; links go to the first")
                     continue
                 self.exact[key] = entry
@@ -279,7 +282,9 @@ class Renderer:
 
     def table(self, lines, i, out) -> int:
         def cells(row: str) -> list[str]:
-            return [c.strip() for c in row.strip().strip("|").split("|")]
+            # split on | but not on \| (an escaped pipe inside a cell)
+            inner = row.strip().removeprefix("|").removesuffix("|")
+            return [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", inner)]
         head = cells(lines[i])
         i += 2
         rows = []

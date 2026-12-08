@@ -2,8 +2,8 @@
 title: if
 summary: Runs a block of code only when a condition is true.
 signature: if condition:
-aliases: [if statement, elif, else]
-related: [match, bool(), truthiness]
+aliases: [if statement]
+related: [elif, else, match, bool(), truthiness]
 status: draft
 ---
 `if` checks a condition. If it is true, the indented block runs. Add `elif` ("else if") for more checks and `else` for everything that's left. Python checks them top to bottom and runs **only the first** branch that matches.
@@ -51,4 +51,4 @@ print(label)
 adult
 ```
 
-> **Note:** `elif` and `else` aren't separate entries here; they only exist as part of an `if` (or a loop, or `try`).
+> **Note:** [[elif]] and [[else]] have their own pages too. `else` also works with loops and `try`.

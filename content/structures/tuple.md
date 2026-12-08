@@ -1,0 +1,82 @@
+---
+title: tuple
+summary: An ordered, unchangeable sequence, written with commas (and usually parentheses).
+aliases: [tuples]
+related: [list, tuple(), namedtuple, hashable]
+order: 02
+status: draft
+---
+A tuple is like a list that can't change after it's made. Use it for a fixed group of values that belong together: a point `(x, y)`, an RGB colour, a database row.
+
+```python
+point = (3, 4)
+rgb = 74, 222, 128
+print(point[0], rgb[-1])
+print(len(rgb), 222 in rgb)
+```
+
+```output
+3 128
+3 True
+```
+
+It's the **commas** that make a tuple; parentheses just group. A one-item tuple needs a trailing comma: `(5,)`.
+
+## Unpacking
+
+Tuples shine at unpacking: assigning each item to its own name in one line.
+
+```python
+name, age = ("Ana", 31)
+print(name, age)
+
+a, b = 1, 2
+a, b = b, a
+print(a, b)
+
+first, *rest = (1, 2, 3, 4)
+print(first, rest)
+```
+
+```output
+Ana 31
+2 1
+1 [2, 3, 4]
+```
+
+`a, b = b, a` swaps two variables without a temporary.
+
+## Only two methods
+
+Because tuples can't change, they only have `count` and `index`.
+
+```python
+t = ("a", "b", "a")
+print(t.count("a"), t.index("b"))
+```
+
+```output
+2 1
+```
+
+## Tuple or list?
+
+| | tuple | list |
+|---|---|---|
+| Can change | no | yes |
+| Hashable (dict key, set item) | yes, if its items are | no |
+| Typical use | fixed record of different things | collection of similar things |
+
+## Gotcha: immutable, but not frozen all the way down
+
+A tuple can't be changed, but a mutable object *inside* it can.
+
+```python
+t = ([1], 2)
+t[0].append(99)
+print(t)
+```
+
+```output
+([1, 99], 2)
+```
