@@ -85,7 +85,7 @@ function render(html, title) {
 // Site footer: how the examples are checked, where the full reference lives, and when the data was built.
 function drawFooter() {
   const built = DATA.built ? new Date(DATA.built + "T12:00:00Z").toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }) : "";
-  $("#siteFoot").innerHTML = `Each example is run on Python 3.13.<span class="sep">·</span>` +
+  $("#siteFoot").innerHTML = `Examples are run on Python 3.13.<span class="sep">·</span>` +
     `Full reference: <a href="https://docs.python.org/3.13/" target="_blank" rel="noopener">the official Python docs ↗</a>` +
     (built ? `<span class="sep">·</span>Last built ${esc(built)}` : "") +
     `<span class="notes-link" hidden><span class="sep">·</span><a href="#/notes">your review notes (<b>0</b>)</a></span>`;
@@ -876,8 +876,8 @@ function drawNotes() {
     <p class="lead">${ids.length
       ? `${Review.total()} notes on ${ids.length} page${ids.length === 1 ? "" : "s"}. Copy them and paste them to Claude in one message. They're kept in this browser only.`
       : `No notes yet. On any page, press <b>✎ review</b>, then tap a paragraph, heading or example to note a change or a question.`}</p>
-    ${ids.length ? `<div class="notes-tools"><button class="btn notes-copy" type="button">copy all</button>
-      <button class="btn notes-clear" type="button">clear all</button></div>${body}` : ""}
+    ${ids.length ? `<div class="notes-tools"><button class="btn notes-copy" type="button">copy all</button></div>${body}
+      <div class="notes-tools bottom"><button class="btn notes-clear" type="button">clear all</button></div>` : ""}
   `, "Review notes");
   $(".notes-copy")?.addEventListener("click", async (ev) => {
     const btn = ev.currentTarget;
@@ -885,8 +885,17 @@ function drawNotes() {
     catch { btn.textContent = "couldn't copy"; }
     setTimeout(() => { btn.textContent = "copy all"; }, 1600);
   });
-  $(".notes-clear")?.addEventListener("click", () => {
-    if (!confirm("Delete all review notes? Copy them first if you haven't.")) return;
+  // Two presses: the first arms the button, the second (within 4 seconds) deletes.
+  $(".notes-clear")?.addEventListener("click", (ev) => {
+    const btn = ev.currentTarget;
+    if (!btn.classList.contains("armed")) {
+      btn.classList.add("armed");
+      const n = Review.total();
+      btn.textContent = n === 1 ? "tap again to delete it" : `tap again to delete all ${n} notes`;
+      clearTimeout(btn.timer);
+      btn.timer = setTimeout(() => { btn.classList.remove("armed"); btn.textContent = "clear all"; }, 4000);
+      return;
+    }
     localStorage.removeItem(Review.KEY);
     drawNotes();
     Review.refreshCounts();

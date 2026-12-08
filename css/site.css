@@ -278,7 +278,10 @@ h1 code { font-weight: 700; letter-spacing: -.5px; }
   font-size: .86em; padding: 1px 6px; border-radius: 5px;
   background: rgba(2, 10, 7, .6); border: 1px solid var(--line-soft); color: var(--str);
 }
-.prose a.ref code { color: var(--accent); border-color: rgba(74, 222, 128, .3); }
+/* If inline code has to wrap, each line gets its own full box instead of a box sliced in half. */
+.prose :not(pre) > code { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* Linked names ("Higher-order functions") are short: keep each on one line. */
+.prose a.ref code { color: var(--accent); border-color: rgba(74, 222, 128, .3); white-space: nowrap; }
 .prose a.gl { color: inherit; text-decoration: underline dotted var(--accent2); text-underline-offset: 3px; }
 .missing { color: var(--muted); border-bottom: 1px dashed var(--muted); cursor: help; }
 
@@ -550,6 +553,8 @@ li > .note-card, li > .note-editor { margin: 6px 0 8px; }
 .review-bar .rb-done { color: var(--accent2); border-color: var(--accent2); }
 
 .notes-tools { display: flex; gap: 8px; margin: 0 0 16px; }
+.notes-tools.bottom { margin: 20px 0 0; }
+.notes-tools .notes-clear.armed { color: #1a0505; background: var(--bad); border-color: var(--bad); }
 .notes-tools .btn { margin: 0; font-size: 12px; padding: 5px 14px; }
 .notes-tools .notes-copy { color: var(--accent); border-color: rgba(74, 222, 128, .45); }
 .notes-tools .notes-clear { color: var(--bad); border-color: rgba(248, 113, 113, .4); }

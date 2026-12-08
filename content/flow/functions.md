@@ -22,9 +22,9 @@ print(area(10, 2))
 20
 ```
 
-Why bother? Functions let you name an idea (`area`), avoid copy-pasting, and test one small piece at a time.
+Functions let you name an idea (`area`), avoid copy-pasting, and test one small piece at a time.
 
-## return vs print
+## `return` vs `print`
 
 `return` hands a value **back to the caller**, who can store it or use it. `print` only shows text. A function with no `return` gives back `None`:
 
@@ -43,7 +43,7 @@ None
 
 A good rule: functions that compute something should `return` it, and let the caller decide whether to print.
 
-## return ends the function
+## `return` ends the function
 
 ```python
 def sign(n):
@@ -92,4 +92,23 @@ print(f(5), list(map(double, [1, 2, 3])))
 
 ## Docstrings
 
-The string right under `def` is the function's [[docstring]]. `help(area)` shows it, and editors show it on hover.
+The string right under `def` is the function's [[docstring]]: a short description of what it does. Python keeps it on the function as `__doc__`, `help(area)` shows it, and editors show it when you hover over the name.
+
+```python
+def area(width, height):
+    """Return the area of a rectangle."""
+    return width * height
+
+print(area.__doc__)
+help(area)
+```
+
+```output
+Return the area of a rectangle.
+Help on function area in module __main__:
+
+area(width, height)
+    Return the area of a rectangle.
+```
+
+A docstring is just a string, so it does nothing when the code runs. It's there for the people (including future you) who use the function.
