@@ -353,30 +353,36 @@ function setupSearch() {
   });
 
   const isOpen = () => document.body.classList.contains("searching");
+  const logo = $(".logo");
+  panel.hidden = false;   // shown and hidden by the "searching" class, so it can fade
+  let tidy = null;
   function open() {
     if (isOpen()) return;
+    // The logo and Cancel fold by animating max-width, so give them their real widths to animate to.
+    clearTimeout(tidy);
+    logo.style.setProperty("--logo-w", `${logo.scrollWidth}px`);
+    cancelBtn.style.setProperty("--cancel-w", `${cancelBtn.scrollWidth}px`);
     document.body.classList.add("searching");
-    panel.hidden = false;
     show();
   }
-  // Close the panel and empty the box. The page underneath stays as it was.
-  function close() {
+  function shut() {
     document.body.classList.remove("searching");
-    panel.hidden = true;
     input.value = "";
     input.blur();
     show();
+    // Once folded back out, drop the measured width, so a later font or screen-size change can't clip the logo.
+    tidy = setTimeout(() => { if (!isOpen()) logo.style.removeProperty("--logo-w"); }, 500);
+  }
+  // Close the panel and empty the box. The page underneath stays as it was.
+  function close() {
+    shut();
     if (history.state?.search != null) history.replaceState(null, "", location.href);
   }
   // Go to a result. First note the search on the current history entry, so Back can reopen it.
   function go(href) {
     if (href === location.hash) { close(); return; }
     history.replaceState({ search: input.value }, "", location.href);
-    document.body.classList.remove("searching");
-    panel.hidden = true;
-    input.value = "";
-    input.blur();
-    show();
+    shut();
     location.hash = href;
   }
   reopenSearch = () => {
@@ -395,7 +401,7 @@ function setupSearch() {
     const q = input.value.trim().toLowerCase().replace(/\(\)$/, "");
     if (!q) {
       hits = [];
-      list.innerHTML = `<li class="empty">Search pages, methods and glossary terms. Typos are fine.</li>`;
+      list.innerHTML = "";
       return;
     }
     let scored = SEARCH.map((e) => [score(e, q), e]).filter(([s]) => s > 0);
