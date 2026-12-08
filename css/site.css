@@ -214,7 +214,7 @@ h1 code { font-weight: 700; letter-spacing: -.5px; }
 .card::before {
   content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
   --sweep: 0deg;
-  background: conic-gradient(from 200deg, var(--accent) 0deg, var(--accent2) var(--sweep), transparent var(--sweep));
+  background: conic-gradient(from 115deg, var(--accent) 0deg, var(--accent2) var(--sweep), transparent var(--sweep));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor; mask-composite: exclude;
   opacity: 0; transition: --sweep .8s cubic-bezier(.4, 0, .2, 1), opacity .3s;
