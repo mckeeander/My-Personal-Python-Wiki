@@ -14,10 +14,10 @@ from math import squareroot
 ```output
 Traceback (most recent call last):
   File "<string>", line 1, in <module>
-ImportError: cannot import name 'squareroot' from 'math' (unknown location)
+ImportError: cannot import name 'squareroot' from 'math' (...)
 ```
 
-The fix here is `from math import sqrt`.
+The part in brackets is where Python found the module; it differs from computer to computer. The fix here is `from math import sqrt`.
 
 ## Circular imports
 
