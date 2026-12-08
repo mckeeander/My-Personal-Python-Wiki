@@ -247,7 +247,7 @@ h1 { font-size: 30px; font-weight: 800; letter-spacing: -1px; line-height: 1.2; 
 .prose li::marker { color: var(--accent); }
 .prose h2 {
   font-size: 18px; margin: 34px 0 12px; padding-top: 6px; letter-spacing: -.3px;
-  display: flex; align-items: center; gap: 10px;
+  display: flex; align-items: baseline; gap: 10px;
 }
 .prose h2::before { content: "##"; color: var(--accent); font-weight: 400; opacity: .7; }
 .prose h3 { font-size: 15px; margin: 24px 0 8px; }
@@ -338,6 +338,12 @@ a.chip:hover { border-color: var(--accent); color: var(--accent); text-decoratio
   box-shadow: 0 14px 34px rgba(0, 0, 0, .55), 0 0 0 4px rgba(45, 212, 191, .07);
   pointer-events: none; animation: fade .15s;
 }
+.hovercard.tappable { pointer-events: auto; }
+.hc-go {
+  display: block; margin-top: 10px; padding: 7px 10px; text-align: center; border-radius: 7px;
+  border: 1px solid var(--accent2); color: var(--accent2); text-decoration: none; font-weight: 600;
+}
+.hc-go:active { background: rgba(45, 212, 191, .15); }
 .hovercard b { display: block; color: var(--accent2); font-size: 13px; margin-bottom: 2px; }
 @keyframes fade { from { opacity: 0; transform: translateY(4px); } }
 

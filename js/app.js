@@ -340,32 +340,65 @@ function setupSearch() {
 }
 
 /* ------------------------------------------------------------ glossary hover cards */
+// Mouse: hovering a link shows its card; clicking goes to the page.
+// Touch: the first tap shows the card (with an "open page" button); tapping the
+// same link again, or the button, goes to the page; tapping elsewhere closes it.
 let hoverTimer = null;
-function setupHovercards() {
+let cardLink = null;      // the link the card is currently showing
+let lastPointer = "mouse";
+
+function cardInfo(link) {
+  const id = link.dataset.id || link.getAttribute("href").slice(2);
+  const e = byId.get(id);
+  if (!e) return null;
+  const a = link.dataset.anchor && (e.anchors || []).find((x) => x.anchor === link.dataset.anchor);
+  return a || e;
+}
+
+function showHovercard(link, withButton) {
+  const info = cardInfo(link);
+  if (!info) return false;
   const card = $("#hovercard");
+  const button = withButton
+    ? `<a class="hc-go" href="${esc(link.getAttribute("href"))}">open page →</a>` : "";
+  card.innerHTML = `<b>${esc(info.title)}</b>${esc(info.summary)}${button}`;
+  card.classList.toggle("tappable", withButton);
+  card.hidden = false;
+  cardLink = link;
+  const r = link.getBoundingClientRect();
+  const w = card.offsetWidth, h = card.offsetHeight;
+  const left = Math.min(Math.max(8, r.left), window.innerWidth - w - 8);
+  const top = r.bottom + h + 12 > window.innerHeight ? r.top - h - 8 : r.bottom + 8;
+  card.style.left = `${left}px`;
+  card.style.top = `${top}px`;
+  return true;
+}
+
+function setupHovercards() {
+  document.addEventListener("pointerdown", (ev) => { lastPointer = ev.pointerType; }, true);
+
   document.addEventListener("mouseover", (ev) => {
+    if (lastPointer !== "mouse") return;
     const link = ev.target.closest("a.gl, a.ref");
     if (!link) return;
-    const id = link.dataset.id || link.getAttribute("href").slice(2);
-    const e = byId.get(id);
-    if (!e) return;
-    const a = link.dataset.anchor && (e.anchors || []).find((x) => x.anchor === link.dataset.anchor);
-    const info = a || e;
     clearTimeout(hoverTimer);
-    hoverTimer = setTimeout(() => {
-      card.innerHTML = `<b>${esc(info.title)}</b>${esc(info.summary)}`;
-      card.hidden = false;
-      const r = link.getBoundingClientRect();
-      const w = card.offsetWidth, h = card.offsetHeight;
-      const left = Math.min(Math.max(8, r.left), window.innerWidth - w - 8);
-      const top = r.bottom + h + 12 > window.innerHeight ? r.top - h - 8 : r.bottom + 8;
-      card.style.left = `${left}px`;
-      card.style.top = `${top}px`;
-    }, 120);
+    hoverTimer = setTimeout(() => showHovercard(link, false), 120);
   });
-  document.addEventListener("mouseout", (ev) => { if (ev.target.closest("a.gl, a.ref")) hideHovercard(); });
+  document.addEventListener("mouseout", (ev) => {
+    if (lastPointer === "mouse" && ev.target.closest("a.gl, a.ref")) hideHovercard();
+  });
+
+  document.addEventListener("click", (ev) => {
+    if (ev.target.closest("#hovercard")) return;          // the "open page" button navigates itself
+    const link = ev.target.closest("a.gl, a.ref");
+    if (link && lastPointer !== "mouse" && link !== cardLink) {
+      if (showHovercard(link, true)) { ev.preventDefault(); return; }
+    }
+    hideHovercard();                                       // second tap on the same link, or a tap elsewhere
+  });
+  window.addEventListener("scroll", () => { if (cardLink && lastPointer !== "mouse") hideHovercard(); }, { passive: true });
 }
-function hideHovercard() { clearTimeout(hoverTimer); $("#hovercard").hidden = true; }
+function hideHovercard() { clearTimeout(hoverTimer); $("#hovercard").hidden = true; cardLink = null; }
 
 /* ------------------------------------------------------------ copy, menu, random, A–Z */
 function setupMisc() {

@@ -1,15 +1,14 @@
 ---
 title: Conditionals
-summary: Choosing what code runs with if, elif, else, conditional expressions and match.
+summary: Choose what code runs with if, elif, else, conditional expressions and match.
 order: 01
 aliases: [branching]
 related: [if, elif, else, match, truthy, comparison]
-status: draft
+status: reviewed
 ---
-A program that always does the same thing isn't very useful. Conditionals let it **choose**.
-
 ```python
 temp = 18
+
 if temp > 25:
     print("hot")
 elif temp > 15:
@@ -22,14 +21,14 @@ else:
 mild
 ```
 
-Python checks each condition from the top and runs the **first** block whose condition is true, then skips the rest. That's why order matters: put the most specific checks first.
+Python checks each condition from the top and runs the **first** block whose condition is true.
 
 ## Conditions don't need to be True or False
 
 `if` accepts any value and asks whether it's [[truthy]]. Empty things, zero and `None` count as false:
 
 ```python
-for value in [0, 7, "", "hi", [], [1], None]:
+for value in [0, 7, "", "hi", [], [4], None]:
     print(repr(value), "->", "yes" if value else "no")
 ```
 
@@ -39,15 +38,15 @@ for value in [0, 7, "", "hi", [], [1], None]:
 '' -> no
 'hi' -> yes
 [] -> no
-[1] -> yes
+[4] -> yes
 None -> no
 ```
 
-So `if items:` is the Pythonic way to say "if the list isn't empty".
+So `if items:` translates to "if the list isn't empty".
 
 ## The one-line version
 
-A *conditional expression* picks between two values. Use it for short choices, not for running code:
+A *conditional expression* picks between two values. Use it for short choices.
 
 ```python
 age = 15
@@ -61,7 +60,7 @@ child
 
 ## Combining conditions
 
-`and`, `or` and `not` join conditions, and comparisons can be chained like in maths:
+`and`, `or` and `not` join conditions, and comparisons can be chained:
 
 ```python
 score = 72
@@ -95,5 +94,5 @@ walking north
 
 ## Common mistakes
 
-- Using `=` (assignment) instead of `==` (comparison) is a [[SyntaxError]] in an `if`.
+- Don't use `=` (assignment) or you'll get a [[SyntaxError]]. Use `==` (comparison) instead.
 - `if x == 1 or 2:` is **always** true, because it means `(x == 1) or 2`. Write `if x in (1, 2):`.
