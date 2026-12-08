@@ -172,6 +172,33 @@ def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
+class RefIndex:
+    """Finds the entry a [[link]] or `related:` item means.
+
+    Exact names win: [[list]] goes to the entry titled `list` (the type) and
+    [[list()]] to the one titled `list()` (the built-in function). Only when
+    nothing matches exactly is "()" ignored, so [[range]] still finds range().
+    [[builtins/list]] (section/slug) always works too.
+    """
+
+    def __init__(self, entries: list[dict]):
+        self.exact: dict[str, dict] = {}
+        self.loose: dict[str, dict] = {}
+        for entry in entries:
+            self.exact[entry["id"].lower()] = entry
+            for name in [entry["title"], *entry["aliases"]]:
+                key = name.strip().lower()
+                if key in self.exact and self.exact[key] is not entry:
+                    warnings.append(f"{entry['file']}: '{name}' also names {self.exact[key]['file']}; links go to the first")
+                    continue
+                self.exact[key] = entry
+            for name in [entry["slug"], entry["title"], *entry["aliases"]]:
+                self.loose.setdefault(norm(name), entry)
+
+    def get(self, ref: str) -> dict | None:
+        return self.exact.get(ref.strip().lower()) or self.loose.get(norm(ref))
+
+
 def norm(ref: str) -> str:
     """How references are compared: case-insensitive, and 'zip()' == 'zip'."""
     return ref.strip().lower().removesuffix("()")
@@ -185,7 +212,7 @@ class Renderer:
     [text](url) and [[wiki links]] (also [[target|shown text]]).
     """
 
-    def __init__(self, entry: dict, index: dict, glossary: list):
+    def __init__(self, entry: dict, index: "RefIndex", glossary: list):
         self.entry = entry
         self.index = index
         self.glossary = glossary
@@ -296,7 +323,7 @@ class Renderer:
         return re.sub(r"\x00(\d+)\x00", lambda m: stash[int(m.group(1))], text)
 
     def wiki_link(self, ref: str, label: str | None) -> str:
-        target = self.index.get(norm(ref))
+        target = self.index.get(ref)
         if target is None:
             want(ref, self.entry)
             return f'<span class="missing" title="not written yet">{html.escape(label or ref)}</span>'
@@ -364,13 +391,7 @@ def build() -> int:
     entries = load_entries(sections)
 
     # Everything a [[link]] or `related:` item may use to point at an entry.
-    index: dict[str, dict] = {}
-    for entry in entries:
-        for key in {norm(entry["slug"]), norm(entry["title"]), *map(norm, entry["aliases"])}:
-            if key in index and index[key] is not entry:
-                warnings.append(f"{entry['file']}: '{key}' also names {index[key]['file']}; links go to the first")
-                continue
-            index[key] = entry
+    index = RefIndex(entries)
 
     # Glossary terms, longest first so "iterable object" wins over "iterable".
     glossary = sorted(
@@ -379,14 +400,14 @@ def build() -> int:
     )
 
     order = {s["id"]: n for n, s in enumerate(sections)}
-    entries.sort(key=lambda e: (order[e["section"]], e["order"] or "~", e["title"].casefold()))
+    entries.sort(key=lambda e: (order[e["section"]], e["order"] or "~", e["title"].casefold().lstrip("_")))
 
     for entry in entries:
         entry["html"] = Renderer(entry, index, glossary).render(entry.pop("_body"))
         entry["signature_html"] = highlight(entry["signature"]) if entry["signature"] else ""
         related = []
         for ref in entry["related"]:
-            target = index.get(norm(ref))
+            target = index.get(ref)
             if target is None:
                 want(ref, entry)
             related.append({"label": target["title"] if target else ref, "id": target["id"] if target else None})

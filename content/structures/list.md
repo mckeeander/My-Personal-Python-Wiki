@@ -2,7 +2,7 @@
 title: list
 summary: An ordered, changeable sequence of items, written with square brackets.
 signature: list(iterable=())
-aliases: [lists, list()]
+aliases: [lists]
 related: [tuple, len(), for, IndexError]
 status: draft
 ---

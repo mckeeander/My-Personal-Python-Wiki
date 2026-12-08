@@ -1,0 +1,50 @@
+---
+title: bytearray()
+summary: Makes a mutable sequence of bytes (whole numbers 0-255) that you can change in place.
+signature: bytearray(source=b'')
+related: [bytes(), memoryview(), list()]
+status: draft
+---
+A `bytearray` is like [[bytes()]], but mutable: you can change, add and remove bytes after it's made. Each item is an integer from 0 to 255.
+
+```python
+data = bytearray(b"hat")
+data[0] = ord("c")
+data.append(ord("s"))
+print(data)
+print(list(data))
+```
+
+```output
+bytearray(b'cats')
+[99, 97, 116, 115]
+```
+
+## Ways to make one
+
+```python
+print(bytearray(3))
+print(bytearray([72, 105]))
+print(bytearray("hé", "utf-8"))
+```
+
+```output
+bytearray(b'\x00\x00\x00')
+bytearray(b'Hi')
+bytearray(b'h\xc3\xa9')
+```
+
+An integer makes that many zero bytes; a list of numbers makes those bytes; a string needs an encoding to say how to turn characters into bytes. `é` takes two bytes in UTF-8.
+
+## Gotcha: items are numbers
+
+Indexing gives an `int`, not a one-letter string. Slicing gives a `bytearray`.
+
+```python
+data = bytearray(b"abc")
+print(data[0], data[0:1])
+```
+
+```output
+97 bytearray(b'a')
+```
