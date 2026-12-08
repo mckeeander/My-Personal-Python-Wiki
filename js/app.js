@@ -42,6 +42,7 @@ async function start() {
   setupSearch();
   setupHovercards();
   setupMisc();
+  setupRunner();
   window.addEventListener("hashchange", route);
   route();
 }
@@ -183,8 +184,8 @@ function errorTree(entries) {
       <ul>${children.map(node).join("")}</ul></details></li>`;
   };
   return `<div class="tree-tools">
-      <button type="button" class="copy" data-tree="open">expand all</button>
-      <button type="button" class="copy" data-tree="close">collapse all</button>
+      <button type="button" class="btn" data-tree="open">expand all</button>
+      <button type="button" class="btn" data-tree="close">collapse all</button>
       <span>Catching a class also catches everything below it.</span>
     </div>
     <ul class="tree panel">${(kids.get("") || []).map(node).join("")}</ul>`;
@@ -449,7 +450,8 @@ function setupMisc() {
   document.addEventListener("click", async (ev) => {
     const copy = ev.target.closest(".copy");
     if (copy) {
-      const code = copy.closest(".code").querySelector("code").innerText;
+      const block = copy.closest(".code");
+      const code = block.querySelector(".code-edit")?.value ?? block.querySelector("code").innerText;
       try { await navigator.clipboard.writeText(code); copy.textContent = "copied"; }
       catch { copy.textContent = "failed"; }
       copy.classList.add("done");
@@ -471,6 +473,192 @@ function setupMisc() {
   $("#refreshBtn").addEventListener("click", () => {
     $("#refreshBtn").classList.add("spin");
     setTimeout(() => location.replace(location.pathname + "?v=" + Date.now() + location.hash), 250);
+  });
+}
+
+/* ------------------------------------------------------------ run and edit examples in the browser */
+// Python runs in js/runner-worker.js (Pyodide). It's downloaded the first time you press run.
+const Runner = {
+  worker: null, ready: null, isReady: false, current: null, queue: Promise.resolve(), nextId: 0,
+
+  start() {
+    this.isReady = false;
+    this.worker = new Worker("js/runner-worker.js");
+    this.ready = new Promise((resolve, reject) => {
+      this.worker.onmessage = ({ data }) => {
+        if (data.type === "ready") { this.isReady = true; resolve(); }
+        else if (data.type === "failed") reject(new Error(data.message));
+        else if (data.type === "result" && this.current?.id === data.id) this.finish(data);
+      };
+      this.worker.onerror = (ev) => { ev.preventDefault(); reject(new Error(ev.message || "the Python download failed")); };
+    });
+  },
+
+  finish(result) {
+    const job = this.current;
+    this.current = null;
+    clearTimeout(job.timer);
+    job.resolve(result);
+  },
+
+  // Throw the worker away (the only way to halt an endless loop); the next run starts a new one.
+  stop(stopped) {
+    if (this.current) this.finish({ stopped });
+    this.worker?.terminate();
+    this.worker = null;
+  },
+
+  // One run at a time: a second press waits for the first to finish.
+  run(code) {
+    const job = this.queue.then(() => this.runNow(code));
+    this.queue = job.catch(() => {});
+    return job;
+  },
+
+  async runNow(code) {
+    if (!this.worker) this.start();
+    try { await this.ready; }
+    catch (err) { this.stop(); return { loadError: err.message }; }
+    return new Promise((resolve) => {
+      const id = ++this.nextId;
+      this.current = { id, resolve, timer: setTimeout(() => this.stop("timeout"), 15000) };
+      this.worker.postMessage({ id, code });
+    });
+  },
+};
+
+// The parts of a traceback worth showing: the lines about your code, not Pyodide's own.
+function errorLines(err) {
+  const lines = err.message.trimEnd().split("\n");
+  if (err.type === "SystemExit") {   // sys.exit("message") prints the message; sys.exit() / sys.exit(0) print nothing
+    const msg = lines.at(-1).replace(/^SystemExit:?\s*/, "");
+    return msg && !/^-?\d+$/.test(msg) ? [msg] : [];
+  }
+  if (err.message.includes("Cannot stack switch")) {   // asyncio needs a browser feature (JSPI) some browsers lack
+    return ["This browser can't run asyncio examples yet. Try Chrome or Edge, or run it on your computer."];
+  }
+  const at = lines.findIndex((l) => l.includes('File "<exec>"'));
+  return at >= 0 ? ["Traceback (most recent call last):", ...lines.slice(at)] : [lines.at(-1)];
+}
+
+// The same comparison tools/check_examples.py makes: skip traceback lines, "..." matches anything.
+function comparable(text) {
+  const keep = text.split("\n").filter((l) => !/^(Traceback \(most recent call last\)| |\t)/.test(l)).map((l) => l.trimEnd());
+  while (keep.length && !keep.at(-1)) keep.pop();
+  return keep;
+}
+function sameOutput(expected, actual) {
+  // Error numbers like [Errno 2] differ between operating systems (the browser's Python says 44), so ignore them.
+  const errno = (t) => t.replace(/\[Errno \d+\]/g, "[Errno N]");
+  const want = comparable(errno(expected)), got = comparable(errno(actual));
+  return want.length === got.length && want.every((w, i) =>
+    new RegExp("^" + w.split("...").map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(".*") + "$", "s").test(got[i]));
+}
+
+function runPanel(block) {
+  const expected = block.nextElementSibling?.classList.contains("output") ? block.nextElementSibling : null;
+  const after = expected || block;
+  let panel = after.nextElementSibling;
+  if (!panel?.classList.contains("run-out")) {
+    panel = document.createElement("div");
+    panel.className = "run-out";
+    panel.innerHTML = `<div class="code-head"><span>your run</span><span class="run-status"></span>
+      <button class="btn run-close" type="button" aria-label="Close your run">close</button></div><pre></pre>`;
+    after.after(panel);
+  }
+  return { panel, expected };
+}
+
+function setStatus(panel, text, kind = "") {
+  const el = panel.querySelector(".run-status");
+  el.textContent = text;
+  el.className = "run-status" + (kind ? " " + kind : "");
+}
+
+async function runBlock(block) {
+  const btn = block.querySelector(".run-btn");
+  if (btn.classList.contains("running")) { Runner.stop("stopped"); return; }
+  const code = block.querySelector(".code-edit")?.value ?? block.querySelector("code").innerText;
+  const { panel, expected } = runPanel(block);
+  const pre = panel.querySelector("pre");
+  pre.innerHTML = Runner.isReady ? "" : `<span class="note">Downloading Python (about 10 MB, only the first time)…</span>`;
+  setStatus(panel, Runner.isReady ? "running…" : "loading…");
+  btn.classList.add("running");
+  btn.textContent = "stop";
+
+  const result = await Runner.run(code);
+  btn.classList.remove("running");
+  btn.textContent = "run";
+
+  if (result.loadError) {
+    pre.innerHTML = `<span class="err">Couldn't load Python: ${esc(result.loadError)}. Check your connection and press run again.</span>`;
+    setStatus(panel, "");
+    return;
+  }
+  if (result.stopped) {
+    pre.innerHTML = result.stopped === "timeout"
+      ? `<span class="err">Stopped after 15 seconds. Is there a loop that never ends?</span>`
+      : `<span class="note">Stopped.</span>`;
+    setStatus(panel, "");
+    return;
+  }
+  const errLines = result.error ? errorLines(result.error) : [];
+  const shown = result.chunks.map(([text, isErr]) => isErr ? `<span class="err">${esc(text)}</span>` : esc(text)).join("") +
+    (errLines.length ? `<span class="err">${esc(errLines.join("\n"))}</span>` : "");
+  pre.innerHTML = shown || `<span class="note">(nothing printed)</span>`;
+
+  // Like the checker: what was printed, plus the error's last line if it crashed.
+  const printed = result.chunks.filter(([, isErr]) => !isErr).map(([text]) => text).join("") + (errLines.at(-1) ?? "");
+  if (!expected) setStatus(panel, result.error ? "error" : "done", result.error ? "differs" : "");
+  else if (sameOutput(expected.querySelector("pre").textContent, printed)) setStatus(panel, "✓ matches", "ok");
+  else setStatus(panel, "differs from the output", "differs");
+}
+
+function toggleEdit(block) {
+  const btn = block.querySelector(".edit-btn");
+  const pre = block.querySelector("pre");
+  let box = block.querySelector(".code-edit");
+  if (box) {   // "reset": throw the edits away and show the original again
+    box.remove();
+    pre.hidden = false;
+    btn.textContent = "edit";
+    return;
+  }
+  box = document.createElement("textarea");
+  box.className = "code-edit";
+  box.spellcheck = false;
+  box.setAttribute("autocapitalize", "off");
+  box.setAttribute("autocorrect", "off");
+  box.setAttribute("wrap", "off");
+  box.setAttribute("aria-label", "Edit this example");
+  box.value = pre.querySelector("code").innerText.replace(/\n$/, "");
+  pre.hidden = true;
+  pre.after(box);
+  const fit = () => { box.style.height = "auto"; box.style.height = box.scrollHeight + "px"; };
+  box.addEventListener("input", fit);
+  box.addEventListener("keydown", (ev) => {
+    if (ev.key === "Tab" && !ev.shiftKey) {   // indent instead of leaving the box
+      ev.preventDefault();
+      box.setRangeText("    ", box.selectionStart, box.selectionEnd, "end");
+      fit();
+    } else if (ev.key === "Enter" && (ev.metaKey || ev.ctrlKey)) {
+      ev.preventDefault();
+      runBlock(block);
+    }
+  });
+  fit();
+  box.focus({ preventScroll: true });
+  btn.textContent = "reset";
+}
+
+function setupRunner() {
+  document.addEventListener("click", (ev) => {
+    const run = ev.target.closest(".run-btn");
+    if (run) return void runBlock(run.closest(".code"));
+    const edit = ev.target.closest(".edit-btn");
+    if (edit) return void toggleEdit(edit.closest(".code"));
+    const close = ev.target.closest(".run-close");
+    if (close) close.closest(".run-out").remove();
   });
 }
 

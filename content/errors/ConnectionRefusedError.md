@@ -7,7 +7,7 @@ status: draft
 ---
 The other machine answered, but said no: there's no server running on that port.
 
-```python
+```python nobrowser
 import socket
 s = socket.socket()
 s.connect(("127.0.0.1", 1))

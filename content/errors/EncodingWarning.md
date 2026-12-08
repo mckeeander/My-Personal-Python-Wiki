@@ -15,7 +15,7 @@ $ python3 -X warn_default_encoding script.py
 script.py:1: EncodingWarning: 'encoding' argument not specified
 ```
 
-```python
+```python nobrowser
 import subprocess, sys
 code = "open('x.txt', 'w').close()"
 result = subprocess.run([sys.executable, "-X", "warn_default_encoding", "-c", code],

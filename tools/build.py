@@ -332,9 +332,15 @@ class Renderer:
 
     def code_block(self, lang: str, code: str, flags: list[str]) -> str:
         if lang in ("python", "py"):
-            note = '<span class="tag">not run by the checker</span>' if "norun" in flags else ""
-            return (f'<div class="code"><div class="code-head"><span>python</span>{note}'
-                    f'<button class="copy" type="button">copy</button></div>'
+            if "norun" in flags:  # can't run unattended (input(), command-line arguments...)
+                extra = '<span class="tag">not run by the checker</span>'
+            elif "nobrowser" in flags:  # checked, but needs something a browser lacks (processes, sockets...)
+                extra = '<span class="tag quiet">runs on a computer, not in the browser</span>'
+            else:                 # js/app.js runs these in the browser
+                extra = ('<button class="btn run-btn" type="button">run</button>'
+                         '<button class="btn edit-btn" type="button">edit</button>')
+            return (f'<div class="code"><div class="code-head"><span>python</span>{extra}'
+                    f'<button class="btn copy" type="button">copy</button></div>'
                     f"<pre><code>{highlight(code)}</code></pre></div>")
         if lang == "output":
             return (f'<div class="output"><div class="code-head"><span>output</span></div>'

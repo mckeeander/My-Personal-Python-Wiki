@@ -17,7 +17,7 @@ False
 b'hi'
 ```
 
-```python
+```python nobrowser
 import subprocess, sys
 result = subprocess.run([sys.executable, "-b", "-c", "b'hi' == 'hi'"],
                         capture_output=True, text=True)

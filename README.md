@@ -75,6 +75,8 @@ A heading like `### str.split()` (type, dot, name) becomes its own target: searc
 - For errors, end the output with the error line (`KeyError: 'x'`). The `Traceback` line and indented lines are skipped when comparing.
 - `...` inside an output line matches anything, e.g. `<zip object at 0x...>`.
 - Write ```` ```python norun ```` for code that can't run unattended (`input()`, files, network).
+- Write ```` ```python nobrowser ```` for code the checker runs but the in-browser runner can't (it starts processes, opens network connections, or needs a 64-bit computer).
+- On the site, every runnable example has **run** and **edit** buttons. They run real Python 3.13 in the browser ([Pyodide](https://pyodide.org), downloaded on the first run) and say whether your run matches the shown output.
 
 ## My learning workflow
 

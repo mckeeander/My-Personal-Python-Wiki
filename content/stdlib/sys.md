@@ -143,3 +143,5 @@ print(sys.platform in {"linux", "darwin", "win32"})
 ```output
 True
 ```
+
+Press **run** on this one and you'll get `False`: the Python running in your browser reports `"emscripten"`, the platform for code compiled to WebAssembly.

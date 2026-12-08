@@ -7,7 +7,7 @@ status: draft
 ---
 When the computer can't provide enough memory for something, Python raises `MemoryError`. Asking for something absurdly big triggers it straight away:
 
-```python
+```python nobrowser
 try:
     huge = [0] * (10 ** 15)
 except MemoryError:

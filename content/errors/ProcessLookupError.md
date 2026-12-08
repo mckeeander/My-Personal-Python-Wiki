@@ -5,7 +5,7 @@ parent: OSError
 related: [ChildProcessError, OSError]
 status: draft
 ---
-```python
+```python nobrowser
 import os
 os.kill(2_000_000_000, 0)
 ```

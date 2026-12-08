@@ -298,11 +298,18 @@ h1 code { font-weight: 700; letter-spacing: -.5px; }
   border-bottom: 1px solid var(--line);
 }
 .code-head .tag { color: var(--warn); opacity: .8; }
-.copy {
+.code-head .tag.quiet { color: var(--muted); }
+.btn {
   margin-left: auto; font-size: 11px; padding: 2px 10px; border-radius: 6px;
   background: transparent; border: 1px solid var(--line); color: var(--muted);
 }
-.copy.done { color: var(--good); border-color: var(--good); }
+.btn.done { color: var(--good); border-color: var(--good); }
+/* run · edit · copy sit together on the right of the code bar */
+.code-head .btn + .btn { margin-left: -4px; }
+.run-btn { color: var(--accent); border-color: rgba(74, 222, 128, .45); }
+.run-btn::before { content: "▶ "; font-size: 9px; }
+.run-btn.running { color: var(--warn); border-color: rgba(251, 191, 36, .5); }
+.run-btn.running::before { content: "■ "; }
 pre { margin: 0; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.6; tab-size: 4; }
 .code.plain pre { color: var(--text); }
 .code + .output { margin-top: -17px; border-top-left-radius: 0; border-top-right-radius: 0; }
@@ -311,6 +318,29 @@ pre { margin: 0; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-hei
 .output .code-head { background: none; border-bottom: 1px dashed var(--line-soft); }
 .output .code-head span::before { content: "▸ "; color: var(--accent); }
 .output pre { color: #b7e4cc; }
+
+/* ------------------------------------------------------------ running examples in the browser */
+/* Editing: a plain text box over the code, in the same font and spacing. */
+.code-edit {
+  display: block; width: 100%; margin: 0; padding: 12px 14px; border: none; outline: none; resize: none;
+  background: rgba(45, 212, 191, .04); color: var(--text);
+  font: 13px/1.6 var(--mono); tab-size: 4; white-space: pre; overflow-x: auto;
+  box-shadow: inset 2px 0 0 var(--accent2);
+}
+@media (hover: none) { .code-edit { font-size: 16px; } }  /* 16px: smaller text makes iPhones zoom in on tap */
+/* Your run: joins on below the example (and its expected output). */
+.run-out { margin: 0 0 16px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: rgba(1, 6, 4, .85); }
+.code + .run-out, .output + .run-out { margin-top: -17px; border-top-left-radius: 0; border-top-right-radius: 0; }
+.code:has(+ .run-out), .output:has(+ .run-out) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.run-out .code-head { background: rgba(45, 212, 191, .06); border-bottom: 1px dashed var(--line-soft); }
+.run-out .code-head > span:first-child::before { content: "▶ "; color: var(--accent2); font-size: 9px; }
+.run-out .code-head > span { white-space: nowrap; }
+.run-status { color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+.run-status.ok { color: var(--good); }
+.run-status.differs { color: var(--warn); }
+.run-out pre { color: var(--text); min-height: 1.6em; }
+.run-out .err { color: var(--bad); }
+.run-out .note { color: var(--muted); font-style: italic; }
 
 .t-kw { color: var(--kw); }
 .t-str { color: var(--str); }
@@ -390,7 +420,7 @@ tr:last-child td { border-bottom: 0; }
   .az a:hover { border-color: var(--accent); text-decoration: none; }
   .gloss-row:hover { border-left-color: var(--accent); }
   .prose a.gl:hover { color: var(--accent2); }
-  .copy:hover { color: var(--accent); border-color: var(--accent); }
+  .btn:hover { color: var(--accent); border-color: var(--accent); }
   tbody tr:hover td { background: rgba(15, 46, 34, .4); }
   a.chip:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
   .entry-foot a:hover { color: var(--accent); }
@@ -409,7 +439,7 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
   .az a:active { border-color: var(--accent); text-decoration: none; }
   .gloss-row:active { border-left-color: var(--accent); }
   .prose a.gl:active { color: var(--accent2); }
-  .copy:active { color: var(--accent); border-color: var(--accent); }
+  .btn:active { color: var(--accent); border-color: var(--accent); }
   a.chip:active { border-color: var(--accent); color: var(--accent); text-decoration: none; }
   .entry-foot a:active { color: var(--accent); }
   .pager a:active { text-decoration: none; border-color: var(--accent2); }
@@ -452,7 +482,7 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 
 /* ------------------------------------------------------------ error family tree */
 .tree-tools { display: flex; align-items: center; gap: 8px; margin: 18px 0 10px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
-.tree-tools .copy { margin: 0; }
+.tree-tools .btn { margin: 0; }
 .tree, .tree ul { list-style: none; margin: 0; }
 .tree { padding: 14px 16px; }
 .tree ul { padding-left: 22px; border-left: 1px dashed var(--line); margin-left: 7px; }

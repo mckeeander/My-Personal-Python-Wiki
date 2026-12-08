@@ -5,7 +5,7 @@ parent: OSError
 related: [ProcessLookupError, OSError]
 status: draft
 ---
-```python
+```python nobrowser
 import os
 os.waitpid(-1, 0)
 ```
