@@ -213,7 +213,6 @@ function drawGlossary() {
   render(`
     ${crumbs(`<a href="#/">home</a>`, "glossary")}
     <h1>${esc(s.title)}</h1>
-    <p class="lead">${esc(s.blurb)} Terms are underlined wherever they appear in an entry; tap or hover one for its definition.</p>
     <div class="az">${az}</div>
     ${body || emptyState("glossary")}
   `, "Glossary");

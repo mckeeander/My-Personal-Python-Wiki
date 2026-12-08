@@ -36,11 +36,12 @@ html { scroll-padding-top: calc(var(--topbar) + 16px); }
 html, body { margin: 0; }
 body {
   min-height: 100vh;
+  /* Fine grain (an SVG noise tile) over soft green glows. */
   background:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(74, 222, 128, .16), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 100% 30%, rgba(45, 212, 191, .07), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 0% 90%, rgba(74, 222, 128, .05), transparent 70%),
-    linear-gradient(rgba(27, 74, 54, .16) 1px, transparent 1px) 0 0 / 100% 28px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 1  0 0 0 0 .7  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 90% 45% at 15% -5%, rgba(74, 222, 128, .22), transparent 70%),
+    radial-gradient(ellipse 70% 45% at 100% 45%, rgba(45, 212, 191, .12), transparent 70%),
+    radial-gradient(ellipse 80% 50% at 0% 100%, rgba(74, 222, 128, .10), transparent 70%),
     var(--bg);
   background-attachment: fixed;
   color: var(--text);
@@ -82,8 +83,8 @@ code, kbd, pre { font-family: var(--mono); }
   transition: transform .15s, border-color .15s;
 }
 .icon:active { transform: scale(.92); }
-#refreshBtn span { display: inline-block; font-size: 22px; line-height: 1; position: relative; top: -2px; }
-#refreshBtn.spin span { animation: spin .6s ease; }
+#refreshBtn svg { width: 20px; height: 20px; display: block; }
+#refreshBtn.spin svg { animation: spin .6s ease; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .search { position: relative; flex: 1; max-width: 520px; margin-left: auto; }
@@ -157,13 +158,15 @@ h1 code { font-weight: 700; letter-spacing: -.5px; }
 .bar .b-mastered { background: var(--good); }
 .bar .b-reviewed { background: var(--accent2); }
 .bar .b-draft { background: rgba(251, 191, 36, .7); }
-/* One cell per planned entry: thin dark gaps drawn over the bar every 1/n of its width. */
+/* One cell per planned entry, marked by short notches. A notch is a see-through dark tint, so it's a
+   darker shade of whatever it sits on (yellow on yellow, teal on teal). The overlay runs one notch-width
+   past the right edge, so the last notch is cut off and the bar's rounded end always shows. */
+.bar.ticks { --gap: 1.5px; position: relative; height: 8px; border-radius: 3px; background: rgba(74, 222, 128, .07); }
 .bar.ticks::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: repeating-linear-gradient(90deg, transparent 0, transparent calc(100% / var(--n) - 1.5px),
-    rgba(10, 34, 25, .95) calc(100% / var(--n) - 1.5px), rgba(10, 34, 25, .95) calc(100% / var(--n)));
+  content: ""; position: absolute; left: 0; right: calc(-1 * var(--gap)); top: 25%; bottom: 25%; pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0, transparent calc(100% / var(--n) - var(--gap)),
+    rgba(0, 0, 0, .38) calc(100% / var(--n) - var(--gap)), rgba(0, 0, 0, .38) calc(100% / var(--n)));
 }
-.bar.ticks { position: relative; height: 8px; border-radius: 2px; background: rgba(74, 222, 128, .07); }
 
 /* ------------------------------------------------------------ home */
 .hero { padding: 26px 26px 22px; margin-bottom: 22px; position: relative; overflow: hidden; }
@@ -213,7 +216,7 @@ h1 code { font-weight: 700; letter-spacing: -.5px; }
 .empty-state { padding: 28px; text-align: center; color: var(--muted); }
 .empty-state code { color: var(--accent); }
 
-.az { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 18px; }
+.az { display: flex; flex-wrap: wrap; gap: 4px; margin: 16px 0 18px; }
 .az a, .az span { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 7px; font-size: 12px; border: 1px solid var(--line-soft); }
 .az a { color: var(--text); background: var(--panel); }
 .az span { color: var(--line); }
@@ -385,7 +388,7 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
   .search-key, .section-head .kbd-hint { display: none; }
 }
 @media (max-width: 560px) {
-  .topbar { gap: 10px; padding: 0 12px; }
+  .topbar { gap: 10px; padding: 0 16px; }  /* same 16px as the page content below */
   .logo .prompt, .logo .caret { display: none; }
   .logo { font-size: 17px; margin-right: 6px; }
   h1, .hero h1 { font-size: 24px; }
