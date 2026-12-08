@@ -103,17 +103,31 @@ code, kbd, pre { font-family: var(--mono); }
   outline: none; transition: border-color .15s, box-shadow .15s;
 }
 .search input::placeholder { color: var(--muted); opacity: .8; }
-/* Searching: a green-to-teal ring draws itself around the box from the bottom-right corner (the same
-   sweep as the home page cards), and a soft glow fades in. Closing runs it backwards. */
-.search::before {
-  content: ""; position: absolute; inset: 0; border-radius: 10px; padding: 1.5px; pointer-events: none;
-  --sweep: 0deg;
-  background: conic-gradient(from 96deg, var(--accent) 0deg, var(--accent2) var(--sweep), transparent var(--sweep));
+/* The drawn ring, used by the search box and the home page cards: a green-to-teal border that draws
+   itself around from the bottom-right corner, and unwinds the same way.
+   It's a conic gradient (colour by angle around the centre) on a layer whose middle is masked out, so
+   only a 1.5px ring shows. Two animated angles move it:
+     --len  how much of the ring is drawn: 0 at rest, 360deg when closed into a full loop
+     --tail where the drawn part starts: it creeps forward a little while the head races round, so the
+            start follows the drawing until the head catches it
+   Along the drawn part the colour goes green, teal, green, so when the ends meet there's no seam, and
+   both ends fade softly (--f) while drawing, shrinking to a hard 0 as the loop closes.
+   Browsers without @property skip the animation and just show or hide the ring. */
+@property --len { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --tail { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.search::before, .card::before {
+  content: ""; position: absolute; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  --len: 0deg; --tail: 0deg;
+  --f: min(16deg, calc(var(--len) / 4), calc((360deg - var(--len)) / 4));
+  background: conic-gradient(from calc(var(--from) + var(--tail)),
+    transparent 0deg, var(--accent) var(--f), var(--accent2) calc(var(--len) / 2),
+    var(--accent) calc(var(--len) - var(--f)), transparent var(--len));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor; mask-composite: exclude;
-  opacity: 0; transition: --sweep .7s var(--ease), opacity .3s;
+  transition: --len .9s cubic-bezier(.4, 0, .2, 1), --tail .9s cubic-bezier(.4, 0, .2, 1);
 }
-body.searching .search::before { opacity: 1; --sweep: 360deg; }
+.search::before { inset: 0; border-radius: 10px; --from: 96deg; }   /* 96deg: the box's bottom-right corner */
+body.searching .search::before { --len: 360deg; --tail: 110deg; }
 body.searching .search input { background: #020a07; box-shadow: 0 0 0 3px rgba(45, 212, 191, .1); }
 .search input::-webkit-search-cancel-button { display: none; }
 .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; color: var(--accent); pointer-events: none; }
@@ -257,19 +271,9 @@ h1 code { font-weight: 700; letter-spacing: -.5px; }
   box-shadow: 0 8px 22px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(160, 255, 210, .08);
   transition: box-shadow .5s;
 }
-/* The hover / press border: the search box's green-to-teal gradient, drawn on a layer over the card's
-   own border. On hover it draws itself around the card like a ring (a conic gradient whose visible arc,
-   --sweep, grows from 0 to 360deg) and unwinds when you leave. The mask cuts the middle out so only a
-   1.5px ring shows. Browsers without @property just show it without the sweep. */
-@property --sweep { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.card::before {
-  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
-  --sweep: 0deg;
-  background: conic-gradient(from 115deg, var(--accent) 0deg, var(--accent2) var(--sweep), transparent var(--sweep));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor; mask-composite: exclude;
-  opacity: 0; transition: --sweep .8s cubic-bezier(.4, 0, .2, 1), opacity .3s;
-}
+/* The hover / press border: the drawn ring (see .search::before), over the card's own border.
+   Hover or press draws it; leaving or letting go unwinds it. 115deg: the card's bottom-right corner. */
+.card::before { inset: -1px; --from: 115deg; }
 .card .c-top { display: flex; align-items: center; gap: 10px; }
 .card .c-glyph {
   font-size: 12px; font-weight: 800; color: var(--kw);
@@ -475,7 +479,7 @@ tr:last-child td { border-bottom: 0; }
   .results li a:hover { background: var(--panel2); text-decoration: none; }
   .crumbs a:hover { color: var(--accent); }
   .card:hover { text-decoration: none; box-shadow: 0 14px 32px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(160, 255, 210, .1); }
-  .card:hover::before { opacity: 1; --sweep: 360deg; }
+  .card:hover::before { --len: 360deg; --tail: 110deg; }
   .entry-row:hover { text-decoration: none; border-color: var(--accent2); transform: translateX(3px); }
   .az a:hover { border-color: var(--accent); text-decoration: none; }
   .gloss-row:hover { border-left-color: var(--accent); }
@@ -494,7 +498,7 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
   .results li a:active { background: var(--panel2); text-decoration: none; }
   .crumbs a:active { color: var(--accent); }
   .card:active { text-decoration: none; box-shadow: 0 14px 32px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(160, 255, 210, .1); }
-  .card:active::before { opacity: 1; --sweep: 360deg; }
+  .card:active::before { --len: 360deg; --tail: 110deg; }
   .entry-row:active { text-decoration: none; border-color: var(--accent2); transform: translateX(3px); }
   .az a:active { border-color: var(--accent); text-decoration: none; }
   .gloss-row:active { border-left-color: var(--accent); }
