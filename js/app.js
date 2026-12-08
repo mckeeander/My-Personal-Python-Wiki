@@ -352,7 +352,8 @@ function cardInfo(link) {
   const e = byId.get(id);
   if (!e) return null;
   const a = link.dataset.anchor && (e.anchors || []).find((x) => x.anchor === link.dataset.anchor);
-  return a || e;
+  const section = DATA.sections.find((s) => s.id === e.section);
+  return { ...(a || e), sectionTitle: section ? section.title : e.section };
 }
 
 function showHovercard(link, withButton) {
@@ -360,7 +361,7 @@ function showHovercard(link, withButton) {
   if (!info) return false;
   const card = $("#hovercard");
   const button = withButton
-    ? `<a class="hc-go" href="${esc(link.getAttribute("href"))}">open page →</a>` : "";
+    ? `<a class="hc-go" href="${esc(link.getAttribute("href"))}">${esc(info.sectionTitle)}<span>open page →</span></a>` : "";
   card.innerHTML = `<b>${esc(info.title)}</b>${esc(info.summary)}${button}`;
   card.classList.toggle("tappable", withButton);
   card.hidden = false;
