@@ -33,11 +33,12 @@ hi Ben
 
 ## Looping with helpers
 
-You rarely need to manage index numbers yourself. These built-ins cover most cases:
+There are built-in tools to manage index numbers:
 
 ```python
 names = ["Ana", "Ben", "Cal"]
 ages = [31, 27, 40]
+
 for i in range(2):
     print("round", i)
 for i, name in enumerate(names, start=1):
@@ -62,7 +63,9 @@ Ben
 Ana
 ```
 
-Writing `for i in range(len(names)):` and then `names[i]` works, but `enumerate` says what you mean.
+`start=1` only changes the number `i` counts from. No items are skipped: `Ana` is still first, numbered 1 instead of 0.
+
+Writing `for i in range(len(names)):` and then `names[i]` works, but `enumerate` says it simply.
 
 ## break and continue
 

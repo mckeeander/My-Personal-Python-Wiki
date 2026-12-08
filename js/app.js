@@ -534,8 +534,9 @@ function errorLines(err) {
     const msg = lines.at(-1).replace(/^SystemExit:?\s*/, "");
     return msg && !/^-?\d+$/.test(msg) ? [msg] : [];
   }
-  if (err.message.includes("Cannot stack switch")) {   // asyncio needs a browser feature (JSPI) some browsers lack
-    return ["This browser can't run asyncio examples yet. Try Chrome or Edge, or run it on your computer."];
+  if (/stack switch|JavaScript frames found/.test(err.message)) {   // see js/runner-worker.js
+    return ["In the browser, asyncio.run() only works at the top level of an example, not inside a function.",
+            "Move it to the top level, or run this on your computer."];
   }
   const at = lines.findIndex((l) => l.includes('File "<exec>"'));
   return at >= 0 ? ["Traceback (most recent call last):", ...lines.slice(at)] : [lines.at(-1)];
