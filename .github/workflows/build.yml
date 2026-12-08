@@ -1,0 +1,49 @@
+# On every push that touches the content or the tools:
+#   1. rebuild data/entries.json from content/*.md
+#   2. run every example and fail if any shown output is wrong
+#   3. commit the rebuilt data/entries.json back to the branch (if it changed)
+# So you can edit an entry right on github.com and the site updates by itself.
+name: Build and check
+
+on:
+  push:
+    paths: ["content/**", "tools/**", ".github/workflows/build.yml"]
+  pull_request:
+    paths: ["content/**", "tools/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Build data/entries.json
+        run: python tools/build.py -v
+
+      - name: Check every example
+        run: python tools/check_examples.py
+
+      - name: Commit the rebuilt data
+        if: github.event_name != 'pull_request'
+        run: |
+          if git diff --quiet -- data/entries.json; then
+            echo "data/entries.json is already up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/entries.json
+          git commit -m "Rebuild data/entries.json"
+          git push

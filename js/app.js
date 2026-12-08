@@ -1,0 +1,336 @@
+/* py.wiki — loads data/entries.json (made by tools/build.py) and draws the pages.
+   Routes use the URL hash:  #/            home
+                             #/builtins    a section
+                             #/builtins/zip  one entry                         */
+"use strict";
+
+const REPO = "mckeeander/My-Personal-Python-Wiki";
+const STATUSES = ["mastered", "reviewed", "draft"];
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+let DATA = null;
+const byId = new Map();
+const bySection = new Map();
+
+/* ------------------------------------------------------------ start */
+async function start() {
+  try {
+    const res = await fetch("data/entries.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    DATA = await res.json();
+  } catch (err) {
+    $("#main").innerHTML = `<div class="page"><h1>Couldn't load the entries</h1>
+      <p class="lead">data/entries.json didn't load (${esc(err.message)}). If you opened index.html straight from disk,
+      run <code>python3 -m http.server</code> in the project folder and open <code>http://localhost:8000</code> instead.</p></div>`;
+    return;
+  }
+  for (const s of DATA.sections) bySection.set(s.id, []);
+  for (const e of DATA.entries) {
+    byId.set(e.id, e);
+    bySection.get(e.section).push(e);
+  }
+  drawSidebar();
+  setupSearch();
+  setupHovercards();
+  setupMisc();
+  window.addEventListener("hashchange", route);
+  route();
+}
+
+/* ------------------------------------------------------------ helpers */
+function counts(entries) {
+  const c = { total: entries.length, draft: 0, reviewed: 0, mastered: 0 };
+  for (const e of entries) c[e.status]++;
+  return c;
+}
+
+function progressBar(c, target) {
+  const of = Math.max(target, c.total, 1);
+  return `<div class="bar" title="${c.mastered} mastered, ${c.reviewed} reviewed, ${c.draft} draft, of ${target}">` +
+    STATUSES.map((s) => `<span class="b-${s}" style="width:${(c[s] / of) * 100}%"></span>`).join("") + `</div>`;
+}
+
+const pill = (status) => `<span class="pill ${status}">${status}</span>`;
+const crumbs = (...parts) => `<div class="crumbs">${parts.join('<span class="slash">/</span>')}</div>`;
+
+function render(html, title) {
+  const main = $("#main");
+  main.innerHTML = `<div class="page">${html}</div>`;
+  document.title = title ? `${title} · py.wiki` : "py.wiki";
+  window.scrollTo(0, 0);
+  hideHovercard();
+  document.body.classList.remove("menu-open");
+  $("#menuBtn").setAttribute("aria-expanded", "false");
+}
+
+/* ------------------------------------------------------------ router */
+function route() {
+  const parts = decodeURIComponent(location.hash.replace(/^#\/?/, "")).split("/").filter(Boolean);
+  const [section, slug] = parts;
+  if (!section) drawHome();
+  else if (!slug && section === "glossary") drawGlossary();
+  else if (!slug && bySection.has(section)) drawSection(section);
+  else if (slug && byId.has(`${section}/${slug}`)) drawEntry(byId.get(`${section}/${slug}`));
+  else drawNotFound(parts.join("/"));
+  for (const a of document.querySelectorAll(".sidebar a")) {
+    a.classList.toggle("active", a.dataset.section === (section || "home"));
+  }
+}
+
+/* ------------------------------------------------------------ sidebar */
+function drawSidebar() {
+  const links = DATA.sections.map((s) => {
+    const n = bySection.get(s.id).length;
+    return `<a href="#/${s.id}" data-section="${s.id}"><span class="glyph">${esc(s.glyph)}</span>${esc(s.title)}
+      <span class="count">${n}/${s.target}</span></a>`;
+  }).join("");
+  $("#sidebar").innerHTML = `<a href="#/" data-section="home"><span class="glyph">~</span>Home</a>
+    <div class="sep"></div><h2>Sections</h2>${links}`;
+}
+
+/* ------------------------------------------------------------ home */
+function drawHome() {
+  const all = counts(DATA.entries);
+  const target = DATA.sections.reduce((sum, s) => sum + s.target, 0);
+  const cards = DATA.sections.map((s) => {
+    const c = counts(bySection.get(s.id));
+    return `<a class="card panel" href="#/${s.id}">
+      <div class="c-top"><span class="c-glyph">${esc(s.glyph)}</span><span class="c-title">${esc(s.title)}</span></div>
+      <div class="c-blurb">${esc(s.blurb)}</div>
+      ${progressBar(c, s.target)}
+      <div class="c-count"><span>${c.total} / ~${s.target} written</span><span>${c.mastered} mastered</span></div>
+    </a>`;
+  }).join("");
+  const wanted = (DATA.wanted || []).slice(0, 40).map((w) =>
+    `<span class="chip missing" title="linked from ${esc(w.from.join(", "))}">${esc(w.ref)}${w.from.length > 1 ? ` ×${w.from.length}` : ""}</span>`).join("");
+
+  render(`
+    <section class="hero panel">
+      <p class="code-line"><span class="t-kw">import</span> python <span class="t-kw">as</span> knowledge <span class="t-com"># one entry at a time</span></p>
+      <h1>py.wiki</h1>
+      <p>A personal Python reference, built to learn by: every keyword, built-in function, type and error, plus a glossary.
+      Every example on the site is run by real Python before it's published.</p>
+      ${progressBar(all, target)}
+      <div class="legend"><span><i style="background:var(--good)"></i>mastered</span><span><i style="background:var(--accent2)"></i>reviewed</span><span><i style="background:rgba(251,191,36,.7)"></i>draft</span><span>of ~${target} planned entries</span></div>
+      <div class="totals">
+        <div><b>${all.total}</b><span>entries written</span></div>
+        <div><b>${all.reviewed}</b><span>reviewed</span></div>
+        <div><b>${all.mastered}</b><span>mastered</span></div>
+        <div><b>${(DATA.wanted || []).length}</b><span>wanted pages</span></div>
+      </div>
+    </section>
+    <div class="section-head"><h2>Sections</h2><span>press <kbd>/</kbd> to search</span></div>
+    <div class="cards">${cards}</div>
+    ${wanted ? `<div class="section-head"><h2>Wanted</h2><span>linked from entries, not written yet</span></div>
+    <div class="wanted">${wanted}</div>` : ""}
+  `);
+}
+
+/* ------------------------------------------------------------ section */
+function drawSection(id) {
+  const s = DATA.sections.find((x) => x.id === id);
+  const entries = bySection.get(id);
+  const c = counts(entries);
+  const rows = entries.map((e) => `
+    <a class="entry-row panel" href="#/${e.id}">
+      <span class="e-main"><span class="e-title">${esc(e.title)}</span><span class="e-summary">${esc(e.summary)}</span></span>
+      ${pill(e.status)}
+    </a>`).join("");
+  render(`
+    ${crumbs(`<a href="#/">home</a>`, esc(s.id))}
+    <h1>${esc(s.title)}</h1>
+    <p class="lead">${esc(s.blurb)}</p>
+    ${progressBar(c, s.target)}
+    <p class="crumbs" style="margin-top:8px">${c.total} of ~${s.target} written · ${c.reviewed} reviewed · ${c.mastered} mastered</p>
+    <div class="entry-list" style="margin-top:18px">${rows || emptyState(id)}</div>
+  `, s.title);
+}
+
+function emptyState(id) {
+  return `<div class="empty-state panel">Nothing here yet.<br>Add a file like <code>content/${esc(id)}/name.md</code> to start this section.</div>`;
+}
+
+/* ------------------------------------------------------------ glossary */
+function drawGlossary() {
+  const s = DATA.sections.find((x) => x.id === "glossary");
+  const entries = [...bySection.get("glossary")].sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: "base" }));
+  const groups = new Map();
+  for (const e of entries) {
+    const letter = /[a-z]/i.test(e.title[0]) ? e.title[0].toUpperCase() : "#";
+    if (!groups.has(letter)) groups.set(letter, []);
+    groups.get(letter).push(e);
+  }
+  const az = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((l) =>
+    groups.has(l) ? `<a href="#/glossary" data-jump="L-${l}">${l}</a>` : `<span>${l}</span>`).join("");
+  const body = [...groups].map(([letter, list]) => `
+    <div class="letter" id="L-${letter}">${letter}</div>
+    ${list.map((e) => `<div class="gloss-row"><a href="#/${e.id}">${esc(e.title)}</a> ${e.status !== "draft" ? pill(e.status) : ""}
+      <p>${esc(e.summary)}</p></div>`).join("")}`).join("");
+  render(`
+    ${crumbs(`<a href="#/">home</a>`, "glossary")}
+    <h1>${esc(s.title)}</h1>
+    <p class="lead">${esc(s.blurb)} Terms are underlined wherever they appear in an entry; hover one for its definition.</p>
+    <div class="az">${az}</div>
+    ${body || emptyState("glossary")}
+  `, "Glossary");
+}
+
+/* ------------------------------------------------------------ entry */
+function drawEntry(e) {
+  const s = DATA.sections.find((x) => x.id === e.section);
+  const list = bySection.get(e.section);
+  const i = list.indexOf(e);
+  const prev = list[i - 1], next = list[i + 1];
+  const related = e.related.map((r) => r.id
+    ? `<a class="chip" href="#/${r.id}">${esc(r.label)}</a>`
+    : `<span class="chip missing" title="not written yet">${esc(r.label)}</span>`).join("");
+
+  render(`
+    ${crumbs(`<a href="#/">home</a>`, `<a href="#/${s.id}">${esc(s.id)}</a>`, esc(e.slug))}
+    <header class="entry-head">
+      <h1><code>${esc(e.title)}</code> ${pill(e.status)} ${e.since ? `<span class="pill since">Python ${esc(e.since)}+</span>` : ""}</h1>
+      ${e.signature_html ? `<div class="signature"><code>${e.signature_html}</code></div>` : ""}
+      <p class="lead">${esc(e.summary)}</p>
+    </header>
+    <article class="prose">${e.html}</article>
+    ${related ? `<section class="related"><h2>Related</h2><div class="chips">${related}</div></section>` : ""}
+    <nav class="pager">
+      ${prev ? `<a class="panel prev" href="#/${prev.id}"><small>← previous</small>${esc(prev.title)}</a>` : ""}
+      ${next ? `<a class="panel next" href="#/${next.id}"><small>next →</small>${esc(next.title)}</a>` : ""}
+    </nav>
+    <footer class="entry-foot">
+      <span>${esc(e.file)}</span>
+      <a href="https://github.com/${REPO}/blob/HEAD/${encodeURI(e.file)}" target="_blank" rel="noopener">view / edit on GitHub ↗</a>
+    </footer>
+  `, e.title);
+}
+
+function drawNotFound(path) {
+  render(`
+    <h1>NameError</h1>
+    <div class="output"><div class="code-head"><span>output</span></div><pre>Traceback (most recent call last):
+  File "py.wiki", line 1, in &lt;module&gt;
+NameError: name '${esc(path)}' is not defined</pre></div>
+    <p class="lead">There's no page here (yet). <a href="#/">Back to home</a>, or search for it.</p>
+  `, "Not found");
+}
+
+/* ------------------------------------------------------------ search */
+function score(e, q) {
+  const t = e.title.toLowerCase().replace(/\(\)$/, "");
+  if (t === q) return 100;
+  if (t.startsWith(q)) return 80 - t.length / 100;
+  if (e.aliases.some((a) => a.toLowerCase() === q)) return 70;
+  if (t.includes(q)) return 60;
+  if (e.aliases.some((a) => a.toLowerCase().includes(q))) return 50;
+  if (e.summary.toLowerCase().includes(q)) return 30;
+  if (e.html.toLowerCase().includes(q)) return 10;
+  return 0;
+}
+
+function setupSearch() {
+  const input = $("#search"), list = $("#results");
+  let hits = [], active = 0;
+
+  function show() {
+    const q = input.value.trim().toLowerCase().replace(/\(\)$/, "");
+    if (!q) { list.hidden = true; return; }
+    hits = DATA.entries.map((e) => [score(e, q), e]).filter(([s]) => s > 0)
+      .sort((a, b) => b[0] - a[0]).slice(0, 8).map(([, e]) => e);
+    active = 0;
+    list.innerHTML = hits.length
+      ? hits.map((e, n) => `<li class="${n === 0 ? "active" : ""}" role="option"><a href="#/${e.id}">
+          <span class="r-section">${esc(e.section)}</span><span class="r-title">${esc(e.title)}</span>
+          <span class="r-summary">${esc(e.summary)}</span></a></li>`).join("")
+      : `<li class="empty">No match for "${esc(input.value)}" yet. Maybe it's a page to write?</li>`;
+    list.hidden = false;
+  }
+  function move(by) {
+    if (!hits.length) return;
+    active = (active + by + hits.length) % hits.length;
+    [...list.children].forEach((li, n) => li.classList.toggle("active", n === active));
+  }
+  function close() { list.hidden = true; input.value = ""; input.blur(); }
+
+  input.addEventListener("input", show);
+  input.addEventListener("focus", show);
+  input.addEventListener("keydown", (ev) => {
+    if (ev.key === "ArrowDown") { ev.preventDefault(); move(1); }
+    else if (ev.key === "ArrowUp") { ev.preventDefault(); move(-1); }
+    else if (ev.key === "Enter" && hits[active]) { location.hash = `#/${hits[active].id}`; close(); }
+    else if (ev.key === "Escape") close();
+  });
+  list.addEventListener("click", (ev) => { if (ev.target.closest("a")) close(); });
+  document.addEventListener("click", (ev) => { if (!ev.target.closest(".search")) list.hidden = true; });
+  document.addEventListener("keydown", (ev) => {
+    const typing = /INPUT|TEXTAREA/.test(document.activeElement.tagName);
+    if (!typing && (ev.key === "/" || (ev.key === "k" && (ev.ctrlKey || ev.metaKey)))) {
+      ev.preventDefault();
+      input.focus();
+    }
+  });
+}
+
+/* ------------------------------------------------------------ glossary hover cards */
+let hoverTimer = null;
+function setupHovercards() {
+  const card = $("#hovercard");
+  document.addEventListener("mouseover", (ev) => {
+    const link = ev.target.closest("a.gl, a.ref");
+    if (!link) return;
+    const id = link.dataset.id || link.getAttribute("href").slice(2);
+    const e = byId.get(id);
+    if (!e) return;
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(() => {
+      card.innerHTML = `<b>${esc(e.title)}</b>${esc(e.summary)}`;
+      card.hidden = false;
+      const r = link.getBoundingClientRect();
+      const w = card.offsetWidth, h = card.offsetHeight;
+      const left = Math.min(Math.max(8, r.left), window.innerWidth - w - 8);
+      const top = r.bottom + h + 12 > window.innerHeight ? r.top - h - 8 : r.bottom + 8;
+      card.style.left = `${left}px`;
+      card.style.top = `${top}px`;
+    }, 120);
+  });
+  document.addEventListener("mouseout", (ev) => { if (ev.target.closest("a.gl, a.ref")) hideHovercard(); });
+}
+function hideHovercard() { clearTimeout(hoverTimer); $("#hovercard").hidden = true; }
+
+/* ------------------------------------------------------------ copy, menu, random, A–Z */
+function setupMisc() {
+  document.addEventListener("click", async (ev) => {
+    const copy = ev.target.closest(".copy");
+    if (copy) {
+      const code = copy.closest(".code").querySelector("code").innerText;
+      try { await navigator.clipboard.writeText(code); copy.textContent = "copied"; }
+      catch { copy.textContent = "failed"; }
+      copy.classList.add("done");
+      setTimeout(() => { copy.textContent = "copy"; copy.classList.remove("done"); }, 1400);
+      return;
+    }
+    const jump = ev.target.closest("[data-jump]");
+    if (jump) {
+      ev.preventDefault();
+      document.getElementById(jump.dataset.jump)?.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+  document.addEventListener("click", (ev) => {  // tap outside the open menu closes it
+    if (document.body.classList.contains("menu-open") && !ev.target.closest("#sidebar, #menuBtn")) {
+      document.body.classList.remove("menu-open");
+      $("#menuBtn").setAttribute("aria-expanded", "false");
+    }
+  });
+  $("#menuBtn").addEventListener("click", () => {
+    const open = document.body.classList.toggle("menu-open");
+    $("#menuBtn").setAttribute("aria-expanded", String(open));
+  });
+  $("#randomBtn").addEventListener("click", () => {
+    const pool = DATA.entries.filter((e) => `#/${e.id}` !== location.hash);
+    if (pool.length) location.hash = `#/${pool[Math.floor(Math.random() * pool.length)].id}`;
+  });
+}
+
+start();

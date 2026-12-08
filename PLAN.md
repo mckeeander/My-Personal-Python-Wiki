@@ -84,7 +84,7 @@ print(list(zip(names, ages)))
 
 | Phase | Deliverable | Rough size |
 |---|---|---|
-| **0. Skeleton** | Theme, index page, search, entry rendering, build script, Action. **Turn on Pages here.** | 1 session |
+| **0. Skeleton** ✅ | Theme, index page, search, entry rendering, build script, Action. **Turn on Pages here.** | done |
 | **1. Foundations** | All 39 keywords, the value types, the 6 data structures, ~40 core glossary terms | ~90 entries |
 | **2. Built-ins** | All 71 built-in functions, type methods, operators | ~120 pages |
 | **3. Errors & concepts** | All 70 exceptions + tree, flow and concept pages, dunder methods | ~110 pages |
@@ -102,5 +102,5 @@ If Claude writes all 500 entries and you only read them, you'll learn about as m
 
 ## 5. Open questions
 
-- **Theme:** match the "Human Sort" game's style. Its source still needs to be found or shared (see below).
+- **Theme:** done. Loosely after Human Sort (dark editor look, JetBrains Mono, soft glows), but green.
 - **Python version:** target 3.13 (what this environment runs), and note newer features (3.14+) with version badges.

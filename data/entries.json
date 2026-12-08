@@ -1,0 +1,599 @@
+{
+ "sections": [
+  {
+   "id": "keywords",
+   "title": "Keywords",
+   "glyph": "def",
+   "target": 39,
+   "blurb": "The reserved words Python's grammar is built from: if, for, def, yield and the rest."
+  },
+  {
+   "id": "builtins",
+   "title": "Built-in Functions",
+   "glyph": "f()",
+   "target": 71,
+   "blurb": "Functions that are always available without an import: print, len, zip, sorted..."
+  },
+  {
+   "id": "types",
+   "title": "Value Types",
+   "glyph": "int",
+   "target": 10,
+   "blurb": "The basic kinds of value: numbers, text, bytes, booleans and None."
+  },
+  {
+   "id": "structures",
+   "title": "Data Structures",
+   "glyph": "[ ]",
+   "target": 11,
+   "blurb": "Containers for many values: list, tuple, dict, set, and their standard-library cousins."
+  },
+  {
+   "id": "operators",
+   "title": "Operators",
+   "glyph": "+=",
+   "target": 8,
+   "blurb": "Arithmetic, comparison, logical, bitwise, identity, membership, slicing and unpacking."
+  },
+  {
+   "id": "flow",
+   "title": "Flow & Concepts",
+   "glyph": "->",
+   "target": 30,
+   "blurb": "How programs run: branching, loops, functions, scope, classes, generators and more."
+  },
+  {
+   "id": "errors",
+   "title": "Errors",
+   "glyph": "!!",
+   "target": 70,
+   "blurb": "Every built-in exception and warning: what raises it and how to fix it."
+  },
+  {
+   "id": "dunders",
+   "title": "Dunder Methods",
+   "glyph": "__",
+   "target": 10,
+   "blurb": "The double-underscore methods that let your own classes work with Python's syntax."
+  },
+  {
+   "id": "glossary",
+   "title": "Glossary",
+   "glyph": "a-z",
+   "target": 150,
+   "blurb": "Plain-language definitions of the terms everything else is written in."
+  }
+ ],
+ "entries": [
+  {
+   "id": "keywords/for",
+   "section": "keywords",
+   "slug": "for",
+   "file": "content/keywords/for.md",
+   "title": "for",
+   "summary": "Repeats a block of code once for each item in an iterable.",
+   "signature": "for item in iterable:",
+   "aliases": [
+    "for loop"
+   ],
+   "related": [
+    {
+     "label": "in",
+     "id": null
+    },
+    {
+     "label": "while",
+     "id": null
+    },
+    {
+     "label": "break",
+     "id": null
+    },
+    {
+     "label": "continue",
+     "id": null
+    },
+    {
+     "label": "range",
+     "id": null
+    },
+    {
+     "label": "enumerate",
+     "id": null
+    },
+    {
+     "label": "zip()",
+     "id": "builtins/zip"
+    }
+   ],
+   "status": "draft",
+   "since": "",
+   "html": "<p>A <code>for</code> loop walks through an <a class=\"gl\" href=\"#/glossary/iterable\" data-id=\"glossary/iterable\">iterable</a> (a list, a string, a range, a dict...) and runs its body once per item. Each time round, the loop variable is set to the next item.</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code><span class=\"t-kw\">for</span> fruit <span class=\"t-kw\">in</span> <span class=\"t-op\">[</span><span class=\"t-str\">&quot;apple&quot;</span><span class=\"t-op\">,</span> <span class=\"t-str\">&quot;fig&quot;</span><span class=\"t-op\">,</span> <span class=\"t-str\">&quot;kiwi&quot;</span><span class=\"t-op\">]</span><span class=\"t-op\">:</span>\n    <span class=\"t-bi\">print</span><span class=\"t-op\">(</span>fruit<span class=\"t-op\">,</span> <span class=\"t-bi\">len</span><span class=\"t-op\">(</span>fruit<span class=\"t-op\">)</span><span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>apple 5\nfig 3\nkiwi 4</pre></div>\n<h2 id=\"counting-with-range\">Counting with range</h2>\n<p>Python has no <code>for (i = 0; i &lt; 3; i++)</code>. To loop a set number of times, loop over <span class=\"missing\" title=\"not written yet\">range</span>.</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code><span class=\"t-kw\">for</span> i <span class=\"t-kw\">in</span> <span class=\"t-bi\">range</span><span class=\"t-op\">(</span><span class=\"t-num\">3</span><span class=\"t-op\">)</span><span class=\"t-op\">:</span>\n    <span class=\"t-bi\">print</span><span class=\"t-op\">(</span><span class=\"t-str\">&quot;lap&quot;</span><span class=\"t-op\">,</span> i<span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>lap 0\nlap 1\nlap 2</pre></div>\n<h2 id=\"getting-the-position-too\">Getting the position too</h2>\n<p>If you need the <a class=\"gl\" href=\"#/glossary/index\" data-id=\"glossary/index\">index</a> as well as the item, use <span class=\"missing\" title=\"not written yet\">enumerate</span> instead of <code>range(len(...))</code>.</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code><span class=\"t-kw\">for</span> position<span class=\"t-op\">,</span> letter <span class=\"t-kw\">in</span> <span class=\"t-bi\">enumerate</span><span class=\"t-op\">(</span><span class=\"t-str\">&quot;abc&quot;</span><span class=\"t-op\">,</span> start<span class=\"t-op\">=</span><span class=\"t-num\">1</span><span class=\"t-op\">)</span><span class=\"t-op\">:</span>\n    <span class=\"t-bi\">print</span><span class=\"t-op\">(</span>position<span class=\"t-op\">,</span> letter<span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>1 a\n2 b\n3 c</pre></div>\n<h2 id=\"the-else-clause\">The else clause</h2>\n<p>A <code>for</code> loop can have an <code>else</code> block. It runs only if the loop finished <strong>without</strong> hitting <code>break</code>. It reads oddly, so think of it as \"no break\".</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code><span class=\"t-kw\">for</span> n <span class=\"t-kw\">in</span> <span class=\"t-op\">[</span><span class=\"t-num\">3</span><span class=\"t-op\">,</span> <span class=\"t-num\">5</span><span class=\"t-op\">,</span> <span class=\"t-num\">7</span><span class=\"t-op\">]</span><span class=\"t-op\">:</span>\n    <span class=\"t-kw\">if</span> n <span class=\"t-op\">%</span> <span class=\"t-num\">2</span> <span class=\"t-op\">==</span> <span class=\"t-num\">0</span><span class=\"t-op\">:</span>\n        <span class=\"t-bi\">print</span><span class=\"t-op\">(</span><span class=\"t-str\">&quot;found an even number&quot;</span><span class=\"t-op\">)</span>\n        <span class=\"t-kw\">break</span>\n<span class=\"t-kw\">else</span><span class=\"t-op\">:</span>\n    <span class=\"t-bi\">print</span><span class=\"t-op\">(</span><span class=\"t-str\">&quot;no even numbers&quot;</span><span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>no even numbers</pre></div>\n<h2 id=\"gotchas\">Gotchas</h2>\n<ul><li>Changing a list while looping over it skips items. Loop over a copy (<code>for x in items[:]</code>) or build a new list.</li><li>The loop variable still exists after the loop ends, holding the last item.</li></ul>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code><span class=\"t-kw\">for</span> n <span class=\"t-kw\">in</span> <span class=\"t-bi\">range</span><span class=\"t-op\">(</span><span class=\"t-num\">3</span><span class=\"t-op\">)</span><span class=\"t-op\">:</span>\n    <span class=\"t-kw\">pass</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span>n<span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>2</pre></div>",
+   "signature_html": "<span class=\"t-kw\">for</span> item <span class=\"t-kw\">in</span> iterable<span class=\"t-op\">:</span>"
+  },
+  {
+   "id": "keywords/if",
+   "section": "keywords",
+   "slug": "if",
+   "file": "content/keywords/if.md",
+   "title": "if",
+   "summary": "Runs a block of code only when a condition is true.",
+   "signature": "if condition:",
+   "aliases": [
+    "if statement",
+    "elif",
+    "else"
+   ],
+   "related": [
+    {
+     "label": "match",
+     "id": null
+    },
+    {
+     "label": "bool()",
+     "id": null
+    },
+    {
+     "label": "truthy",
+     "id": "glossary/truthy"
+    }
+   ],
+   "status": "draft",
+   "since": "",
+   "html": "<p><code>if</code> checks a condition. If it is true, the indented block runs. Add <code>elif</code> (\"else if\") for more checks and <code>else</code> for everything that's left. Python checks them top to bottom and runs <strong>only the first</strong> branch that matches.</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code>score <span class=\"t-op\">=</span> <span class=\"t-num\">72</span>\n\n<span class=\"t-kw\">if</span> score <span class=\"t-op\">&gt;=</span> <span class=\"t-num\">90</span><span class=\"t-op\">:</span>\n    <span class=\"t-bi\">print</span><span class=\"t-op\">(</span><span class=\"t-str\">&quot;A&quot;</span><span class=\"t-op\">)</span>\n<span class=\"t-kw\">elif</span> score <span class=\"t-op\">&gt;=</span> <span class=\"t-num\">70</span><span class=\"t-op\">:</span>\n    <span class=\"t-bi\">print</span><span class=\"t-op\">(</span><span class=\"t-str\">&quot;C or better&quot;</span><span class=\"t-op\">)</span>\n<span class=\"t-kw\">else</span><span class=\"t-op\">:</span>\n    <span class=\"t-bi\">print</span><span class=\"t-op\">(</span><span class=\"t-str\">&quot;needs work&quot;</span><span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>C or better</pre></div>\n<h2 id=\"conditions-don-t-have-to-be-true-or-false\">Conditions don't have to be True or False</h2>\n<p>Any value can be a condition. Empty things (<code>0</code>, <code>&quot;&quot;</code>, <code>[]</code>, <code>{}</code>, <code>None</code>) count as false. Almost everything else counts as true.</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code>items <span class=\"t-op\">=</span> <span class=\"t-op\">[</span><span class=\"t-op\">]</span>\n<span class=\"t-kw\">if</span> <span class=\"t-kw\">not</span> items<span class=\"t-op\">:</span>\n    <span class=\"t-bi\">print</span><span class=\"t-op\">(</span><span class=\"t-str\">&quot;the list is empty&quot;</span><span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>the list is empty</pre></div>\n<h2 id=\"one-line-form\">One-line form</h2>\n<p>A conditional expression picks between two values: <code>a if condition else b</code>.</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code>age <span class=\"t-op\">=</span> <span class=\"t-num\">20</span>\nlabel <span class=\"t-op\">=</span> <span class=\"t-str\">&quot;adult&quot;</span> <span class=\"t-kw\">if</span> age <span class=\"t-op\">&gt;=</span> <span class=\"t-num\">18</span> <span class=\"t-kw\">else</span> <span class=\"t-str\">&quot;minor&quot;</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span>label<span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>adult</pre></div>\n<aside class=\"note\"><strong>Note:</strong> <code>elif</code> and <code>else</code> aren't separate entries here; they only exist as part of an <code>if</code> (or a loop, or <code>try</code>).</aside>",
+   "signature_html": "<span class=\"t-kw\">if</span> condition<span class=\"t-op\">:</span>"
+  },
+  {
+   "id": "builtins/len",
+   "section": "builtins",
+   "slug": "len",
+   "file": "content/builtins/len.md",
+   "title": "len()",
+   "summary": "Returns how many items a container holds.",
+   "signature": "len(s)",
+   "aliases": [],
+   "related": [
+    {
+     "label": "list",
+     "id": "structures/list"
+    },
+    {
+     "label": "str",
+     "id": null
+    },
+    {
+     "label": "dict",
+     "id": null
+    },
+    {
+     "label": "IndexError",
+     "id": null
+    }
+   ],
+   "status": "draft",
+   "since": "",
+   "html": "<p><code>len()</code> returns the number of items in a sequence (string, list, tuple, range) or a collection (dict, set). It always returns an <code>int</code>.</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code><span class=\"t-bi\">print</span><span class=\"t-op\">(</span><span class=\"t-bi\">len</span><span class=\"t-op\">(</span><span class=\"t-str\">&quot;hello&quot;</span><span class=\"t-op\">)</span><span class=\"t-op\">)</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span><span class=\"t-bi\">len</span><span class=\"t-op\">(</span><span class=\"t-op\">[</span><span class=\"t-num\">10</span><span class=\"t-op\">,</span> <span class=\"t-num\">20</span><span class=\"t-op\">,</span> <span class=\"t-num\">30</span><span class=\"t-op\">]</span><span class=\"t-op\">)</span><span class=\"t-op\">)</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span><span class=\"t-bi\">len</span><span class=\"t-op\">(</span><span class=\"t-op\">{</span><span class=\"t-str\">&quot;a&quot;</span><span class=\"t-op\">:</span> <span class=\"t-num\">1</span><span class=\"t-op\">,</span> <span class=\"t-str\">&quot;b&quot;</span><span class=\"t-op\">:</span> <span class=\"t-num\">2</span><span class=\"t-op\">}</span><span class=\"t-op\">)</span><span class=\"t-op\">)</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span><span class=\"t-bi\">len</span><span class=\"t-op\">(</span><span class=\"t-bi\">range</span><span class=\"t-op\">(</span><span class=\"t-num\">0</span><span class=\"t-op\">,</span> <span class=\"t-num\">100</span><span class=\"t-op\">,</span> <span class=\"t-num\">10</span><span class=\"t-op\">)</span><span class=\"t-op\">)</span><span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>5\n3\n2\n10</pre></div>\n<h2 id=\"the-last-index-is-len-1\">The last index is len - 1</h2>\n<p><a class=\"gl\" href=\"#/glossary/index\" data-id=\"glossary/index\">Indexes</a> start at 0, so the last valid index is <code>len(x) - 1</code>. Using <code>len(x)</code> itself as an index is a classic off-by-one bug.</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code>letters <span class=\"t-op\">=</span> <span class=\"t-op\">[</span><span class=\"t-str\">&quot;a&quot;</span><span class=\"t-op\">,</span> <span class=\"t-str\">&quot;b&quot;</span><span class=\"t-op\">,</span> <span class=\"t-str\">&quot;c&quot;</span><span class=\"t-op\">]</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span>letters<span class=\"t-op\">[</span><span class=\"t-bi\">len</span><span class=\"t-op\">(</span>letters<span class=\"t-op\">)</span> <span class=\"t-op\">-</span> <span class=\"t-num\">1</span><span class=\"t-op\">]</span><span class=\"t-op\">)</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span>letters<span class=\"t-op\">[</span><span class=\"t-bi\">len</span><span class=\"t-op\">(</span>letters<span class=\"t-op\">)</span><span class=\"t-op\">]</span><span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>c\nTraceback (most recent call last):\n  File &quot;&lt;string&gt;&quot;, line 3, in &lt;module&gt;\nIndexError: list index out of range</pre></div>\n<h2 id=\"not-everything-has-a-length\">Not everything has a length</h2>\n<p>An <a class=\"gl\" href=\"#/glossary/iterator\" data-id=\"glossary/iterator\">iterator</a> or generator doesn't know its length in advance, so <code>len()</code> fails on it.</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code>squares <span class=\"t-op\">=</span> <span class=\"t-op\">(</span>n <span class=\"t-op\">*</span> n <span class=\"t-kw\">for</span> n <span class=\"t-kw\">in</span> <span class=\"t-bi\">range</span><span class=\"t-op\">(</span><span class=\"t-num\">5</span><span class=\"t-op\">)</span><span class=\"t-op\">)</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span><span class=\"t-bi\">len</span><span class=\"t-op\">(</span>squares<span class=\"t-op\">)</span><span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>Traceback (most recent call last):\n  File &quot;&lt;string&gt;&quot;, line 2, in &lt;module&gt;\nTypeError: object of type &#x27;generator&#x27; has no len()</pre></div>\n<p>Your own classes can support <code>len()</code> by defining a <code>__len__</code> method.</p>",
+   "signature_html": "<span class=\"t-bi\">len</span><span class=\"t-op\">(</span>s<span class=\"t-op\">)</span>"
+  },
+  {
+   "id": "builtins/zip",
+   "section": "builtins",
+   "slug": "zip",
+   "file": "content/builtins/zip.md",
+   "title": "zip()",
+   "summary": "Pairs up items from several iterables, one from each, until the shortest runs out.",
+   "signature": "zip(*iterables, strict=False)",
+   "aliases": [],
+   "related": [
+    {
+     "label": "enumerate",
+     "id": null
+    },
+    {
+     "label": "map()",
+     "id": null
+    },
+    {
+     "label": "for",
+     "id": "keywords/for"
+    },
+    {
+     "label": "dict",
+     "id": null
+    }
+   ],
+   "status": "draft",
+   "since": "",
+   "html": "<p><code>zip()</code> takes two or more <a class=\"gl\" href=\"#/glossary/iterable\" data-id=\"glossary/iterable\">iterables</a> and gives back tuples: the first items together, then the second items, and so on.</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code>names <span class=\"t-op\">=</span> <span class=\"t-op\">[</span><span class=\"t-str\">&quot;Ana&quot;</span><span class=\"t-op\">,</span> <span class=\"t-str\">&quot;Ben&quot;</span><span class=\"t-op\">,</span> <span class=\"t-str\">&quot;Cal&quot;</span><span class=\"t-op\">]</span>\nages <span class=\"t-op\">=</span> <span class=\"t-op\">[</span><span class=\"t-num\">31</span><span class=\"t-op\">,</span> <span class=\"t-num\">27</span><span class=\"t-op\">,</span> <span class=\"t-num\">45</span><span class=\"t-op\">]</span>\n\n<span class=\"t-kw\">for</span> name<span class=\"t-op\">,</span> age <span class=\"t-kw\">in</span> <span class=\"t-bi\">zip</span><span class=\"t-op\">(</span>names<span class=\"t-op\">,</span> ages<span class=\"t-op\">)</span><span class=\"t-op\">:</span>\n    <span class=\"t-bi\">print</span><span class=\"t-op\">(</span><span class=\"t-str\">f&quot;</span><span class=\"t-op\">{</span>name<span class=\"t-op\">}</span><span class=\"t-str\"> is </span><span class=\"t-op\">{</span>age<span class=\"t-op\">}</span><span class=\"t-str\">&quot;</span><span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>Ana is 31\nBen is 27\nCal is 45</pre></div>\n<h2 id=\"it-s-lazy\">It's lazy</h2>\n<p><code>zip()</code> returns an <a class=\"gl\" href=\"#/glossary/iterator\" data-id=\"glossary/iterator\">iterator</a>, not a list. Nothing is paired until you loop over it or wrap it in <code>list()</code>.</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code>pairs <span class=\"t-op\">=</span> <span class=\"t-bi\">zip</span><span class=\"t-op\">(</span><span class=\"t-str\">&quot;ab&quot;</span><span class=\"t-op\">,</span> <span class=\"t-op\">[</span><span class=\"t-num\">1</span><span class=\"t-op\">,</span> <span class=\"t-num\">2</span><span class=\"t-op\">]</span><span class=\"t-op\">)</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span>pairs<span class=\"t-op\">)</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span><span class=\"t-bi\">list</span><span class=\"t-op\">(</span>pairs<span class=\"t-op\">)</span><span class=\"t-op\">)</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span><span class=\"t-bi\">list</span><span class=\"t-op\">(</span>pairs<span class=\"t-op\">)</span><span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>&lt;zip object at 0x...&gt;\n[(&#x27;a&#x27;, 1), (&#x27;b&#x27;, 2)]\n[]</pre></div>\n<p>The second <code>list(pairs)</code> is empty: an iterator can only be used once.</p>\n<aside class=\"note\"><strong>Note:</strong> the <code>0x...</code> part is a memory address that changes every run. In an output block, <code>...</code> matches anything, so the checker still passes.</aside>\n<h2 id=\"uneven-lengths\">Uneven lengths</h2>\n<p>By default <code>zip()</code> stops at the shortest iterable and silently drops the rest. Pass <code>strict=True</code> (Python 3.10+) to get an error instead.</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code><span class=\"t-bi\">print</span><span class=\"t-op\">(</span><span class=\"t-bi\">list</span><span class=\"t-op\">(</span><span class=\"t-bi\">zip</span><span class=\"t-op\">(</span><span class=\"t-op\">[</span><span class=\"t-num\">1</span><span class=\"t-op\">,</span> <span class=\"t-num\">2</span><span class=\"t-op\">,</span> <span class=\"t-num\">3</span><span class=\"t-op\">]</span><span class=\"t-op\">,</span> <span class=\"t-str\">&quot;ab&quot;</span><span class=\"t-op\">)</span><span class=\"t-op\">)</span><span class=\"t-op\">)</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span><span class=\"t-bi\">list</span><span class=\"t-op\">(</span><span class=\"t-bi\">zip</span><span class=\"t-op\">(</span><span class=\"t-op\">[</span><span class=\"t-num\">1</span><span class=\"t-op\">,</span> <span class=\"t-num\">2</span><span class=\"t-op\">,</span> <span class=\"t-num\">3</span><span class=\"t-op\">]</span><span class=\"t-op\">,</span> <span class=\"t-str\">&quot;ab&quot;</span><span class=\"t-op\">,</span> strict<span class=\"t-op\">=</span><span class=\"t-const\">True</span><span class=\"t-op\">)</span><span class=\"t-op\">)</span><span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>[(1, &#x27;a&#x27;), (2, &#x27;b&#x27;)]\nTraceback (most recent call last):\n  File &quot;&lt;string&gt;&quot;, line 2, in &lt;module&gt;\nValueError: zip() argument 2 is shorter than argument 1</pre></div>\n<h2 id=\"building-a-dict\">Building a dict</h2>\n<p>Zip keys with values and pass the result to <code>dict()</code>.</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code><span class=\"t-bi\">print</span><span class=\"t-op\">(</span><span class=\"t-bi\">dict</span><span class=\"t-op\">(</span><span class=\"t-bi\">zip</span><span class=\"t-op\">(</span><span class=\"t-op\">[</span><span class=\"t-str\">&quot;x&quot;</span><span class=\"t-op\">,</span> <span class=\"t-str\">&quot;y&quot;</span><span class=\"t-op\">]</span><span class=\"t-op\">,</span> <span class=\"t-op\">[</span><span class=\"t-num\">10</span><span class=\"t-op\">,</span> <span class=\"t-num\">20</span><span class=\"t-op\">]</span><span class=\"t-op\">)</span><span class=\"t-op\">)</span><span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>{&#x27;x&#x27;: 10, &#x27;y&#x27;: 20}</pre></div>",
+   "signature_html": "<span class=\"t-bi\">zip</span><span class=\"t-op\">(</span><span class=\"t-op\">*</span>iterables<span class=\"t-op\">,</span> strict<span class=\"t-op\">=</span><span class=\"t-const\">False</span><span class=\"t-op\">)</span>"
+  },
+  {
+   "id": "structures/list",
+   "section": "structures",
+   "slug": "list",
+   "file": "content/structures/list.md",
+   "title": "list",
+   "summary": "An ordered, changeable sequence of items, written with square brackets.",
+   "signature": "list(iterable=())",
+   "aliases": [
+    "lists",
+    "list()"
+   ],
+   "related": [
+    {
+     "label": "tuple",
+     "id": null
+    },
+    {
+     "label": "len()",
+     "id": "builtins/len"
+    },
+    {
+     "label": "for",
+     "id": "keywords/for"
+    },
+    {
+     "label": "IndexError",
+     "id": null
+    }
+   ],
+   "status": "draft",
+   "since": "",
+   "html": "<p>A list holds items in order. You can add, remove and replace items after it's made, which makes it <a class=\"gl\" href=\"#/glossary/mutable\" data-id=\"glossary/mutable\">mutable</a>. Items can be any type, mixed freely.</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code>nums <span class=\"t-op\">=</span> <span class=\"t-op\">[</span><span class=\"t-num\">3</span><span class=\"t-op\">,</span> <span class=\"t-num\">1</span><span class=\"t-op\">,</span> <span class=\"t-num\">2</span><span class=\"t-op\">]</span>\nnums<span class=\"t-op\">.</span>append<span class=\"t-op\">(</span><span class=\"t-num\">5</span><span class=\"t-op\">)</span>\nnums<span class=\"t-op\">[</span><span class=\"t-num\">0</span><span class=\"t-op\">]</span> <span class=\"t-op\">=</span> <span class=\"t-num\">10</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span>nums<span class=\"t-op\">)</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span>nums<span class=\"t-op\">[</span><span class=\"t-num\">1</span><span class=\"t-op\">]</span><span class=\"t-op\">,</span> nums<span class=\"t-op\">[</span><span class=\"t-op\">-</span><span class=\"t-num\">1</span><span class=\"t-op\">]</span><span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>[10, 1, 2, 5]\n1 5</pre></div>\n<p>Negative <a class=\"gl\" href=\"#/glossary/index\" data-id=\"glossary/index\">indexes</a> count from the end: <code>-1</code> is the last item.</p>\n<h2 id=\"slicing\">Slicing</h2>\n<p><code>list[start:stop:step]</code> makes a <strong>new</strong> list. <code>stop</code> is not included.</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code>letters <span class=\"t-op\">=</span> <span class=\"t-op\">[</span><span class=\"t-str\">&quot;a&quot;</span><span class=\"t-op\">,</span> <span class=\"t-str\">&quot;b&quot;</span><span class=\"t-op\">,</span> <span class=\"t-str\">&quot;c&quot;</span><span class=\"t-op\">,</span> <span class=\"t-str\">&quot;d&quot;</span><span class=\"t-op\">,</span> <span class=\"t-str\">&quot;e&quot;</span><span class=\"t-op\">]</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span>letters<span class=\"t-op\">[</span><span class=\"t-num\">1</span><span class=\"t-op\">:</span><span class=\"t-num\">3</span><span class=\"t-op\">]</span><span class=\"t-op\">)</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span>letters<span class=\"t-op\">[</span><span class=\"t-op\">:</span><span class=\"t-op\">:</span><span class=\"t-num\">2</span><span class=\"t-op\">]</span><span class=\"t-op\">)</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span>letters<span class=\"t-op\">[</span><span class=\"t-op\">:</span><span class=\"t-op\">:</span><span class=\"t-op\">-</span><span class=\"t-num\">1</span><span class=\"t-op\">]</span><span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>[&#x27;b&#x27;, &#x27;c&#x27;]\n[&#x27;a&#x27;, &#x27;c&#x27;, &#x27;e&#x27;]\n[&#x27;e&#x27;, &#x27;d&#x27;, &#x27;c&#x27;, &#x27;b&#x27;, &#x27;a&#x27;]</pre></div>\n<h2 id=\"common-methods\">Common methods</h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Method</th><th>What it does</th><th>Returns</th></tr></thead><tbody><tr><td><code>append(x)</code></td><td>add <code>x</code> to the end</td><td><code>None</code></td></tr><tr><td><code>extend(iterable)</code></td><td>add every item from another <a class=\"gl\" href=\"#/glossary/iterable\" data-id=\"glossary/iterable\">iterable</a></td><td><code>None</code></td></tr><tr><td><code>insert(i, x)</code></td><td>put <code>x</code> at position <code>i</code></td><td><code>None</code></td></tr><tr><td><code>pop(i=-1)</code></td><td>remove and return the item at <code>i</code></td><td>the item</td></tr><tr><td><code>remove(x)</code></td><td>remove the first item equal to <code>x</code></td><td><code>None</code></td></tr><tr><td><code>sort()</code></td><td>sort in place</td><td><code>None</code></td></tr><tr><td><code>index(x)</code></td><td>position of the first <code>x</code></td><td><code>int</code></td></tr><tr><td><code>count(x)</code></td><td>how many times <code>x</code> appears</td><td><code>int</code></td></tr></tbody></table></div>\n<h2 id=\"gotcha-methods-that-change-the-list-return-none\">Gotcha: methods that change the list return None</h2>\n<p><code>sort()</code>, <code>append()</code> and friends change the list itself and return <code>None</code>. Assigning their result is a very common bug. Use <span class=\"missing\" title=\"not written yet\">sorted()</span> when you want a new sorted list.</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code>nums <span class=\"t-op\">=</span> <span class=\"t-op\">[</span><span class=\"t-num\">3</span><span class=\"t-op\">,</span> <span class=\"t-num\">1</span><span class=\"t-op\">,</span> <span class=\"t-num\">2</span><span class=\"t-op\">]</span>\nresult <span class=\"t-op\">=</span> nums<span class=\"t-op\">.</span>sort<span class=\"t-op\">(</span><span class=\"t-op\">)</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span>result<span class=\"t-op\">)</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span>nums<span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>None\n[1, 2, 3]</pre></div>\n<h2 id=\"gotcha-two-names-one-list\">Gotcha: two names, one list</h2>\n<p>Assigning a list to another name doesn't copy it. Both names point at the same list.</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code>a <span class=\"t-op\">=</span> <span class=\"t-op\">[</span><span class=\"t-num\">1</span><span class=\"t-op\">,</span> <span class=\"t-num\">2</span><span class=\"t-op\">]</span>\nb <span class=\"t-op\">=</span> a\nb<span class=\"t-op\">.</span>append<span class=\"t-op\">(</span><span class=\"t-num\">3</span><span class=\"t-op\">)</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span>a<span class=\"t-op\">)</span>\nc <span class=\"t-op\">=</span> a<span class=\"t-op\">.</span>copy<span class=\"t-op\">(</span><span class=\"t-op\">)</span>\nc<span class=\"t-op\">.</span>append<span class=\"t-op\">(</span><span class=\"t-num\">4</span><span class=\"t-op\">)</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span>a<span class=\"t-op\">,</span> c<span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>[1, 2, 3]\n[1, 2, 3] [1, 2, 3, 4]</pre></div>",
+   "signature_html": "<span class=\"t-bi\">list</span><span class=\"t-op\">(</span>iterable<span class=\"t-op\">=</span><span class=\"t-op\">(</span><span class=\"t-op\">)</span><span class=\"t-op\">)</span>"
+  },
+  {
+   "id": "errors/KeyError",
+   "section": "errors",
+   "slug": "KeyError",
+   "file": "content/errors/KeyError.md",
+   "title": "KeyError",
+   "summary": "Raised when you look up a dictionary key that isn't there.",
+   "signature": "KeyError(key)",
+   "aliases": [],
+   "related": [
+    {
+     "label": "dict",
+     "id": null
+    },
+    {
+     "label": "IndexError",
+     "id": null
+    },
+    {
+     "label": "LookupError",
+     "id": null
+    },
+    {
+     "label": "try",
+     "id": null
+    }
+   ],
+   "status": "draft",
+   "since": "",
+   "html": "<p><code>KeyError</code> means you asked a dict (or another mapping) for a key it doesn't contain. The error message shows the missing key.</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code>ages <span class=\"t-op\">=</span> <span class=\"t-op\">{</span><span class=\"t-str\">&quot;Ana&quot;</span><span class=\"t-op\">:</span> <span class=\"t-num\">31</span><span class=\"t-op\">,</span> <span class=\"t-str\">&quot;Ben&quot;</span><span class=\"t-op\">:</span> <span class=\"t-num\">27</span><span class=\"t-op\">}</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span>ages<span class=\"t-op\">[</span><span class=\"t-str\">&quot;Cal&quot;</span><span class=\"t-op\">]</span><span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>Traceback (most recent call last):\n  File &quot;&lt;string&gt;&quot;, line 2, in &lt;module&gt;\nKeyError: &#x27;Cal&#x27;</pre></div>\n<p>It's a subclass of <code>LookupError</code>, alongside <span class=\"missing\" title=\"not written yet\">IndexError</span>.</p>\n<h2 id=\"how-to-fix-it\">How to fix it</h2>\n<p><strong>1. Check first</strong> with <code>in</code>:</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code>ages <span class=\"t-op\">=</span> <span class=\"t-op\">{</span><span class=\"t-str\">&quot;Ana&quot;</span><span class=\"t-op\">:</span> <span class=\"t-num\">31</span><span class=\"t-op\">}</span>\n<span class=\"t-kw\">if</span> <span class=\"t-str\">&quot;Cal&quot;</span> <span class=\"t-kw\">in</span> ages<span class=\"t-op\">:</span>\n    <span class=\"t-bi\">print</span><span class=\"t-op\">(</span>ages<span class=\"t-op\">[</span><span class=\"t-str\">&quot;Cal&quot;</span><span class=\"t-op\">]</span><span class=\"t-op\">)</span>\n<span class=\"t-kw\">else</span><span class=\"t-op\">:</span>\n    <span class=\"t-bi\">print</span><span class=\"t-op\">(</span><span class=\"t-str\">&quot;no age for Cal&quot;</span><span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>no age for Cal</pre></div>\n<p><strong>2. Use <code>.get()</code></strong>, which returns a default instead of raising:</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code>ages <span class=\"t-op\">=</span> <span class=\"t-op\">{</span><span class=\"t-str\">&quot;Ana&quot;</span><span class=\"t-op\">:</span> <span class=\"t-num\">31</span><span class=\"t-op\">}</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span>ages<span class=\"t-op\">.</span>get<span class=\"t-op\">(</span><span class=\"t-str\">&quot;Cal&quot;</span><span class=\"t-op\">)</span><span class=\"t-op\">)</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span>ages<span class=\"t-op\">.</span>get<span class=\"t-op\">(</span><span class=\"t-str\">&quot;Cal&quot;</span><span class=\"t-op\">,</span> <span class=\"t-num\">0</span><span class=\"t-op\">)</span><span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>None\n0</pre></div>\n<p><strong>3. Catch it</strong> with <span class=\"missing\" title=\"not written yet\">try</span> when a missing key is truly unusual:</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code>ages <span class=\"t-op\">=</span> <span class=\"t-op\">{</span><span class=\"t-str\">&quot;Ana&quot;</span><span class=\"t-op\">:</span> <span class=\"t-num\">31</span><span class=\"t-op\">}</span>\n<span class=\"t-kw\">try</span><span class=\"t-op\">:</span>\n    <span class=\"t-bi\">print</span><span class=\"t-op\">(</span>ages<span class=\"t-op\">[</span><span class=\"t-str\">&quot;Cal&quot;</span><span class=\"t-op\">]</span><span class=\"t-op\">)</span>\n<span class=\"t-kw\">except</span> <span class=\"t-bi\">KeyError</span> <span class=\"t-kw\">as</span> err<span class=\"t-op\">:</span>\n    <span class=\"t-bi\">print</span><span class=\"t-op\">(</span><span class=\"t-str\">&quot;missing key:&quot;</span><span class=\"t-op\">,</span> err<span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>missing key: &#x27;Cal&#x27;</pre></div>\n<h2 id=\"common-causes\">Common causes</h2>\n<ul><li>A typo or different capitalisation: <code>&quot;cal&quot;</code> is not <code>&quot;Cal&quot;</code>.</li><li>The key is a different type: <code>1</code> and <code>&quot;1&quot;</code> are different keys.</li><li>Reading a key before it was ever added.</li></ul>",
+   "signature_html": "<span class=\"t-bi\">KeyError</span><span class=\"t-op\">(</span>key<span class=\"t-op\">)</span>"
+  },
+  {
+   "id": "glossary/hashable",
+   "section": "glossary",
+   "slug": "hashable",
+   "file": "content/glossary/hashable.md",
+   "title": "hashable",
+   "summary": "Has a fixed hash value, so it can be a dict key or a set member.",
+   "signature": "",
+   "aliases": [
+    "hash"
+   ],
+   "related": [
+    {
+     "label": "mutable",
+     "id": "glossary/mutable"
+    },
+    {
+     "label": "dict",
+     "id": null
+    },
+    {
+     "label": "set",
+     "id": null
+    }
+   ],
+   "status": "draft",
+   "since": "",
+   "html": "<p>A <strong>hashable</strong> object has a hash (a number from <code>hash(obj)</code>) that never changes while it exists. Dicts and sets use that number to find items fast, so only hashable objects can be dict keys or set members.</p>\n<p>Most <a class=\"gl\" href=\"#/glossary/mutable\" data-id=\"glossary/mutable\">immutable</a> built-ins are hashable. Mutable containers aren't, because their contents (and so their hash) could change.</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code><span class=\"t-bi\">print</span><span class=\"t-op\">(</span><span class=\"t-bi\">hash</span><span class=\"t-op\">(</span><span class=\"t-str\">&quot;abc&quot;</span><span class=\"t-op\">)</span> <span class=\"t-op\">==</span> <span class=\"t-bi\">hash</span><span class=\"t-op\">(</span><span class=\"t-str\">&quot;abc&quot;</span><span class=\"t-op\">)</span><span class=\"t-op\">)</span>\nd <span class=\"t-op\">=</span> <span class=\"t-op\">{</span><span class=\"t-op\">(</span><span class=\"t-num\">1</span><span class=\"t-op\">,</span> <span class=\"t-num\">2</span><span class=\"t-op\">)</span><span class=\"t-op\">:</span> <span class=\"t-str\">&quot;tuple key works&quot;</span><span class=\"t-op\">}</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span>d<span class=\"t-op\">[</span><span class=\"t-op\">(</span><span class=\"t-num\">1</span><span class=\"t-op\">,</span> <span class=\"t-num\">2</span><span class=\"t-op\">)</span><span class=\"t-op\">]</span><span class=\"t-op\">)</span>\nd<span class=\"t-op\">[</span><span class=\"t-op\">[</span><span class=\"t-num\">1</span><span class=\"t-op\">,</span> <span class=\"t-num\">2</span><span class=\"t-op\">]</span><span class=\"t-op\">]</span> <span class=\"t-op\">=</span> <span class=\"t-str\">&quot;list key fails&quot;</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>True\ntuple key works\nTraceback (most recent call last):\n  File &quot;&lt;string&gt;&quot;, line 4, in &lt;module&gt;\nTypeError: unhashable type: &#x27;list&#x27;</pre></div>",
+   "signature_html": ""
+  },
+  {
+   "id": "glossary/index",
+   "section": "glossary",
+   "slug": "index",
+   "file": "content/glossary/index.md",
+   "title": "index",
+   "summary": "The position of an item in a sequence, counting from 0.",
+   "signature": "",
+   "aliases": [
+    "indexes",
+    "indices",
+    "indexing"
+   ],
+   "related": [
+    {
+     "label": "list",
+     "id": "structures/list"
+    },
+    {
+     "label": "len()",
+     "id": "builtins/len"
+    },
+    {
+     "label": "IndexError",
+     "id": null
+    }
+   ],
+   "status": "draft",
+   "since": "",
+   "html": "<p>An <strong>index</strong> is an item's position in a sequence such as a list, tuple or string. Python counts from <strong>0</strong>, so the first item is at index 0 and the last is at <code>len(seq) - 1</code>. Negative indexes count back from the end: <code>-1</code> is the last item.</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code>word <span class=\"t-op\">=</span> <span class=\"t-str\">&quot;python&quot;</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span>word<span class=\"t-op\">[</span><span class=\"t-num\">0</span><span class=\"t-op\">]</span><span class=\"t-op\">,</span> word<span class=\"t-op\">[</span><span class=\"t-num\">5</span><span class=\"t-op\">]</span><span class=\"t-op\">,</span> word<span class=\"t-op\">[</span><span class=\"t-op\">-</span><span class=\"t-num\">1</span><span class=\"t-op\">]</span><span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>p n n</pre></div>",
+   "signature_html": ""
+  },
+  {
+   "id": "glossary/iterable",
+   "section": "glossary",
+   "slug": "iterable",
+   "file": "content/glossary/iterable.md",
+   "title": "iterable",
+   "summary": "Any object you can loop over with for, one item at a time.",
+   "signature": "",
+   "aliases": [
+    "iterables"
+   ],
+   "related": [
+    {
+     "label": "iterator",
+     "id": "glossary/iterator"
+    },
+    {
+     "label": "for",
+     "id": "keywords/for"
+    },
+    {
+     "label": "list",
+     "id": "structures/list"
+    }
+   ],
+   "status": "draft",
+   "since": "",
+   "html": "<p>An <strong>iterable</strong> is anything a <code>for</code> loop can walk through: lists, tuples, strings, dicts, sets, ranges, files and generators are all iterables.</p>\n<p>Technically, an object is iterable if <code>iter(obj)</code> works on it, which means it has an <code>__iter__</code> method (or an old-style <code>__getitem__</code>). Calling <code>iter()</code> gives you an <a class=\"ref\" href=\"#/glossary/iterator\"><code>iterator</code></a>, and that's what the loop actually pulls items from.</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code><span class=\"t-kw\">for</span> ch <span class=\"t-kw\">in</span> <span class=\"t-str\">&quot;hi&quot;</span><span class=\"t-op\">:</span>\n    <span class=\"t-bi\">print</span><span class=\"t-op\">(</span>ch<span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>h\ni</pre></div>\n<p>Not iterable: numbers. <code>for n in 5:</code> raises <code>TypeError: &#x27;int&#x27; object is not iterable</code>.</p>",
+   "signature_html": ""
+  },
+  {
+   "id": "glossary/iterator",
+   "section": "glossary",
+   "slug": "iterator",
+   "file": "content/glossary/iterator.md",
+   "title": "iterator",
+   "summary": "An object that hands out items one at a time with next(), and remembers where it is.",
+   "signature": "",
+   "aliases": [
+    "iterators"
+   ],
+   "related": [
+    {
+     "label": "iterable",
+     "id": "glossary/iterable"
+    },
+    {
+     "label": "zip()",
+     "id": "builtins/zip"
+    },
+    {
+     "label": "lazy",
+     "id": "glossary/lazy"
+    }
+   ],
+   "status": "draft",
+   "since": "",
+   "html": "<p>An <strong>iterator</strong> produces the items of an <a class=\"gl\" href=\"#/glossary/iterable\" data-id=\"glossary/iterable\">iterable</a> one at a time. Each call to <code>next()</code> gives the next item. When there are none left, it raises <code>StopIteration</code>, which is how a <code>for</code> loop knows to stop.</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code>it <span class=\"t-op\">=</span> <span class=\"t-bi\">iter</span><span class=\"t-op\">(</span><span class=\"t-op\">[</span><span class=\"t-num\">1</span><span class=\"t-op\">,</span> <span class=\"t-num\">2</span><span class=\"t-op\">]</span><span class=\"t-op\">)</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span><span class=\"t-bi\">next</span><span class=\"t-op\">(</span>it<span class=\"t-op\">)</span><span class=\"t-op\">)</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span><span class=\"t-bi\">next</span><span class=\"t-op\">(</span>it<span class=\"t-op\">)</span><span class=\"t-op\">)</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span><span class=\"t-bi\">next</span><span class=\"t-op\">(</span>it<span class=\"t-op\">)</span><span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>1\n2\nTraceback (most recent call last):\n  File &quot;&lt;string&gt;&quot;, line 4, in &lt;module&gt;\nStopIteration</pre></div>\n<p>Iterators are used up: once you've gone through one, it stays empty. That's why looping over the same <a class=\"ref\" href=\"#/builtins/zip\"><code>zip()</code></a> result twice gives nothing the second time. A list is iterable but not an iterator, so you can loop over it as often as you like.</p>",
+   "signature_html": ""
+  },
+  {
+   "id": "glossary/lazy",
+   "section": "glossary",
+   "slug": "lazy",
+   "file": "content/glossary/lazy.md",
+   "title": "lazy",
+   "summary": "Works out values only when they're asked for, instead of all at once up front.",
+   "signature": "",
+   "aliases": [
+    "lazy evaluation",
+    "lazily"
+   ],
+   "related": [
+    {
+     "label": "iterator",
+     "id": "glossary/iterator"
+    },
+    {
+     "label": "zip()",
+     "id": "builtins/zip"
+    },
+    {
+     "label": "range",
+     "id": null
+    }
+   ],
+   "status": "draft",
+   "since": "",
+   "html": "<p>A <strong>lazy</strong> object doesn't compute its results until you ask for them. <span class=\"missing\" title=\"not written yet\">range</span>, <a class=\"ref\" href=\"#/builtins/zip\"><code>zip()</code></a>, <span class=\"missing\" title=\"not written yet\">enumerate</span>, <code>map()</code>, <code>filter()</code> and generators are lazy. This saves memory: <code>range(1_000_000_000)</code> takes up almost no space, because the numbers are made one at a time.</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code>big <span class=\"t-op\">=</span> <span class=\"t-bi\">range</span><span class=\"t-op\">(</span><span class=\"t-num\">1_000_000_000</span><span class=\"t-op\">)</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span>big<span class=\"t-op\">[</span><span class=\"t-num\">5</span><span class=\"t-op\">]</span><span class=\"t-op\">)</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span><span class=\"t-bi\">len</span><span class=\"t-op\">(</span>big<span class=\"t-op\">)</span><span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>5\n1000000000</pre></div>",
+   "signature_html": ""
+  },
+  {
+   "id": "glossary/mutable",
+   "section": "glossary",
+   "slug": "mutable",
+   "file": "content/glossary/mutable.md",
+   "title": "mutable",
+   "summary": "Can be changed in place after it's created. Lists, dicts and sets are mutable.",
+   "signature": "",
+   "aliases": [
+    "mutability",
+    "immutable"
+   ],
+   "related": [
+    {
+     "label": "list",
+     "id": "structures/list"
+    },
+    {
+     "label": "hashable",
+     "id": "glossary/hashable"
+    }
+   ],
+   "status": "draft",
+   "since": "",
+   "html": "<p>A <strong>mutable</strong> object can be changed after it's created without making a new object. An <strong>immutable</strong> one can't: any \"change\" builds a new object instead.</p>\n<div class=\"table-wrap\"><table><thead><tr><th>Mutable</th><th>Immutable</th></tr></thead><tbody><tr><td><code>list</code>, <code>dict</code>, <code>set</code>, <code>bytearray</code></td><td><code>int</code>, <code>float</code>, <code>str</code>, <code>tuple</code>, <code>frozenset</code>, <code>bytes</code></td></tr></tbody></table></div>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code>word <span class=\"t-op\">=</span> <span class=\"t-str\">&quot;cat&quot;</span>\nupper <span class=\"t-op\">=</span> word<span class=\"t-op\">.</span>upper<span class=\"t-op\">(</span><span class=\"t-op\">)</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span>word<span class=\"t-op\">,</span> upper<span class=\"t-op\">)</span>\n\nnums <span class=\"t-op\">=</span> <span class=\"t-op\">[</span><span class=\"t-num\">1</span><span class=\"t-op\">,</span> <span class=\"t-num\">2</span><span class=\"t-op\">]</span>\nnums<span class=\"t-op\">.</span>append<span class=\"t-op\">(</span><span class=\"t-num\">3</span><span class=\"t-op\">)</span>\n<span class=\"t-bi\">print</span><span class=\"t-op\">(</span>nums<span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>cat CAT\n[1, 2, 3]</pre></div>\n<p><code>word.upper()</code> couldn't change <code>word</code>, so it returned a new string. <code>nums.append()</code> changed the list itself.</p>\n<p>Why it matters: if two names point at the same mutable object, a change through one name shows up through the other.</p>",
+   "signature_html": ""
+  },
+  {
+   "id": "glossary/truthy",
+   "section": "glossary",
+   "slug": "truthy",
+   "file": "content/glossary/truthy.md",
+   "title": "truthy",
+   "summary": "A value that counts as true in an if or while. Its opposite is falsy.",
+   "signature": "",
+   "aliases": [
+    "truthiness",
+    "falsy"
+   ],
+   "related": [
+    {
+     "label": "if",
+     "id": "keywords/if"
+    },
+    {
+     "label": "bool()",
+     "id": null
+    }
+   ],
+   "status": "draft",
+   "since": "",
+   "html": "<p>Python lets any value be used as a condition. <strong>Falsy</strong> values act like <code>False</code>; everything else is <strong>truthy</strong>.</p>\n<p>The falsy values are: <code>False</code>, <code>None</code>, zero of any number type (<code>0</code>, <code>0.0</code>), and empty containers (<code>&quot;&quot;</code>, <code>[]</code>, <code>()</code>, <code>{}</code>, <code>set()</code>, <code>range(0)</code>).</p>\n<div class=\"code\"><div class=\"code-head\"><span>python</span><button class=\"copy\" type=\"button\">copy</button></div><pre><code><span class=\"t-kw\">for</span> value <span class=\"t-kw\">in</span> <span class=\"t-op\">[</span><span class=\"t-num\">0</span><span class=\"t-op\">,</span> <span class=\"t-num\">7</span><span class=\"t-op\">,</span> <span class=\"t-str\">&quot;&quot;</span><span class=\"t-op\">,</span> <span class=\"t-str\">&quot;hi&quot;</span><span class=\"t-op\">,</span> <span class=\"t-op\">[</span><span class=\"t-op\">]</span><span class=\"t-op\">,</span> <span class=\"t-op\">[</span><span class=\"t-num\">0</span><span class=\"t-op\">]</span><span class=\"t-op\">,</span> <span class=\"t-const\">None</span><span class=\"t-op\">]</span><span class=\"t-op\">:</span>\n    <span class=\"t-bi\">print</span><span class=\"t-op\">(</span><span class=\"t-bi\">repr</span><span class=\"t-op\">(</span>value<span class=\"t-op\">)</span><span class=\"t-op\">,</span> <span class=\"t-bi\">bool</span><span class=\"t-op\">(</span>value<span class=\"t-op\">)</span><span class=\"t-op\">)</span></code></pre></div>\n<div class=\"output\"><div class=\"code-head\"><span>output</span></div><pre>0 False\n7 True\n&#x27;&#x27; False\n&#x27;hi&#x27; True\n[] False\n[0] True\nNone False</pre></div>\n<p><code>[0]</code> is truthy: the list isn't empty, even though the item inside is falsy.</p>",
+   "signature_html": ""
+  }
+ ],
+ "wanted": [
+  {
+   "ref": "dict",
+   "from": [
+    "builtins/len",
+    "builtins/zip",
+    "errors/KeyError",
+    "glossary/hashable"
+   ]
+  },
+  {
+   "ref": "IndexError",
+   "from": [
+    "builtins/len",
+    "errors/KeyError",
+    "glossary/index",
+    "structures/list"
+   ]
+  },
+  {
+   "ref": "enumerate",
+   "from": [
+    "builtins/zip",
+    "glossary/lazy",
+    "keywords/for"
+   ]
+  },
+  {
+   "ref": "bool",
+   "from": [
+    "glossary/truthy",
+    "keywords/if"
+   ]
+  },
+  {
+   "ref": "range",
+   "from": [
+    "glossary/lazy",
+    "keywords/for"
+   ]
+  },
+  {
+   "ref": "break",
+   "from": [
+    "keywords/for"
+   ]
+  },
+  {
+   "ref": "continue",
+   "from": [
+    "keywords/for"
+   ]
+  },
+  {
+   "ref": "in",
+   "from": [
+    "keywords/for"
+   ]
+  },
+  {
+   "ref": "LookupError",
+   "from": [
+    "errors/KeyError"
+   ]
+  },
+  {
+   "ref": "map",
+   "from": [
+    "builtins/zip"
+   ]
+  },
+  {
+   "ref": "match",
+   "from": [
+    "keywords/if"
+   ]
+  },
+  {
+   "ref": "set",
+   "from": [
+    "glossary/hashable"
+   ]
+  },
+  {
+   "ref": "sorted",
+   "from": [
+    "structures/list"
+   ]
+  },
+  {
+   "ref": "str",
+   "from": [
+    "builtins/len"
+   ]
+  },
+  {
+   "ref": "try",
+   "from": [
+    "errors/KeyError"
+   ]
+  },
+  {
+   "ref": "tuple",
+   "from": [
+    "structures/list"
+   ]
+  },
+  {
+   "ref": "while",
+   "from": [
+    "keywords/for"
+   ]
+  }
+ ]
+}
