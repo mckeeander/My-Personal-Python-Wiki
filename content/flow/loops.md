@@ -4,7 +4,7 @@ summary: Repeating code with for and while, plus break, continue and the loop el
 order: 02
 aliases: [while loop, iteration]
 related: [for, while, break, continue, range(), enumerate(), zip()]
-status: draft
+status: reviewed
 ---
 Python has two loops:
 
