@@ -44,6 +44,22 @@ async function start() {
   }
   window.addEventListener("hashchange", route);
   route();
+  checkForUpdate();
+}
+
+// Browsers may keep this script and the stylesheet for up to 10 minutes after an update. tools/build.py
+// puts a fingerprint of each in index.html (app.js?v=...), so ask for a fresh index.html and compare:
+// if it names a newer script than the one running, reload once to get the new version.
+async function checkForUpdate() {
+  try {
+    const mine = document.querySelector('script[src*="js/app.js"]')?.src.match(/v=(\w+)/)?.[1];
+    const page = await (await fetch("index.html", { cache: "no-cache" })).text();
+    const latest = page.match(/js\/app\.js\?v=(\w+)/)?.[1];
+    if (!mine || !latest || mine === latest) return;
+    if (sessionStorage.getItem("pywiki-reloaded-for") === latest) return;   // already tried: don't loop
+    sessionStorage.setItem("pywiki-reloaded-for", latest);
+    location.replace(location.pathname + "?v=" + Date.now() + location.hash);
+  } catch { /* offline, or opened from disk: keep what we have */ }
 }
 
 /* ------------------------------------------------------------ helpers */

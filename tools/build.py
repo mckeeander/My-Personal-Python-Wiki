@@ -16,6 +16,7 @@ It only uses the standard library, so there is nothing to install.
 """
 
 import builtins
+import hashlib
 import html
 import io
 import json
@@ -505,7 +506,25 @@ def build() -> int:
     }
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"Wrote {len(entries)} entries to {OUT.relative_to(ROOT)}")
+    stamp_assets()
     return 0
+
+
+def stamp_assets() -> None:
+    """Put a fingerprint of css/site.css and js/app.js into index.html's links to them.
+
+    GitHub Pages lets browsers keep a copy of each file for 10 minutes. With the fingerprint in the
+    link (site.css?v=3fa2c1d0), a new index.html asks for the new files by a new name, so it never
+    gets paired with an old cached stylesheet or script.
+    """
+    page = ROOT / "index.html"
+    text = page.read_text(encoding="utf-8")
+    for asset in ("css/site.css", "js/app.js"):
+        digest = hashlib.sha256((ROOT / asset).read_bytes()).hexdigest()[:8]
+        text, n = re.subn(rf'"{re.escape(asset)}(\?v=\w+)?"', f'"{asset}?v={digest}"', text)
+        if n != 1:
+            raise SystemExit(f"index.html: expected one link to {asset}, found {n}")
+    page.write_text(text, encoding="utf-8")
 
 
 if __name__ == "__main__":
