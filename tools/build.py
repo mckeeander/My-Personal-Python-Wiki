@@ -419,6 +419,7 @@ def load_entries(sections: list[dict]) -> list[dict]:
             "related": meta.get("related", []),
             "status": status,
             "since": meta.get("since", ""),
+            "parent": meta.get("parent", ""),  # errors: the class this exception inherits from
             "order": meta.get("order", ""),
             "_body": body,
             "anchors": find_anchors(body),

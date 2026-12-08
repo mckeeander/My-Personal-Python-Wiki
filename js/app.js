@@ -158,8 +158,53 @@ function drawSection(id) {
     <p class="lead">${esc(s.blurb)}</p>
     ${progressBar(c, s.target)}
     <p class="crumbs" style="margin-top:8px">${c.total} of ~${s.target} written · ${c.reviewed} reviewed · ${c.mastered} mastered</p>
-    <div class="entry-list" style="margin-top:18px">${rows || emptyState(id)}</div>
+    ${id === "errors" && entries.length ? errorTree(entries) : `<div class="entry-list" style="margin-top:18px">${rows || emptyState(id)}</div>`}
   `, s.title);
+}
+
+/* ------------------------------------------------------------ error family tree */
+// Each error entry names its parent class in `parent:`; this draws the whole tree.
+function errorFamily(entries) {
+  const byTitle = new Map(entries.map((e) => [e.title, e]));
+  const kids = new Map();
+  for (const e of entries) {
+    const p = byTitle.has(e.parent) ? e.parent : "";
+    if (!kids.has(p)) kids.set(p, []);
+    kids.get(p).push(e);
+  }
+  for (const list of kids.values()) list.sort((a, b) => a.title.localeCompare(b.title));
+  return { byTitle, kids };
+}
+
+function errorTree(entries) {
+  const { kids } = errorFamily(entries);
+  const node = (e) => {
+    const children = kids.get(e.title) || [];
+    const label = `<a href="#/${e.id}" title="${esc(e.summary)}"><code>${esc(e.title)}</code></a>
+      ${e.status !== "draft" ? pill(e.status) : ""}<span class="t-sum">${esc(e.summary)}</span>`;
+    if (!children.length) return `<li class="leaf">${label}</li>`;
+    return `<li><details open><summary>${label}<span class="t-count">${children.length}</span></summary>
+      <ul>${children.map(node).join("")}</ul></details></li>`;
+  };
+  return `<div class="tree-tools">
+      <button type="button" class="copy" data-tree="open">expand all</button>
+      <button type="button" class="copy" data-tree="close">collapse all</button>
+      <span>Catching a class also catches everything below it.</span>
+    </div>
+    <ul class="tree panel">${(kids.get("") || []).map(node).join("")}</ul>`;
+}
+
+function errorLineage(e) {
+  const { byTitle, kids } = errorFamily(bySection.get("errors"));
+  const chain = [];
+  for (let cur = e; cur; cur = byTitle.get(cur.parent)) {
+    chain.unshift(cur);
+    if (chain.length > 12) break;
+  }
+  const path = chain.map((x) => x === e ? `<b>${esc(x.title)}</b>` : `<a href="#/${x.id}">${esc(x.title)}</a>`).join(` <span class="arrow">›</span> `);
+  const children = (kids.get(e.title) || []).map((k) => `<a class="chip" href="#/${k.id}">${esc(k.title)}</a>`).join("");
+  return `<div class="lineage panel"><div><span class="label">family</span>${path}</div>
+    ${children ? `<div><span class="label">subclasses</span><span class="chips">${children}</span></div>` : ""}</div>`;
 }
 
 function emptyState(id) {
@@ -208,6 +253,7 @@ function drawEntry(e) {
       ${e.signature_html ? `<div class="signature"><code>${e.signature_html}</code></div>` : ""}
       <p class="lead">${esc(e.summary)}</p>
     </header>
+    ${e.section === "errors" ? errorLineage(e) : ""}
     ${(e.anchors || []).length >= 4 ? `<nav class="jump panel" aria-label="Methods on this page">
       <h2>Methods on this page <span>${e.anchors.length}</span></h2>
       <div class="chips">${e.anchors.map((a) => `<a class="chip" href="#/${e.id}/${a.anchor}" title="${esc(a.summary)}">${esc(a.title.split(".").pop())}</a>`).join("")}</div>
@@ -331,6 +377,11 @@ function setupMisc() {
       catch { copy.textContent = "failed"; }
       copy.classList.add("done");
       setTimeout(() => { copy.textContent = "copy"; copy.classList.remove("done"); }, 1400);
+      return;
+    }
+    const treeBtn = ev.target.closest("[data-tree]");
+    if (treeBtn) {
+      for (const d of document.querySelectorAll(".tree details")) d.open = treeBtn.dataset.tree === "open";
       return;
     }
     const jump = ev.target.closest("[data-jump]");

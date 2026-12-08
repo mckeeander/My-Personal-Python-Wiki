@@ -3,6 +3,7 @@ title: KeyError
 summary: Raised when you look up a dictionary key that isn't there.
 signature: KeyError(key)
 related: [dict, IndexError, LookupError, try]
+parent: LookupError
 status: draft
 ---
 `KeyError` means you asked a dict (or another mapping) for a key it doesn't contain. The error message shows the missing key.

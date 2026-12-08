@@ -5,7 +5,7 @@
   {"id": "structures", "title": "Data Structures", "glyph": "[ ]", "target": 11, "blurb": "Containers for many values: list, tuple, dict, set, and their standard-library cousins."},
   {"id": "operators", "title": "Operators", "glyph": "+=", "target": 8, "blurb": "Arithmetic, comparison, logical, bitwise, identity, membership, slicing and unpacking."},
   {"id": "flow", "title": "Flow & Concepts", "glyph": "->", "target": 30, "blurb": "How programs run: branching, loops, functions, scope, classes, generators and more."},
-  {"id": "errors", "title": "Errors", "glyph": "!!", "target": 70, "blurb": "Every built-in exception and warning: what raises it and how to fix it."},
-  {"id": "dunders", "title": "Dunder Methods", "glyph": "__", "target": 10, "blurb": "The double-underscore methods that let your own classes work with Python's syntax."},
+  {"id": "errors", "title": "Errors", "glyph": "!!", "target": 68, "blurb": "Every built-in exception and warning, as a family tree: what raises each one and how to fix it."},
+  {"id": "dunders", "title": "Dunder Methods", "glyph": "__", "target": 11, "blurb": "The double-underscore methods that let your own classes work with Python's syntax."},
   {"id": "glossary", "title": "Glossary", "glyph": "a-z", "target": 150, "blurb": "Plain-language definitions of the terms everything else is written in."}
 ]
