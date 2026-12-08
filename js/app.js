@@ -109,12 +109,11 @@ function drawHome() {
   render(`
     <section class="hero panel">
       ${progressBar(all, target)}
-      <div class="legend"><span><i style="background:var(--good)"></i>mastered</span><span><i style="background:var(--accent2)"></i>reviewed</span><span><i style="background:rgba(251,191,36,.7)"></i>draft</span><span>of ~${target} planned entries</span></div>
+      <div class="legend"><span><i style="background:var(--good)"></i>mastered</span><span><i style="background:var(--accent2)"></i>reviewed</span><span><i style="background:rgba(251,191,36,.7)"></i>draft</span></div>
       <div class="totals">
-        <div><b>${all.total}</b><span>entries written</span></div>
+        <div><b>${all.total}</b><span>written</span></div>
         <div><b>${all.reviewed}</b><span>reviewed</span></div>
         <div><b>${all.mastered}</b><span>mastered</span></div>
-        <div><b>${(DATA.wanted || []).length}</b><span>wanted pages</span></div>
       </div>
     </section>
     <div class="section-head"><h2>Sections</h2><span class="kbd-hint">press <kbd>/</kbd> to search</span></div>
@@ -420,6 +419,8 @@ function hideHovercard() { clearTimeout(hoverTimer); $("#hovercard").hidden = tr
 
 /* ------------------------------------------------------------ copy, refresh, A–Z */
 function setupMisc() {
+  // iOS Safari only shows :active (pressed) styles when the page listens for touches.
+  document.addEventListener("touchstart", () => {}, { passive: true });
   document.addEventListener("click", async (ev) => {
     const copy = ev.target.closest(".copy");
     if (copy) {
