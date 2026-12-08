@@ -38,12 +38,10 @@ async function start() {
       SEARCH.push({ title: a.title, aliases: [bare], summary: a.summary, html: "", href: `#/${e.id}/${a.anchor}`, label: e.section === "stdlib" ? `${e.title} module` : `${e.title} method` });
     }
   }
-  drawFooter();
-  setupSearch();
-  setupHovercards();
-  setupMisc();
-  setupRunner();
-  Review.setup();
+  // Each feature starts on its own: if one fails, the pages still show.
+  for (const setup of [drawFooter, setupSearch, setupHovercards, setupMisc, setupRunner, () => Review.setup()]) {
+    try { setup(); } catch (err) { console.error(err); }
+  }
   window.addEventListener("hashchange", route);
   route();
 }
@@ -333,6 +331,12 @@ function score(e, q) {
 let reopenSearch = () => {};
 
 function setupSearch() {
+  // A phone can keep an older copy of index.html for a while after an update. Add any search
+  // pieces that copy lacks, so this script still works with it.
+  if (!$("#searchPanel")) $("#results")?.remove();   // the old copy had the results list inside the box
+  if (!$(".search-clear")) $(".search").insertAdjacentHTML("beforeend", `<button class="search-clear" type="button" aria-label="Clear search" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg></button>`);
+  if (!$(".search-cancel")) $(".search").insertAdjacentHTML("afterend", `<button class="search-cancel" type="button">Cancel</button>`);
+  if (!$("#searchPanel")) $(".topbar").insertAdjacentHTML("afterend", `<div class="search-panel" id="searchPanel" hidden><ul id="results" class="results" role="listbox"></ul></div>`);
   const input = $("#search"), list = $("#results"), panel = $("#searchPanel");
   const box = $(".search"), clearBtn = $(".search-clear"), cancelBtn = $(".search-cancel");
   let hits = [], active = 0;
