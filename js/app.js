@@ -109,6 +109,7 @@ function route() {
     }
   }
   else drawNotFound(parts.join("/"));
+  reopenSearch();   // came Back to a page you'd searched from: show that search again
 }
 
 /* ------------------------------------------------------------ home */
@@ -326,8 +327,14 @@ function score(e, q) {
   return 0;
 }
 
+// Search opens a full-width panel over a darkened page, so results get the whole width for their text.
+// Picking a result remembers the search in the browser history, so going back (or swiping back)
+// reopens it with the same words still typed.
+let reopenSearch = () => {};
+
 function setupSearch() {
-  const input = $("#search"), list = $("#results");
+  const input = $("#search"), list = $("#results"), panel = $("#searchPanel");
+  const box = $(".search"), clearBtn = $(".search-clear"), cancelBtn = $(".search-cancel");
   let hits = [], active = 0;
 
   // iPhones scroll the page when a text box takes focus, even one in a sticky bar that's already in
@@ -341,45 +348,96 @@ function setupSearch() {
     input.focus({ preventScroll: true });
   });
 
+  const isOpen = () => document.body.classList.contains("searching");
+  function open() {
+    if (isOpen()) return;
+    document.body.classList.add("searching");
+    panel.hidden = false;
+    show();
+  }
+  // Close the panel and empty the box. The page underneath stays as it was.
+  function close() {
+    document.body.classList.remove("searching");
+    panel.hidden = true;
+    input.value = "";
+    input.blur();
+    show();
+    if (history.state?.search != null) history.replaceState(null, "", location.href);
+  }
+  // Go to a result. First note the search on the current history entry, so Back can reopen it.
+  function go(href) {
+    if (href === location.hash) { close(); return; }
+    history.replaceState({ search: input.value }, "", location.href);
+    document.body.classList.remove("searching");
+    panel.hidden = true;
+    input.value = "";
+    input.blur();
+    show();
+    location.hash = href;
+  }
+  reopenSearch = () => {
+    const q = history.state?.search;
+    if (q == null) return;
+    input.value = q;
+    open();
+    show();
+    input.focus({ preventScroll: true });
+  };
+
   function show() {
+    const typed = input.value.length > 0;
+    clearBtn.hidden = !typed;
+    box.classList.toggle("has-text", typed);
     const q = input.value.trim().toLowerCase().replace(/\(\)$/, "");
-    if (!q) { list.hidden = true; return; }
+    if (!q) {
+      hits = [];
+      list.innerHTML = `<li class="empty">Search pages, methods and glossary terms. Typos are fine.</li>`;
+      return;
+    }
     let scored = SEARCH.map((e) => [score(e, q), e]).filter(([s]) => s > 0);
     // Typo matches (scores 5-25) only help when nothing matches the name itself.
     if (scored.some(([s]) => s >= 50)) scored = scored.filter(([s]) => s >= 30 || s === 10);
-    hits = scored.sort((a, b) => b[0] - a[0]).slice(0, 8).map(([, e]) => e);
+    hits = scored.sort((a, b) => b[0] - a[0]).slice(0, 12).map(([, e]) => e);
     active = 0;
     list.innerHTML = hits.length
       ? hits.map((e, n) => `<li class="${n === 0 ? "active" : ""}" role="option"><a href="${e.href}">
           <span class="r-section">${esc(e.label)}</span><span class="r-title">${esc(e.title)}</span>
           <span class="r-summary">${esc(e.summary)}</span></a></li>`).join("")
       : `<li class="empty">No match for "${esc(input.value)}" yet. Maybe it's a page to write?</li>`;
-    list.hidden = false;
   }
   function move(by) {
     if (!hits.length) return;
     active = (active + by + hits.length) % hits.length;
     [...list.children].forEach((li, n) => li.classList.toggle("active", n === active));
+    list.children[active].scrollIntoView({ block: "nearest" });
   }
-  function close() { list.hidden = true; input.value = ""; input.blur(); }
 
   input.addEventListener("input", show);
-  input.addEventListener("focus", show);
+  input.addEventListener("focus", open);
   input.addEventListener("keydown", (ev) => {
     if (ev.key === "ArrowDown") { ev.preventDefault(); move(1); }
     else if (ev.key === "ArrowUp") { ev.preventDefault(); move(-1); }
-    else if (ev.key === "Enter" && hits[active]) { location.hash = hits[active].href; close(); }
+    else if (ev.key === "Enter" && hits[active]) go(hits[active].href);
     else if (ev.key === "Escape") close();
   });
-  list.addEventListener("click", (ev) => { if (ev.target.closest("a")) close(); });
-  document.addEventListener("click", (ev) => { if (!ev.target.closest(".search")) list.hidden = true; });
+  // The x empties the box but keeps you searching. pointerdown is cancelled so the box keeps focus
+  // (and the phone keyboard stays up).
+  clearBtn.addEventListener("pointerdown", (ev) => ev.preventDefault());
+  clearBtn.addEventListener("click", () => { input.value = ""; show(); input.focus({ preventScroll: true }); });
+  cancelBtn.addEventListener("click", close);
+  panel.addEventListener("click", (ev) => {
+    const a = ev.target.closest("a");
+    if (a) { ev.preventDefault(); go(a.getAttribute("href")); }
+    else if (!ev.target.closest("li")) close();   // a tap on the dark area below the results
+  });
   document.addEventListener("keydown", (ev) => {
     const typing = /INPUT|TEXTAREA/.test(document.activeElement.tagName);
     if (!typing && (ev.key === "/" || (ev.key === "k" && (ev.ctrlKey || ev.metaKey)))) {
       ev.preventDefault();
       input.focus();
-    }
+    } else if (ev.key === "Escape" && isOpen()) close();
   });
+  show();
 }
 
 /* ------------------------------------------------------------ glossary hover cards */
