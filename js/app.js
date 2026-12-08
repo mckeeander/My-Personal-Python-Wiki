@@ -37,7 +37,6 @@ async function start() {
       SEARCH.push({ title: a.title, aliases: [bare], summary: a.summary, html: "", href: `#/${e.id}/${a.anchor}`, label: `${e.title} method` });
     }
   }
-  drawSidebar();
   setupSearch();
   setupHovercards();
   setupMisc();
@@ -70,8 +69,6 @@ function render(html, title) {
   document.title = title ? `${title} · py.wiki` : "py.wiki";
   window.scrollTo(0, 0);
   hideHovercard();
-  document.body.classList.remove("menu-open");
-  $("#menuBtn").setAttribute("aria-expanded", "false");
 }
 
 /* ------------------------------------------------------------ router */
@@ -91,20 +88,6 @@ function route() {
     }
   }
   else drawNotFound(parts.join("/"));
-  for (const a of document.querySelectorAll(".sidebar a")) {
-    a.classList.toggle("active", a.dataset.section === (section || "home"));
-  }
-}
-
-/* ------------------------------------------------------------ sidebar */
-function drawSidebar() {
-  const links = DATA.sections.map((s) => {
-    const n = bySection.get(s.id).length;
-    return `<a href="#/${s.id}" data-section="${s.id}"><span class="glyph">${esc(s.glyph)}</span>${esc(s.title)}
-      <span class="count">${n}/${s.target}</span></a>`;
-  }).join("");
-  $("#sidebar").innerHTML = `<a href="#/" data-section="home"><span class="glyph">~</span>Home</a>
-    <div class="sep"></div><h2>Sections</h2>${links}`;
 }
 
 /* ------------------------------------------------------------ home */
@@ -117,7 +100,7 @@ function drawHome() {
       <div class="c-top"><span class="c-glyph">${esc(s.glyph)}</span><span class="c-title">${esc(s.title)}</span></div>
       <div class="c-blurb">${esc(s.blurb)}</div>
       ${progressBar(c, s.target)}
-      <div class="c-count"><span>${c.total} / ~${s.target} written</span><span>${c.mastered} mastered</span></div>
+      <div class="c-count"><span>${c.total} written</span><span>${c.reviewed} reviewed</span><span>${c.mastered} mastered</span></div>
     </a>`;
   }).join("");
   const wanted = (DATA.wanted || []).slice(0, 40).map((w) =>
@@ -125,10 +108,6 @@ function drawHome() {
 
   render(`
     <section class="hero panel">
-      <p class="code-line"><span class="t-kw">import</span> python <span class="t-kw">as</span> knowledge <span class="t-com"># one entry at a time</span></p>
-      <h1>py.wiki</h1>
-      <p>A personal Python reference, built to learn by: every keyword, built-in function, type and error, plus a glossary.
-      Every example on the site is run by real Python before it's published.</p>
       ${progressBar(all, target)}
       <div class="legend"><span><i style="background:var(--good)"></i>mastered</span><span><i style="background:var(--accent2)"></i>reviewed</span><span><i style="background:rgba(251,191,36,.7)"></i>draft</span><span>of ~${target} planned entries</span></div>
       <div class="totals">
@@ -138,7 +117,7 @@ function drawHome() {
         <div><b>${(DATA.wanted || []).length}</b><span>wanted pages</span></div>
       </div>
     </section>
-    <div class="section-head"><h2>Sections</h2><span>press <kbd>/</kbd> to search</span></div>
+    <div class="section-head"><h2>Sections</h2><span class="kbd-hint">press <kbd>/</kbd> to search</span></div>
     <div class="cards">${cards}</div>
     ${wanted ? `<div class="section-head"><h2>Wanted</h2><span>linked from entries, not written yet</span></div>
     <div class="wanted">${wanted}</div>` : ""}
@@ -285,6 +264,37 @@ NameError: name '${esc(path)}' is not defined</pre></div>
 }
 
 /* ------------------------------------------------------------ search */
+// Edit distance between two strings: how many single-letter changes (add, remove,
+// replace, or swap two neighbours) turn one into the other. "xonditionals" -> 1.
+function editDistance(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+  }
+  return d[a.length][b.length];
+}
+
+// Fuzzy fallback for typos: compares the query with each name (and each word of it),
+// and with the start of each name, so half-typed typos like "xondit" still match.
+function fuzzyScore(names, q) {
+  if (q.length < 3) return 0;
+  const allowed = q.length <= 4 ? 1 : q.length <= 8 ? 2 : 3;
+  let best = Infinity;
+  for (const name of names) {
+    for (const word of new Set([name, ...name.split(/[\s._]+/)])) {
+      if (!word) continue;
+      best = Math.min(best, editDistance(q, word));
+      if (word.length > q.length) best = Math.min(best, editDistance(q, word.slice(0, q.length)) + 0.5);
+    }
+  }
+  return best <= allowed ? 25 - best * 5 : 0;
+}
+
 function score(e, q) {
   const t = e.title.toLowerCase().replace(/\(\)$/, "");
   const aliases = e.aliases.map((a) => a.toLowerCase().replace(/\(\)$/, ""));
@@ -295,6 +305,8 @@ function score(e, q) {
   if (aliases.some((a) => a.startsWith(q))) return 55;
   if (aliases.some((a) => a.includes(q))) return 50;
   if (e.summary.toLowerCase().includes(q)) return 30;
+  const fuzzy = fuzzyScore([t, ...aliases], q);
+  if (fuzzy) return fuzzy;
   if (e.html.toLowerCase().includes(q)) return 10;
   return 0;
 }
@@ -306,8 +318,10 @@ function setupSearch() {
   function show() {
     const q = input.value.trim().toLowerCase().replace(/\(\)$/, "");
     if (!q) { list.hidden = true; return; }
-    hits = SEARCH.map((e) => [score(e, q), e]).filter(([s]) => s > 0)
-      .sort((a, b) => b[0] - a[0]).slice(0, 8).map(([, e]) => e);
+    let scored = SEARCH.map((e) => [score(e, q), e]).filter(([s]) => s > 0);
+    // Typo matches (scores 5-25) only help when nothing matches the name itself.
+    if (scored.some(([s]) => s >= 50)) scored = scored.filter(([s]) => s >= 30 || s === 10);
+    hits = scored.sort((a, b) => b[0] - a[0]).slice(0, 8).map(([, e]) => e);
     active = 0;
     list.innerHTML = hits.length
       ? hits.map((e, n) => `<li class="${n === 0 ? "active" : ""}" role="option"><a href="${e.href}">
@@ -404,7 +418,7 @@ function setupHovercards() {
 }
 function hideHovercard() { clearTimeout(hoverTimer); $("#hovercard").hidden = true; cardLink = null; }
 
-/* ------------------------------------------------------------ copy, menu, refresh, A–Z */
+/* ------------------------------------------------------------ copy, refresh, A–Z */
 function setupMisc() {
   document.addEventListener("click", async (ev) => {
     const copy = ev.target.closest(".copy");
@@ -426,16 +440,6 @@ function setupMisc() {
       ev.preventDefault();
       document.getElementById(jump.dataset.jump)?.scrollIntoView({ behavior: "smooth" });
     }
-  });
-  document.addEventListener("click", (ev) => {  // tap outside the open menu closes it
-    if (document.body.classList.contains("menu-open") && !ev.target.closest("#sidebar, #menuBtn")) {
-      document.body.classList.remove("menu-open");
-      $("#menuBtn").setAttribute("aria-expanded", "false");
-    }
-  });
-  $("#menuBtn").addEventListener("click", () => {
-    const open = document.body.classList.toggle("menu-open");
-    $("#menuBtn").setAttribute("aria-expanded", String(open));
   });
   // Reload with a fresh ?v= so the browser can't serve a stale copy, staying on the same page.
   $("#refreshBtn").addEventListener("click", () => {

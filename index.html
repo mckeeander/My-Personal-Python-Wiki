@@ -14,11 +14,10 @@
 </head>
 <body>
 <header class="topbar">
-  <button class="icon menu-btn" id="menuBtn" type="button" aria-label="Sections" aria-expanded="false">☰</button>
   <a class="logo" href="#/"><span class="prompt">&gt;&gt;&gt;</span> py<span class="dot">.</span>wiki<span class="caret">▌</span></a>
   <div class="search" role="search">
     <span class="search-prompt" aria-hidden="true">?</span>
-    <input id="search" type="search" placeholder="search keywords, functions, errors..." autocomplete="off" spellcheck="false" aria-label="Search the wiki">
+    <input id="search" type="search" placeholder="search" autocomplete="off" spellcheck="false" aria-label="Search the wiki">
     <kbd class="search-key" aria-hidden="true">/</kbd>
     <ul id="results" class="results" role="listbox" hidden></ul>
   </div>
@@ -26,7 +25,6 @@
 </header>
 
 <div class="layout">
-  <nav class="sidebar" id="sidebar" aria-label="Sections"></nav>
   <main id="main" tabindex="-1">
     <p class="loading"><span class="t-com"># loading entries...</span></p>
   </main>
