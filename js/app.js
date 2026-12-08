@@ -58,6 +58,9 @@ function progressBar(c, target) {
     STATUSES.map((s) => `<span class="b-${s}" style="width:${(c[s] / of) * 100}%"></span>`).join("") + `</div>`;
 }
 
+// Titles that are code (print(), str.join(), KeyError, for) stay monospace; word titles use the text font.
+const CODE_SECTIONS = new Set(["keywords", "builtins", "types", "structures", "errors"]);
+const titleIsCode = (e) => CODE_SECTIONS.has(e.section) || /[().]/.test(e.title);
 const pill = (status) => `<span class="pill ${status}">${status}</span>`;
 const crumbs = (...parts) => `<div class="crumbs">${parts.join('<span class="slash">/</span>')}</div>`;
 
@@ -249,7 +252,7 @@ function drawEntry(e) {
   render(`
     ${crumbs(`<a href="#/">home</a>`, `<a href="#/${s.id}">${esc(s.id)}</a>`, esc(e.slug))}
     <header class="entry-head">
-      <h1><code>${esc(e.title)}</code> ${pill(e.status)} ${e.since ? `<span class="pill since">Python ${esc(e.since)}+</span>` : ""}</h1>
+      <h1>${titleIsCode(e) ? `<code>${esc(e.title)}</code>` : esc(e.title)} ${pill(e.status)} ${e.since ? `<span class="pill since">Python ${esc(e.since)}+</span>` : ""}</h1>
       ${e.signature_html ? `<div class="signature"><code>${e.signature_html}</code></div>` : ""}
       <p class="lead">${esc(e.summary)}</p>
     </header>
