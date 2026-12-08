@@ -88,7 +88,7 @@ print(list(zip(names, ages)))
 | **1. Foundations** ✅ | All 39 keywords, 9 value types, 11 data structures, 47 glossary terms | done |
 | **2. Built-ins** ✅ | All 71 built-in functions, 117 type methods (each searchable), 8 operator pages | done |
 | **3. Errors & concepts** ✅ | All 68 public exceptions and warnings + family tree, 30 flow & concept pages, 11 dunder pages (61 methods and attributes with their own anchors, plus tables of the rest) | done |
-| **4. Practical stdlib** | `collections`, `itertools`, `functools`, `pathlib`, `re`, `json`, `datetime`, `math`, `random`, `os`, `sys`, `typing`, `dataclasses`, `enum`, `csv` | ~15 modules |
+| **4. Practical stdlib** ✅ | 15 module pages (`collections`, `itertools`, `functools`, `pathlib`, `re`, `json`, `datetime`, `math`, `random`, `os`, `sys`, `typing`, `dataclasses`, `enum`, `csv`) with 116 functions and classes, each searchable | done |
 | **5. Extras** | Pyodide runner, progress page, quizzes or flashcards from glossary data | as wanted |
 
 ## 4. How to get the most learning out of it
@@ -102,5 +102,5 @@ If Claude writes all 500 entries and you only read them, you'll learn about as m
 
 ## 5. Open questions
 
-- **Theme:** done. Loosely after Human Sort (dark editor look, JetBrains Mono, soft glows), but green.
+- **Theme:** done. Loosely after Human Sort (dark editor look, soft glows), but green. Open Sans for text, Roboto Mono for code.
 - **Python version:** target 3.13 (what this environment runs), and note newer features (3.14+) with version badges.

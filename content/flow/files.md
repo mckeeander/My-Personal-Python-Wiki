@@ -2,7 +2,7 @@
 title: Files
 summary: Reading and writing text files, paths with pathlib, and the CSV and JSON formats.
 order: 22
-aliases: [file handling, reading files, writing files, pathlib]
+aliases: [file handling, reading files, writing files]
 related: [open(), Context managers, FileNotFoundError, UnicodeDecodeError]
 status: draft
 ---

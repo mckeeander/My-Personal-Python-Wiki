@@ -35,7 +35,7 @@ async function start() {
     SEARCH.push({ title: e.title, aliases: e.aliases, summary: e.summary, html: e.html, href: `#/${e.id}`, label: e.section });
     for (const a of e.anchors || []) {
       const bare = a.title.split(".").pop();  // "str.split()" is also found by "split"
-      SEARCH.push({ title: a.title, aliases: [bare], summary: a.summary, html: "", href: `#/${e.id}/${a.anchor}`, label: `${e.title} method` });
+      SEARCH.push({ title: a.title, aliases: [bare], summary: a.summary, html: "", href: `#/${e.id}/${a.anchor}`, label: e.section === "stdlib" ? `${e.title} module` : `${e.title} method` });
     }
   }
   drawFooter();
@@ -66,7 +66,7 @@ function progressBar(c, target, ticks = false) {
 }
 
 // Titles that are code (print(), str.join(), KeyError, for) stay monospace; word titles use the text font.
-const CODE_SECTIONS = new Set(["keywords", "builtins", "types", "structures", "errors"]);
+const CODE_SECTIONS = new Set(["keywords", "builtins", "types", "structures", "errors", "stdlib"]);
 const titleIsCode = (e) => CODE_SECTIONS.has(e.section) || /[().]/.test(e.title);
 const pill = (status) => `<span class="pill ${status}">${status}</span>`;
 const crumbs = (...parts) => `<div class="crumbs">${parts.join('<span class="slash">/</span>')}</div>`;
@@ -250,7 +250,7 @@ function drawEntry(e) {
     </header>
     ${e.section === "errors" ? errorLineage(e) : ""}
     ${(e.anchors || []).length >= 4 ? `<nav class="jump panel" aria-label="Methods on this page">
-      <h2>Methods on this page <span>${e.anchors.length}</span></h2>
+      <h2>${e.section === "stdlib" ? "In this module" : "Methods on this page"} <span>${e.anchors.length}</span></h2>
       <div class="chips">${e.anchors.map((a) => `<a class="chip" href="#/${e.id}/${a.anchor}" title="${esc(a.summary)}">${esc(a.title.split(".").pop())}</a>`).join("")}</div>
     </nav>` : ""}
     <article class="prose">${e.html}</article>

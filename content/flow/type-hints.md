@@ -2,7 +2,7 @@
 title: Type hints
 summary: Annotating what types variables and functions expect, for editors and type checkers.
 order: 23
-aliases: [type annotations, typing, mypy]
+aliases: [type annotations, mypy]
 related: [type-hint, Abstract classes & protocols, dataclass, type]
 status: draft
 ---

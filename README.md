@@ -1,6 +1,6 @@
 # py.wiki — My Personal Python Wiki
 
-A personal study reference for Python: every keyword, built-in function, value type, data structure and error, plus a glossary. I'm building it to learn Python the way building my Deadlock wiki taught me that game.
+A personal study reference for Python: every keyword, built-in function, value type, data structure and error, the most useful standard-library modules, plus a glossary. I'm building it to learn Python the way building my Deadlock wiki taught me that game.
 
 Every code example on the site is run by real Python before it's published, so what the wiki shows is what Python actually does.
 
@@ -94,6 +94,6 @@ Opening `index.html` straight from disk won't work; browsers block loading the d
 
 ## Credits
 
-- Fonts: [JetBrains Mono](https://www.jetbrains.com/lp/mono/) (SIL Open Font License), via Google Fonts.
+- Fonts: [Open Sans](https://fonts.google.com/specimen/Open+Sans) and [Roboto Mono](https://fonts.google.com/specimen/Roboto+Mono) (SIL Open Font License), via Google Fonts.
 - Facts are checked against the [Python documentation](https://docs.python.org/3/).
 - Python is a trademark of the Python Software Foundation. This site is a personal project and isn't affiliated with or endorsed by the PSF.

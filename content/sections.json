@@ -7,5 +7,6 @@
   {"id": "keywords", "title": "Keywords", "glyph": "def", "target": 39, "blurb": "The reserved words Python's grammar is built from: if, for, def, yield and the rest."},
   {"id": "errors", "title": "Errors", "glyph": "!!", "target": 68, "blurb": "Every built-in exception and warning, as a family tree: what raises each one and how to fix it."},
   {"id": "dunders", "title": "Dunder Methods", "glyph": "__", "target": 11, "blurb": "The double-underscore methods that let your own classes work with Python's syntax."},
+  {"id": "stdlib", "title": "Standard Library", "glyph": "std", "target": 15, "blurb": "Fifteen modules that come with Python and are worth knowing: collections, pathlib, re, json, datetime and more."},
   {"id": "glossary", "title": "Glossary", "glyph": "a-z", "target": 150, "blurb": "Term definitions."}
 ]
