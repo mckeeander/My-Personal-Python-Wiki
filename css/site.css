@@ -84,6 +84,9 @@ code, kbd, pre { font-family: var(--mono); }
 }
 .icon:hover { border-color: var(--accent2); }
 .icon:active { transform: scale(.92); }
+#refreshBtn span { display: inline-block; font-size: 18px; line-height: 1; }
+#refreshBtn.spin span { animation: spin .6s ease; }
+@keyframes spin { to { transform: rotate(360deg); } }
 .menu-btn { display: none; }
 
 .search { position: relative; flex: 1; max-width: 520px; margin-left: auto; }

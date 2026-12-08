@@ -400,7 +400,7 @@ function setupHovercards() {
 }
 function hideHovercard() { clearTimeout(hoverTimer); $("#hovercard").hidden = true; cardLink = null; }
 
-/* ------------------------------------------------------------ copy, menu, random, A–Z */
+/* ------------------------------------------------------------ copy, menu, refresh, A–Z */
 function setupMisc() {
   document.addEventListener("click", async (ev) => {
     const copy = ev.target.closest(".copy");
@@ -433,9 +433,10 @@ function setupMisc() {
     const open = document.body.classList.toggle("menu-open");
     $("#menuBtn").setAttribute("aria-expanded", String(open));
   });
-  $("#randomBtn").addEventListener("click", () => {
-    const pool = DATA.entries.filter((e) => `#/${e.id}` !== location.hash);
-    if (pool.length) location.hash = `#/${pool[Math.floor(Math.random() * pool.length)].id}`;
+  // Reload with a fresh ?v= so the browser can't serve a stale copy, staying on the same page.
+  $("#refreshBtn").addEventListener("click", () => {
+    $("#refreshBtn").classList.add("spin");
+    setTimeout(() => location.replace(location.pathname + "?v=" + Date.now() + location.hash), 250);
   });
 }
 
