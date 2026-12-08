@@ -282,6 +282,8 @@ h1 code { font-weight: 700; letter-spacing: -.5px; }
 .prose :not(pre) > code { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 /* Linked names ("Higher-order functions") are short: keep each on one line. */
 .prose a.ref code { color: var(--accent); border-color: rgba(74, 222, 128, .3); white-space: nowrap; }
+/* Code in headings: a green border so the box stands out from the background. */
+.prose h2 code, .prose h3 code { border-color: rgba(74, 222, 128, .5); }
 .prose a.gl { color: inherit; text-decoration: underline dotted var(--accent2); text-underline-offset: 3px; }
 /* A paragraph that is only one bit of code: a box that scrolls sideways instead of wrapping. */
 .prose p.code-line {
