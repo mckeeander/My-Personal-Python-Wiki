@@ -5,7 +5,8 @@
 "use strict";
 
 const REPO = "mckeeander/My-Personal-Python-Wiki";
-const STATUSES = ["mastered", "reviewed", "draft"];
+// Left to right in progress bars and legends: written (draft), then reviewed, then mastered.
+const STATUSES = ["draft", "reviewed", "mastered"];
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -51,9 +52,11 @@ function counts(entries) {
   return c;
 }
 
-function progressBar(c, target) {
+// A progress bar. With ticks, it's divided into one cell per planned entry, so you can
+// count entries along the line.
+function progressBar(c, target, ticks = false) {
   const of = Math.max(target, c.total, 1);
-  return `<div class="bar" title="${c.mastered} mastered, ${c.reviewed} reviewed, ${c.draft} draft, of ${target}">` +
+  return `<div class="bar${ticks ? " ticks" : ""}" style="--n:${of}" title="${c.draft} written, ${c.reviewed} reviewed, ${c.mastered} mastered, of ${target}">` +
     STATUSES.map((s) => `<span class="b-${s}" style="width:${(c[s] / of) * 100}%"></span>`).join("") + `</div>`;
 }
 
@@ -99,8 +102,7 @@ function drawHome() {
     return `<a class="card panel" href="#/${s.id}">
       <div class="c-top"><span class="c-glyph">${esc(s.glyph)}</span><span class="c-title">${esc(s.title)}</span></div>
       <div class="c-blurb">${esc(s.blurb)}</div>
-      ${progressBar(c, s.target)}
-      <div class="c-count"><span>${c.total} written</span><span>${c.reviewed} reviewed</span><span>${c.mastered} mastered</span></div>
+      ${progressBar(c, s.target, true)}
     </a>`;
   }).join("");
   const wanted = (DATA.wanted || []).slice(0, 40).map((w) =>
@@ -108,15 +110,15 @@ function drawHome() {
 
   render(`
     <section class="hero panel">
-      ${progressBar(all, target)}
-      <div class="legend"><span><i style="background:var(--good)"></i>mastered</span><span><i style="background:var(--accent2)"></i>reviewed</span><span><i style="background:rgba(251,191,36,.7)"></i>draft</span></div>
       <div class="totals">
         <div><b>${all.total}</b><span>written</span></div>
         <div><b>${all.reviewed}</b><span>reviewed</span></div>
         <div><b>${all.mastered}</b><span>mastered</span></div>
       </div>
+      ${progressBar(all, target)}
+      <div class="legend"><span><i style="background:rgba(251,191,36,.7)"></i>written</span><span><i style="background:var(--accent2)"></i>reviewed</span><span><i style="background:var(--good)"></i>mastered</span></div>
     </section>
-    <div class="section-head"><h2>Sections</h2><span class="kbd-hint">press <kbd>/</kbd> to search</span></div>
+    <div class="section-head"><h2>Chapters</h2><span class="kbd-hint">press <kbd>/</kbd> to search</span></div>
     <div class="cards">${cards}</div>
     ${wanted ? `<div class="section-head"><h2>Wanted</h2><span>linked from entries, not written yet</span></div>
     <div class="wanted">${wanted}</div>` : ""}
@@ -137,8 +139,8 @@ function drawSection(id) {
     ${crumbs(`<a href="#/">home</a>`, esc(s.id))}
     <h1>${esc(s.title)}</h1>
     <p class="lead">${esc(s.blurb)}</p>
-    ${progressBar(c, s.target)}
-    <p class="crumbs" style="margin-top:8px">${c.total} of ~${s.target} written · ${c.reviewed} reviewed · ${c.mastered} mastered</p>
+    ${progressBar(c, s.target, true)}
+    <p class="crumbs" style="margin-top:8px">${c.total} written · ${c.reviewed} reviewed · ${c.mastered} mastered</p>
     ${id === "errors" && entries.length ? errorTree(entries) : `<div class="entry-list" style="margin-top:18px">${rows || emptyState(id)}</div>`}
   `, s.title);
 }
@@ -211,7 +213,7 @@ function drawGlossary() {
   render(`
     ${crumbs(`<a href="#/">home</a>`, "glossary")}
     <h1>${esc(s.title)}</h1>
-    <p class="lead">${esc(s.blurb)} Terms are underlined wherever they appear in an entry; hover one for its definition.</p>
+    <p class="lead">${esc(s.blurb)} Terms are underlined wherever they appear in an entry; tap or hover one for its definition.</p>
     <div class="az">${az}</div>
     ${body || emptyState("glossary")}
   `, "Glossary");
