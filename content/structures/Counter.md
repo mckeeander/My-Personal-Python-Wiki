@@ -70,3 +70,29 @@ print(counts)
 ```output
 {'h': 1, 'e': 1, 'l': 2, 'o': 1}
 ```
+
+## Counter-only methods
+
+Counter has every [[dict]] method, plus these:
+
+| Method | Does |
+|---|---|
+| `most_common(n)` | the `n` highest counts, biggest first |
+| `total()` | sum of all counts (3.10+) |
+| `elements()` | each item repeated by its count |
+| `update(it)` | **add** counts (a dict's `update` would replace them) |
+| `subtract(it)` | take counts away (they can go negative) |
+
+```python
+from collections import Counter
+c = Counter(a=2, b=1)
+print(sorted(c.elements()))
+c.subtract("aab")
+print(c)
+```
+
+```output
+['a', 'a', 'b']
+Counter({'a': 0, 'b': 0})
+```
+

@@ -86,7 +86,7 @@ print(list(zip(names, ages)))
 |---|---|---|
 | **0. Skeleton** ✅ | Theme, index page, search, entry rendering, build script, Action. **Turn on Pages here.** | done |
 | **1. Foundations** ✅ | All 39 keywords, 9 value types, 11 data structures, 47 glossary terms | done |
-| **2. Built-ins** | ~~All 71 built-in functions~~ ✅, type methods, operators | ~50 pages left |
+| **2. Built-ins** ✅ | All 71 built-in functions, 117 type methods (each searchable), 8 operator pages | done |
 | **3. Errors & concepts** | All 70 exceptions + tree, flow and concept pages, dunder methods | ~110 pages |
 | **4. Practical stdlib** | `collections`, `itertools`, `functools`, `pathlib`, `re`, `json`, `datetime`, `math`, `random`, `os`, `sys`, `typing`, `dataclasses`, `enum`, `csv` | ~15 modules |
 | **5. Extras** | Pyodide runner, progress page, quizzes or flashcards from glossary data | as wanted |

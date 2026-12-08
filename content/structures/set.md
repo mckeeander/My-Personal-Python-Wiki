@@ -45,6 +45,240 @@ True
 
 `&` both, `|` either, `-` only the left, `^` only one, `<=` "is a subset of".
 
+## Methods
+
+Sets have 17 methods. Every operator has a method twin; the methods also accept any iterable (not just sets) and several arguments at once. The examples use numbers because small integers print in a predictable order.
+
+### set.add()
+
+Adds one item (does nothing if it's already there).
+
+```python
+s = {1, 2}
+s.add(3)
+s.add(2)
+print(s)
+```
+
+```output
+{1, 2, 3}
+```
+
+### set.update()
+
+Adds every item from one or more iterables. Same as `|=`.
+
+```python
+s = {1}
+s.update([2, 3], range(3, 6))
+print(s)
+```
+
+```output
+{1, 2, 3, 4, 5}
+```
+
+### set.remove()
+
+Removes an item; raises `KeyError` if it's missing.
+
+```python
+s = {1, 2}
+s.remove(1)
+print(s)
+s.remove(9)
+```
+
+```output
+{2}
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+KeyError: 9
+```
+
+### set.discard()
+
+Removes an item if it's there; never raises.
+
+```python
+s = {1, 2}
+s.discard(9)
+s.discard(1)
+print(s)
+```
+
+```output
+{2}
+```
+
+### set.pop()
+
+Removes and returns an **arbitrary** item (you can't choose which). Raises `KeyError` on an empty set.
+
+```python
+s = {42}
+print(s.pop(), s)
+```
+
+```output
+42 set()
+```
+
+### set.clear()
+
+Removes every item.
+
+```python
+s = {1, 2}
+s.clear()
+print(s)
+```
+
+```output
+set()
+```
+
+### set.copy()
+
+Returns a shallow copy.
+
+```python
+a = {1, 2}
+b = a.copy()
+b.add(3)
+print(a, b)
+```
+
+```output
+{1, 2} {1, 2, 3}
+```
+
+### set.union()
+
+Items in **any** of the sets. Same as `|`.
+
+```python
+print({1, 2}.union([2, 3], (4,)))
+```
+
+```output
+{1, 2, 3, 4}
+```
+
+### set.intersection()
+
+Items in **all** of the sets. Same as `&`.
+
+```python
+print({1, 2, 3}.intersection([2, 3, 4], {3, 9}))
+```
+
+```output
+{3}
+```
+
+### set.difference()
+
+Items in this set but **not** in the others. Same as `-`.
+
+```python
+print({1, 2, 3, 4}.difference({2}, [4]))
+```
+
+```output
+{1, 3}
+```
+
+### set.symmetric_difference()
+
+Items in exactly **one** of the two sets. Same as `^`.
+
+```python
+print({1, 2, 3}.symmetric_difference({3, 4}))
+```
+
+```output
+{1, 2, 4}
+```
+
+### set.intersection_update()
+
+Keeps only items also found in the others, changing the set in place. Same as `&=`.
+
+```python
+s = {1, 2, 3}
+s.intersection_update({2, 3, 4})
+print(s)
+```
+
+```output
+{2, 3}
+```
+
+### set.difference_update()
+
+Removes every item found in the others, in place. Same as `-=`.
+
+```python
+s = {1, 2, 3}
+s.difference_update([1, 3])
+print(s)
+```
+
+```output
+{2}
+```
+
+### set.symmetric_difference_update()
+
+Keeps items in exactly one of the two sets, in place. Same as `^=`.
+
+```python
+s = {1, 2}
+s.symmetric_difference_update({2, 3})
+print(s)
+```
+
+```output
+{1, 3}
+```
+
+### set.issubset()
+
+`True` if every item of this set is in the other. Same as `<=` (and `<` means "subset but not equal").
+
+```python
+print({1, 2}.issubset({1, 2, 3}), {1, 2} <= {1, 2}, {1, 2} < {1, 2})
+```
+
+```output
+True True False
+```
+
+### set.issuperset()
+
+`True` if this set contains every item of the other. Same as `>=`.
+
+```python
+print({1, 2, 3}.issuperset([1, 3]))
+```
+
+```output
+True
+```
+
+### set.isdisjoint()
+
+`True` if the two sets have **no** items in common.
+
+```python
+print({1, 2}.isdisjoint({3, 4}), {1, 2}.isdisjoint({2}))
+```
+
+```output
+True False
+```
+
 ## Removing duplicates while keeping order
 
 A set loses the order. To dedupe a list and keep the first-seen order, use a dict's keys.

@@ -1,0 +1,81 @@
+---
+title: Comparison operators
+summary: == != < > <= >= compare two values and return True or False; they can be chained.
+aliases: [comparison, comparisons, "==", "!=", "<", ">", "<=", ">="]
+related: [bool, is, Logical operators, sorted()]
+order: 2
+status: draft
+---
+| Operator | True when |
+|---|---|
+| `==` | equal values |
+| `!=` | different values |
+| `<` / `>` | less than / greater than |
+| `<=` / `>=` | less or equal / greater or equal |
+
+```python
+print(3 == 3.0, 3 != 4, 2 < 5, 5 <= 5)
+```
+
+```output
+True True True True
+```
+
+## Chaining
+
+`a < b < c` means `a < b and b < c`, with `b` evaluated only once.
+
+```python
+age = 25
+print(18 <= age < 65)
+print(1 < 3 > 2)
+```
+
+```output
+True
+True
+```
+
+## Comparing different types
+
+`==` between unrelated types is simply `False`. Ordering (`<`) between unrelated types is an error.
+
+```python
+print(1 == "1", 1 == 1.0 == True)
+print(1 < "2")
+```
+
+```output
+False True
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+TypeError: '<' not supported between instances of 'int' and 'str'
+```
+
+## Strings, lists and tuples compare item by item
+
+They compare like words in a dictionary: the first difference decides. For strings, that means character codes, so capitals come before lower case.
+
+```python
+print("apple" < "banana", "Zoo" < "apple")
+print([1, 2, 3] < [1, 3], (2, "a") < (2, "b"))
+print("10" < "9")
+```
+
+```output
+True True
+True True
+True
+```
+
+`"10" < "9"` because `"1"` comes before `"9"`. Convert to numbers before comparing numeric text.
+
+## == vs is
+
+`==` compares **values**; [[is]] compares **identity**. Use `==` for values, and `is` only for `None`.
+
+## Gotcha: floats
+
+`0.1 + 0.2 == 0.3` is `False` because of rounding. Use `math.isclose()`. And `nan` is not equal to anything, even itself.
+
+Your own classes control these with `__eq__`, `__lt__` and friends; `functools.total_ordering` fills in the rest from `__eq__` and one ordering method.

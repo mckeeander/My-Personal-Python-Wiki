@@ -51,3 +51,66 @@ True
 ```
 
 A billion-number range takes less than 100 bytes; a list of them would need gigabytes.
+
+## Methods and attributes
+
+### range.start
+
+The first number (default 0).
+
+```python
+print(range(10).start, range(2, 10).start)
+```
+
+```output
+0 2
+```
+
+### range.stop
+
+The number the range stops **before**.
+
+```python
+print(range(2, 10).stop)
+```
+
+```output
+10
+```
+
+### range.step
+
+The gap between numbers (default 1).
+
+```python
+print(range(0, 10, 3).step)
+```
+
+```output
+3
+```
+
+### range.count()
+
+How many times a value appears: `1` or `0`, since a range never repeats.
+
+```python
+print(range(10).count(3), range(10).count(30))
+```
+
+```output
+1 0
+```
+
+### range.index()
+
+The position of a value, worked out by arithmetic instead of searching. Raises `ValueError` if it's not in the range.
+
+```python
+print(range(0, 100, 5).index(35))
+```
+
+```output
+7
+```
+

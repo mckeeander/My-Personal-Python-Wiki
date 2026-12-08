@@ -36,3 +36,28 @@ print(routes[frozenset({"B", "A"})])
 ```output
 5
 ```
+
+## Methods
+
+A frozenset has the 8 set methods that don't change anything; each returns a new frozenset or a boolean. The ones that modify (`add`, `remove`, `update`...) don't exist.
+
+| Method | Same as | Details |
+|---|---|---|
+| `union()` | `\|` | [[set.union()]] |
+| `intersection()` | `&` | [[set.intersection()]] |
+| `difference()` | `-` | [[set.difference()]] |
+| `symmetric_difference()` | `^` | [[set.symmetric_difference()]] |
+| `issubset()` | `<=` | [[set.issubset()]] |
+| `issuperset()` | `>=` | [[set.issuperset()]] |
+| `isdisjoint()` | | [[set.isdisjoint()]] |
+| `copy()` | | returns the same object, since it can't change |
+
+```python
+fs = frozenset([1, 2])
+print(fs.copy() is fs)
+```
+
+```output
+True
+```
+

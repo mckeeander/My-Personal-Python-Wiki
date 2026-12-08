@@ -48,3 +48,22 @@ print(data[0], data[0:1])
 ```output
 97 bytearray(b'a')
 ```
+
+## Methods
+
+A bytearray has every [[bytes]] method, plus 8 list-style methods that change it in place: `append`, `extend`, `insert`, `pop`, `remove`, `reverse`, `clear` and `copy`. They work like the [[list]] versions, but items must be integers from 0 to 255.
+
+```python
+buf = bytearray(b"abc")
+buf.extend(b"de")
+buf.insert(0, ord(">"))
+print(buf.pop(), buf)
+buf.reverse()
+print(buf)
+```
+
+```output
+101 bytearray(b'>abcd')
+bytearray(b'dcba>')
+```
+

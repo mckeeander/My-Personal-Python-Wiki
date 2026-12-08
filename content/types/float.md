@@ -58,14 +58,92 @@ nan
 
 Too big becomes `inf`; meaningless results become `nan` ("not a number").
 
-## Useful methods
+## Methods and attributes
+
+Floats have 5 methods and 2 attributes.
+
+### float.is_integer()
+
+`True` if the float has no fractional part.
 
 ```python
 print((2.5).is_integer(), (3.0).is_integer())
-print((0.75).as_integer_ratio())
 ```
 
 ```output
 False True
+```
+
+### float.as_integer_ratio()
+
+Returns the **exact** fraction the float stores. It reveals that 0.1 isn't really 0.1.
+
+```python
+print((0.75).as_integer_ratio())
+print((0.1).as_integer_ratio())
+```
+
+```output
 (3, 4)
+(3602879701896397, 36028797018963968)
+```
+
+### float.hex()
+
+Writes the float's exact binary value in hexadecimal notation, with no rounding error.
+
+```python
+print((0.5).hex(), (3.0).hex())
+```
+
+```output
+0x1.0000000000000p-1 0x1.8000000000000p+1
+```
+
+### float.fromhex()
+
+A class method, the reverse of `hex()`.
+
+```python
+print(float.fromhex("0x1.8p+1"))
+```
+
+```output
+3.0
+```
+
+### float.conjugate()
+
+Returns the float itself; it exists so floats work wherever complex numbers do.
+
+```python
+print((2.5).conjugate())
+```
+
+```output
+2.5
+```
+
+### float.real
+
+The real part: the float itself.
+
+```python
+print((2.5).real)
+```
+
+```output
+2.5
+```
+
+### float.imag
+
+The imaginary part: always `0.0`.
+
+```python
+print((2.5).imag)
+```
+
+```output
+0.0
 ```

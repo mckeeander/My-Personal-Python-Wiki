@@ -62,6 +62,12 @@ print(sorted([3, 1, 2]))
 | `since` | no | Python version it appeared in, shown as a badge |
 | `order` | no | Sort key inside a section if alphabetical isn't right |
 
+**Methods**
+
+A heading like `### str.split()` (type, dot, name) becomes its own target: search finds it as "str method", `[[str.split()]]` links straight to it, and a page with 4 or more gets a "Methods on this page" jump list. The first paragraph under the heading is used as its summary.
+
+**Escaping a pipe in a table:** write `\|` inside a cell, e.g. `` `a \| b` ``.
+
 **Examples**
 
 - Every ```` ```python ```` block runs on its own in a fresh Python.

@@ -74,3 +74,27 @@ deque([4, 1, 2, 3])
 ```
 
 Indexing the middle of a deque is slower than a list, so use a list when you mostly access items by position.
+
+## All methods
+
+| Method | Does |
+|---|---|
+| `append(x)` / `appendleft(x)` | add to the right / left end |
+| `pop()` / `popleft()` | remove and return from the right / left end |
+| `extend(it)` / `extendleft(it)` | add many to the right / left (`extendleft` reverses their order) |
+| `rotate(n=1)` | shift items `n` steps right (negative: left) |
+| `insert(i, x)`, `remove(x)`, `index(x)`, `count(x)` | like the [[list]] versions |
+| `reverse()`, `clear()`, `copy()` | like the [[list]] versions |
+| `maxlen` | the size limit, or `None` |
+
+```python
+from collections import deque
+d = deque([3, 4])
+d.extendleft([2, 1])
+print(d, d.maxlen)
+```
+
+```output
+deque([1, 2, 3, 4]) None
+```
+

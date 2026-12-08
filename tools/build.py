@@ -168,6 +168,33 @@ def starts_line(tok, before) -> bool:
 
 # -------------------------------------------------------------------- Markdown
 
+ANCHOR_HEADING = re.compile(r"^###\s+([A-Za-z_][\w]*\.[A-Za-z_]\w*(?:\(\))?)\s*$")
+
+
+def find_anchors(body: str) -> list[dict]:
+    """### str.split() style headings: each becomes a target of its own.
+
+    Returns [{"title": "str.split()", "anchor": "str-split", "summary": ...}],
+    where the summary is the first paragraph under the heading.
+    """
+    anchors = []
+    lines = body.split("\n")
+    for i, line in enumerate(lines):
+        m = ANCHOR_HEADING.match(line)
+        if not m:
+            continue
+        para, j = [], i + 1
+        while j < len(lines) and not lines[j].strip():
+            j += 1
+        while j < len(lines) and lines[j].strip() and not lines[j].startswith(("```", "#", "|", ">")):
+            para.append(lines[j].strip())
+            j += 1
+        text = re.sub(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]", lambda r: r.group(2) or r.group(1), " ".join(para))
+        text = re.sub(r"[`*]", "", text)
+        anchors.append({"title": m.group(1), "anchor": slugify(m.group(1)), "summary": text})
+    return anchors
+
+
 def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
@@ -186,17 +213,23 @@ class RefIndex:
         self.loose: dict[str, dict] = {}
         # Glossary entries go last, so [[class]] means the keyword, not the glossary term.
         for entry in sorted(entries, key=lambda e: e["section"] == "glossary"):
-            self.exact[entry["id"].lower()] = entry
+            target = {"title": entry["title"], "id": entry["id"], "href": f"#/{entry['id']}", "anchor": ""}
+            self.exact[entry["id"].lower()] = target
             for name in [entry["title"], *entry["aliases"]]:
                 key = name.strip().lower()
-                if key in self.exact and self.exact[key] is not entry:
+                if key in self.exact and self.exact[key]["id"] != entry["id"]:
                     if entry["section"] == "glossary":
                         continue  # the glossary page is still reachable from the glossary and hover cards
-                    warnings.append(f"{entry['file']}: '{name}' also names {self.exact[key]['file']}; links go to the first")
+                    warnings.append(f"{entry['file']}: '{name}' also names {self.exact[key]['id']}; links go to the first")
                     continue
-                self.exact[key] = entry
+                self.exact[key] = target
             for name in [entry["slug"], entry["title"], *entry["aliases"]]:
-                self.loose.setdefault(norm(name), entry)
+                self.loose.setdefault(norm(name), target)
+            for a in entry["anchors"]:
+                anchor_target = {"title": a["title"], "id": entry["id"],
+                                 "href": f"#/{entry['id']}/{a['anchor']}", "anchor": a["anchor"]}
+                self.exact.setdefault(a["title"].lower(), anchor_target)
+                self.loose.setdefault(norm(a["title"]), anchor_target)
 
     def get(self, ref: str) -> dict | None:
         return self.exact.get(ref.strip().lower()) or self.loose.get(norm(ref))
@@ -333,7 +366,8 @@ class Renderer:
             want(ref, self.entry)
             return f'<span class="missing" title="not written yet">{html.escape(label or ref)}</span>'
         text = html.escape(label) if label else f"<code>{html.escape(target['title'])}</code>"
-        return f'<a class="ref" href="#/{target["id"]}">{text}</a>'
+        return (f'<a class="ref" href="{target["href"]}" data-id="{target["id"]}"'
+                f' data-anchor="{target["anchor"]}">{text}</a>')
 
     def link_glossary(self, text: str, keep) -> str:
         """Link the first use of each glossary term on the page to its definition."""
@@ -387,6 +421,7 @@ def load_entries(sections: list[dict]) -> list[dict]:
             "since": meta.get("since", ""),
             "order": meta.get("order", ""),
             "_body": body,
+            "anchors": find_anchors(body),
         })
     return entries
 
@@ -415,7 +450,7 @@ def build() -> int:
             target = index.get(ref)
             if target is None:
                 want(ref, entry)
-            related.append({"label": target["title"] if target else ref, "id": target["id"] if target else None})
+            related.append({"label": target["title"] if target else ref, "href": target["href"] if target else None})
         entry["related"] = related
         del entry["order"]
 

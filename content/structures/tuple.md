@@ -46,17 +46,32 @@ Ana 31
 
 `a, b = b, a` swaps two variables without a temporary.
 
-## Only two methods
+## Methods
 
-Because tuples can't change, they only have `count` and `index`.
+Because tuples can't change, they only have two methods.
+
+### tuple.count()
+
+Returns how many items equal `x`.
 
 ```python
-t = ("a", "b", "a")
-print(t.count("a"), t.index("b"))
+print(("a", "b", "a").count("a"))
 ```
 
 ```output
-2 1
+2
+```
+
+### tuple.index()
+
+`index(x, start=0, end=len)` returns the position of the first `x`, or raises `ValueError`.
+
+```python
+print(("a", "b", "a").index("b"))
+```
+
+```output
+1
 ```
 
 ## Tuple or list?

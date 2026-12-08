@@ -37,3 +37,43 @@ TypeError: '<' not supported between instances of 'complex' and 'complex'
 ```
 
 The `cmath` module has complex versions of `sqrt`, `exp` and friends. Outside of maths, science and engineering you'll rarely meet complex numbers.
+
+## Methods and attributes
+
+### complex.real
+
+The real part, as a float.
+
+```python
+print((3 + 4j).real)
+```
+
+```output
+3.0
+```
+
+### complex.imag
+
+The imaginary part, as a float.
+
+```python
+print((3 + 4j).imag)
+```
+
+```output
+4.0
+```
+
+### complex.conjugate()
+
+Returns the number with the sign of the imaginary part flipped.
+
+```python
+z = 3 + 4j
+print(z.conjugate(), z * z.conjugate())
+```
+
+```output
+(3-4j) (25+0j)
+```
+

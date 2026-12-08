@@ -56,19 +56,147 @@ print(0b1010, 0o17, 0xff)
 
 Binary (`0b`), octal (`0o`) and hexadecimal (`0x`) literals are all plain ints. See [[bin()]], [[oct()]], [[hex()]].
 
-## Handy methods
+## Methods and attributes
+
+Integers have 7 methods and 4 attributes. Call a method on a literal with brackets, `(255).bit_length()`, because `255.bit_length()` would look like a decimal point.
+
+### int.bit_length()
+
+How many bits are needed to write the number in binary (ignoring the sign).
 
 ```python
-n = 255
-print(n.bit_length())
-print((-5).__abs__(), abs(-5))
+print((255).bit_length(), (256).bit_length(), (-5).bit_length())
+```
+
+```output
+8 9 3
+```
+
+### int.bit_count()
+
+How many 1s are in the binary form, the "population count" (3.10+).
+
+```python
+print(bin(10), (10).bit_count())
+```
+
+```output
+0b1010 2
+```
+
+### int.to_bytes()
+
+`to_bytes(length=1, byteorder="big", *, signed=False)` turns the number into raw bytes. `"big"` puts the most significant byte first.
+
+```python
+print((1024).to_bytes(2, "big"))
+print((1024).to_bytes(2, "little"))
+print((-1).to_bytes(1, signed=True))
+```
+
+```output
+b'\x04\x00'
+b'\x00\x04'
+b'\xff'
+```
+
+### int.from_bytes()
+
+A class method, the reverse of `to_bytes()`: `int.from_bytes(data, byteorder="big", *, signed=False)`.
+
+```python
+print(int.from_bytes(b"\x04\x00", "big"))
+print(int.from_bytes(b"\xff", signed=True))
+```
+
+```output
+1024
+-1
+```
+
+### int.as_integer_ratio()
+
+Returns the number as a fraction `(numerator, denominator)`; for an int the denominator is always 1. It exists so ints and floats can be treated alike.
+
+```python
+print((7).as_integer_ratio())
+```
+
+```output
+(7, 1)
+```
+
+### int.is_integer()
+
+Always `True` for an int (3.12+). It exists to match [[float.is_integer()]], so code can call it on any number.
+
+```python
 print((7).is_integer())
 ```
 
 ```output
-8
-5 5
 True
+```
+
+### int.conjugate()
+
+Returns the complex conjugate, which for a real number is itself. It's here so ints can be used anywhere complex numbers are.
+
+```python
+print((5).conjugate())
+```
+
+```output
+5
+```
+
+### int.real
+
+The real part: the number itself.
+
+```python
+print((5).real)
+```
+
+```output
+5
+```
+
+### int.imag
+
+The imaginary part: always `0` for an int.
+
+```python
+print((5).imag)
+```
+
+```output
+0
+```
+
+### int.numerator
+
+The top of the fraction: the number itself.
+
+```python
+print((5).numerator)
+```
+
+```output
+5
+```
+
+### int.denominator
+
+The bottom of the fraction: always `1`. Together with `numerator`, it lets ints work alongside `fractions.Fraction`.
+
+```python
+from fractions import Fraction
+print((5).denominator, Fraction(3, 4) + 1)
+```
+
+```output
+1 7/4
 ```
 
 `int` is immutable: `n += 1` makes a new int and rebinds the name.

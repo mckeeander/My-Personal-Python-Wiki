@@ -13,6 +13,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 let DATA = null;
 const byId = new Map();
 const bySection = new Map();
+let SEARCH = [];  // entries plus ### type.method() anchors, all searchable
 
 /* ------------------------------------------------------------ start */
 async function start() {
@@ -30,6 +31,11 @@ async function start() {
   for (const e of DATA.entries) {
     byId.set(e.id, e);
     bySection.get(e.section).push(e);
+    SEARCH.push({ title: e.title, aliases: e.aliases, summary: e.summary, html: e.html, href: `#/${e.id}`, label: e.section });
+    for (const a of e.anchors || []) {
+      const bare = a.title.split(".").pop();  // "str.split()" is also found by "split"
+      SEARCH.push({ title: a.title, aliases: [bare], summary: a.summary, html: "", href: `#/${e.id}/${a.anchor}`, label: `${e.title} method` });
+    }
   }
   drawSidebar();
   setupSearch();
@@ -68,11 +74,19 @@ function render(html, title) {
 /* ------------------------------------------------------------ router */
 function route() {
   const parts = decodeURIComponent(location.hash.replace(/^#\/?/, "")).split("/").filter(Boolean);
-  const [section, slug] = parts;
+  const [section, slug, anchor] = parts;
   if (!section) drawHome();
   else if (!slug && section === "glossary") drawGlossary();
   else if (!slug && bySection.has(section)) drawSection(section);
-  else if (slug && byId.has(`${section}/${slug}`)) drawEntry(byId.get(`${section}/${slug}`));
+  else if (slug && byId.has(`${section}/${slug}`)) {
+    drawEntry(byId.get(`${section}/${slug}`));
+    const target = anchor && document.getElementById(anchor);
+    if (target) {
+      target.scrollIntoView();
+      target.classList.add("flash");
+      setTimeout(() => target.classList.remove("flash"), 1600);
+    }
+  }
   else drawNotFound(parts.join("/"));
   for (const a of document.querySelectorAll(".sidebar a")) {
     a.classList.toggle("active", a.dataset.section === (section || "home"));
@@ -183,8 +197,8 @@ function drawEntry(e) {
   const list = bySection.get(e.section);
   const i = list.indexOf(e);
   const prev = list[i - 1], next = list[i + 1];
-  const related = e.related.map((r) => r.id
-    ? `<a class="chip" href="#/${r.id}">${esc(r.label)}</a>`
+  const related = e.related.map((r) => r.href
+    ? `<a class="chip" href="${r.href}">${esc(r.label)}</a>`
     : `<span class="chip missing" title="not written yet">${esc(r.label)}</span>`).join("");
 
   render(`
@@ -194,6 +208,10 @@ function drawEntry(e) {
       ${e.signature_html ? `<div class="signature"><code>${e.signature_html}</code></div>` : ""}
       <p class="lead">${esc(e.summary)}</p>
     </header>
+    ${(e.anchors || []).length >= 4 ? `<nav class="jump panel" aria-label="Methods on this page">
+      <h2>Methods on this page <span>${e.anchors.length}</span></h2>
+      <div class="chips">${e.anchors.map((a) => `<a class="chip" href="#/${e.id}/${a.anchor}" title="${esc(a.summary)}">${esc(a.title.split(".").pop())}</a>`).join("")}</div>
+    </nav>` : ""}
     <article class="prose">${e.html}</article>
     ${related ? `<section class="related"><h2>Related</h2><div class="chips">${related}</div></section>` : ""}
     <nav class="pager">
@@ -220,11 +238,13 @@ NameError: name '${esc(path)}' is not defined</pre></div>
 /* ------------------------------------------------------------ search */
 function score(e, q) {
   const t = e.title.toLowerCase().replace(/\(\)$/, "");
+  const aliases = e.aliases.map((a) => a.toLowerCase().replace(/\(\)$/, ""));
   if (t === q) return 100;
   if (t.startsWith(q)) return 80 - t.length / 100;
-  if (e.aliases.some((a) => a.toLowerCase() === q)) return 70;
+  if (aliases.some((a) => a === q)) return 70;
   if (t.includes(q)) return 60;
-  if (e.aliases.some((a) => a.toLowerCase().includes(q))) return 50;
+  if (aliases.some((a) => a.startsWith(q))) return 55;
+  if (aliases.some((a) => a.includes(q))) return 50;
   if (e.summary.toLowerCase().includes(q)) return 30;
   if (e.html.toLowerCase().includes(q)) return 10;
   return 0;
@@ -237,12 +257,12 @@ function setupSearch() {
   function show() {
     const q = input.value.trim().toLowerCase().replace(/\(\)$/, "");
     if (!q) { list.hidden = true; return; }
-    hits = DATA.entries.map((e) => [score(e, q), e]).filter(([s]) => s > 0)
+    hits = SEARCH.map((e) => [score(e, q), e]).filter(([s]) => s > 0)
       .sort((a, b) => b[0] - a[0]).slice(0, 8).map(([, e]) => e);
     active = 0;
     list.innerHTML = hits.length
-      ? hits.map((e, n) => `<li class="${n === 0 ? "active" : ""}" role="option"><a href="#/${e.id}">
-          <span class="r-section">${esc(e.section)}</span><span class="r-title">${esc(e.title)}</span>
+      ? hits.map((e, n) => `<li class="${n === 0 ? "active" : ""}" role="option"><a href="${e.href}">
+          <span class="r-section">${esc(e.label)}</span><span class="r-title">${esc(e.title)}</span>
           <span class="r-summary">${esc(e.summary)}</span></a></li>`).join("")
       : `<li class="empty">No match for "${esc(input.value)}" yet. Maybe it's a page to write?</li>`;
     list.hidden = false;
@@ -259,7 +279,7 @@ function setupSearch() {
   input.addEventListener("keydown", (ev) => {
     if (ev.key === "ArrowDown") { ev.preventDefault(); move(1); }
     else if (ev.key === "ArrowUp") { ev.preventDefault(); move(-1); }
-    else if (ev.key === "Enter" && hits[active]) { location.hash = `#/${hits[active].id}`; close(); }
+    else if (ev.key === "Enter" && hits[active]) { location.hash = hits[active].href; close(); }
     else if (ev.key === "Escape") close();
   });
   list.addEventListener("click", (ev) => { if (ev.target.closest("a")) close(); });
@@ -283,9 +303,11 @@ function setupHovercards() {
     const id = link.dataset.id || link.getAttribute("href").slice(2);
     const e = byId.get(id);
     if (!e) return;
+    const a = link.dataset.anchor && (e.anchors || []).find((x) => x.anchor === link.dataset.anchor);
+    const info = a || e;
     clearTimeout(hoverTimer);
     hoverTimer = setTimeout(() => {
-      card.innerHTML = `<b>${esc(e.title)}</b>${esc(e.summary)}`;
+      card.innerHTML = `<b>${esc(info.title)}</b>${esc(info.summary)}`;
       card.hidden = false;
       const r = link.getBoundingClientRect();
       const w = card.offsetWidth, h = card.offsetHeight;

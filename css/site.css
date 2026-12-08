@@ -47,7 +47,11 @@ body {
   font-family: var(--mono);
   font-size: 14px;
   line-height: 1.7;
+  /* No ligatures: show <= != == exactly as you'd type them, not as ≤ ≠ */
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
 }
+input, button, code, kbd, pre { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -367,3 +371,17 @@ a.chip:hover { border-color: var(--accent); color: var(--accent); text-decoratio
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* ------------------------------------------------------------ methods (### type.method() headings) */
+.jump { padding: 14px 16px; margin: 0 0 22px; }
+.jump h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
+.jump h2 span { color: var(--accent); margin-left: 6px; }
+.jump .chip { font-size: 12px; padding: 2px 10px; }
+.prose h3[id] { scroll-margin-top: calc(var(--topbar) + 16px); }
+.prose h3 {
+  font-size: 15px; color: var(--str); margin: 28px 0 8px; padding: 6px 10px;
+  border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0;
+  background: linear-gradient(90deg, rgba(74, 222, 128, .1), transparent 70%);
+  transition: background .4s;
+}
+.prose h3.flash { background: linear-gradient(90deg, rgba(45, 212, 191, .35), transparent 80%); }
