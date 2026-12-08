@@ -502,3 +502,61 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 .lineage b { color: var(--str); }
 .lineage .arrow { color: var(--accent); margin: 0 4px; }
 .lineage .chips { display: inline-flex; vertical-align: middle; }
+
+/* ------------------------------------------------------------ review notes */
+.crumb-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.crumb-row .crumbs { margin-bottom: 0; min-width: 0; }
+.crumb-row + .entry-head { margin-top: 10px; }
+.review-btn { margin-left: auto; flex: none; }
+.review-btn[aria-pressed="true"] { color: var(--accent2); border-color: var(--accent2); background: rgba(45, 212, 191, .08); }
+/* In review mode, everything you can note gets a faint outline when pointed at or pressed. */
+body.reviewing [data-note-idx] { cursor: pointer; border-radius: 6px; outline: 1px dashed transparent; outline-offset: 3px; transition: outline-color .15s; }
+body.reviewing [data-note-idx].has-note { outline-color: rgba(251, 191, 36, .5); }
+@media (hover: hover) { body.reviewing [data-note-idx]:hover { outline-color: var(--accent2); } }
+@media (hover: none) { body.reviewing [data-note-idx]:active { outline-color: var(--accent2); } }
+body.reviewing main { padding-bottom: 120px; }
+
+.note-card, .note-editor {
+  margin: 8px 0 16px; padding: 10px 12px; border-radius: 10px;
+  background: rgba(251, 191, 36, .06); border: 1px solid rgba(251, 191, 36, .35);
+  font-family: var(--sans); font-size: 14px;
+}
+li > .note-card, li > .note-editor { margin: 6px 0 8px; }
+.note-label { display: block; font-family: var(--mono); font-size: 11px; color: var(--warn); margin-bottom: 4px; overflow-wrap: anywhere; }
+.note-card p { margin: 0 34px 0 0; white-space: pre-wrap; color: var(--text); }
+.note-card { position: relative; }
+.note-card .note-edit { position: absolute; top: 8px; right: 8px; }
+.note-editor textarea {
+  display: block; width: 100%; margin: 4px 0 8px; padding: 8px 10px; resize: vertical;
+  font: 16px/1.5 var(--sans); color: var(--text);   /* 16px: smaller text makes iPhones zoom in */
+  background: rgba(2, 10, 7, .7); border: 1px solid var(--line); border-radius: 8px; outline: none;
+}
+.note-editor textarea:focus { border-color: var(--accent2); }
+.note-actions { display: flex; gap: 8px; }
+.note-actions .btn { margin: 0; font-size: 12px; padding: 4px 12px; }
+.note-actions .note-save { color: var(--accent); border-color: rgba(74, 222, 128, .45); }
+.note-actions .note-delete { margin-left: auto; color: var(--bad); border-color: rgba(248, 113, 113, .4); }
+
+.review-bar {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: max(14px, env(safe-area-inset-bottom)); z-index: 40;
+  display: flex; align-items: center; gap: 8px; width: min(100% - 24px, 640px); padding: 8px 8px 8px 14px;
+  background: rgba(10, 34, 25, .94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--accent2); border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .55);
+  font-size: 12px; color: var(--muted);
+}
+.review-bar .rb-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.review-bar b { color: var(--warn); }
+.review-bar .btn { margin: 0; flex: none; font-size: 12px; padding: 4px 10px; }
+.review-bar .rb-done { color: var(--accent2); border-color: var(--accent2); }
+
+.notes-tools { display: flex; gap: 8px; margin: 0 0 16px; }
+.notes-tools .btn { margin: 0; font-size: 12px; padding: 5px 14px; }
+.notes-tools .notes-copy { color: var(--accent); border-color: rgba(74, 222, 128, .45); }
+.notes-tools .notes-clear { color: var(--bad); border-color: rgba(248, 113, 113, .4); }
+.notes-page { padding: 14px 16px; margin-bottom: 12px; }
+.notes-page h2 { font-size: 15px; margin: 0 0 8px; display: flex; gap: 8px; align-items: baseline; }
+.notes-page h2 span { font-size: 12px; color: var(--warn); }
+.notes-page ol { margin: 0; padding-left: 20px; font-family: var(--sans); font-size: 14px; }
+.notes-page li { margin-bottom: 8px; white-space: pre-wrap; }
+.note-on { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
+@media (max-width: 560px) { .review-bar { gap: 6px; padding-left: 12px; } .review-bar .btn { font-size: 11px; padding: 4px 8px; } }

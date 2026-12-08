@@ -381,7 +381,12 @@ class Renderer:
         if target is None:
             want(ref, self.entry)
             return f'<span class="missing" title="not written yet">{html.escape(label or ref)}</span>'
-        text = html.escape(label) if label else f"<code>{html.escape(target['title'])}</code>"
+        # With no |label, show the name as written, so [[iterable]] reads "iterable" even though it
+        # links to the page titled "Iterators". A file-style ref ([[builtins/list]], [[shallow-copy]])
+        # shows the page's title instead.
+        slug = target["id"].split("/")[-1]
+        shown = target["title"] if "/" in ref or (ref.lower() == slug.lower() and "-" in ref) else ref
+        text = html.escape(label) if label else f"<code>{html.escape(shown)}</code>"
         return (f'<a class="ref" href="{target["href"]}" data-id="{target["id"]}"'
                 f' data-anchor="{target["anchor"]}">{text}</a>')
 

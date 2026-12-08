@@ -43,6 +43,7 @@ async function start() {
   setupHovercards();
   setupMisc();
   setupRunner();
+  Review.setup();
   window.addEventListener("hashchange", route);
   route();
 }
@@ -78,6 +79,7 @@ function render(html, title) {
   document.title = title ? `${title} · py.wiki` : "py.wiki";
   window.scrollTo(0, 0);
   hideHovercard();
+  Review.afterRender();
 }
 
 // Site footer: how the examples are checked, where the full reference lives, and when the data was built.
@@ -85,7 +87,8 @@ function drawFooter() {
   const built = DATA.built ? new Date(DATA.built + "T12:00:00Z").toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }) : "";
   $("#siteFoot").innerHTML = `Each example is run on Python 3.13.<span class="sep">·</span>` +
     `Full reference: <a href="https://docs.python.org/3.13/" target="_blank" rel="noopener">the official Python docs ↗</a>` +
-    (built ? `<span class="sep">·</span>Last built ${esc(built)}` : "");
+    (built ? `<span class="sep">·</span>Last built ${esc(built)}` : "") +
+    `<span class="notes-link" hidden><span class="sep">·</span><a href="#/notes">your review notes (<b>0</b>)</a></span>`;
 }
 
 /* ------------------------------------------------------------ router */
@@ -93,6 +96,7 @@ function route() {
   const parts = decodeURIComponent(location.hash.replace(/^#\/?/, "")).split("/").filter(Boolean);
   const [section, slug, anchor] = parts;
   if (!section) drawHome();
+  else if (section === "notes") drawNotes();
   else if (!slug && section === "glossary") drawGlossary();
   else if (!slug && bySection.has(section)) drawSection(section);
   else if (slug && byId.has(`${section}/${slug}`)) {
@@ -243,7 +247,8 @@ function drawEntry(e) {
     : `<span class="chip missing" title="not written yet">${esc(r.label)}</span>`).join("");
 
   render(`
-    ${crumbs(`<a href="#/">home</a>`, `<a href="#/${s.id}">${esc(s.id)}</a>`, esc(e.slug))}
+    <div class="crumb-row">${crumbs(`<a href="#/">home</a>`, `<a href="#/${s.id}">${esc(s.id)}</a>`, esc(e.slug))}
+      <button class="btn review-btn" type="button" aria-pressed="false">✎ review<span class="review-count"></span></button></div>
     <header class="entry-head">
       <h1>${titleIsCode(e) ? `<code>${esc(e.title)}</code>` : esc(e.title)} ${pill(e.status)} ${e.since ? `<span class="pill since">Python ${esc(e.since)}+</span>` : ""}</h1>
       ${e.signature_html ? `<div class="signature"><code>${e.signature_html}</code></div>` : ""}
@@ -262,7 +267,7 @@ function drawEntry(e) {
     </nav>
     <footer class="entry-foot">
       <span>${esc(e.file)}</span>
-      <a href="https://github.com/${REPO}/blob/HEAD/${encodeURI(e.file)}" target="_blank" rel="noopener">view / edit on GitHub ↗</a>
+      <a href="https://github.com/${REPO}/edit/main/${encodeURI(e.file)}" target="_blank" rel="noopener">edit on GitHub ↗</a>
     </footer>
   `, e.title);
 }
@@ -660,6 +665,231 @@ function setupRunner() {
     if (edit) return void toggleEdit(edit.closest(".code"));
     const close = ev.target.closest(".run-close");
     if (close) close.closest(".run-out").remove();
+  });
+}
+
+/* ------------------------------------------------------------ review notes */
+// While reviewing a page, tap any paragraph, heading, list item or example to leave a note on it:
+// a change you want, or a question. Notes are kept in this browser (localStorage), so there's no
+// account or server. The notes page (#/notes) gathers them all and copies them as one tidy list
+// to paste to Claude in a single message.
+const Review = {
+  KEY: "pywiki-notes",
+  on: false,
+  entry: null,     // the entry being shown, or null on other pages
+  targets: [],     // the elements on this page a note can attach to
+
+  load() { try { return JSON.parse(localStorage.getItem(this.KEY)) || {}; } catch { return {}; } },
+  save(all) {
+    for (const id of Object.keys(all)) if (!all[id].length) delete all[id];
+    localStorage.setItem(this.KEY, JSON.stringify(all));
+  },
+  notesFor(id) { return this.load()[id] || []; },
+  total() { return Object.values(this.load()).reduce((n, list) => n + list.length, 0); },
+
+  // A short, recognisable description of an element, used to find it again and to quote it.
+  describe(el) {
+    if (el.matches(".code")) {
+      const first = (el.querySelector(".code-edit")?.value ?? el.querySelector("code").innerText).split("\n").find((l) => l.trim()) || "";
+      return `the example starting \`${first.trim().slice(0, 60)}\``;
+    }
+    if (el.matches(".output")) return `the output: \`${el.querySelector("pre").textContent.trim().split("\n")[0].slice(0, 60)}\``;
+    const text = el.innerText.replace(/\s+/g, " ").trim();
+    return `"${text.length > 90 ? text.slice(0, 87) + "…" : text}"`;
+  },
+
+  afterRender() {
+    const hash = decodeURIComponent(location.hash.replace(/^#\/?/, "")).split("/");
+    this.entry = byId.get(`${hash[0]}/${hash[1]}`) || null;
+    this.targets = this.entry
+      ? [...document.querySelectorAll(".entry-head h1, .entry-head .lead, .prose > :not(ul):not(ol), .prose li")]
+      : [];
+    this.targets.forEach((el, i) => { el.dataset.noteIdx = i; });
+    if (!this.entry) this.setMode(false);
+    else this.setMode(this.on, false);
+    this.refreshCounts();
+  },
+
+  setMode(on, scroll = true) {
+    this.on = on && !!this.entry;
+    document.body.classList.toggle("reviewing", this.on);
+    const btn = $(".review-btn");
+    if (btn) btn.setAttribute("aria-pressed", String(this.on));
+    this.drawNotes();
+    this.drawBar();
+  },
+
+  refreshCounts() {
+    const n = this.entry ? this.notesFor(this.entry.id).length : 0;
+    const c = $(".review-count");
+    if (c) c.textContent = n ? ` · ${n}` : "";
+    const foot = $("#siteFoot .notes-link");
+    const total = this.total();
+    if (foot) { foot.hidden = !total; foot.querySelector("b").textContent = total; }
+  },
+
+  // Find the element a saved note belongs to: by its quote first (survives edits above it), then by position.
+  targetFor(note) {
+    return this.targets.find((el) => this.describe(el) === note.quote) || this.targets[note.idx] || null;
+  },
+
+  drawNotes() {
+    for (const el of document.querySelectorAll(".note-card, .note-editor")) el.remove();
+    for (const el of document.querySelectorAll(".has-note")) el.classList.remove("has-note");
+    if (!this.on) return;
+    const notes = this.notesFor(this.entry.id);
+    const pageNotes = [];
+    for (const note of notes) {
+      const el = note.idx === -1 ? null : this.targetFor(note);
+      if (!el) { pageNotes.push(note); continue; }
+      el.classList.add("has-note");
+      this.placeAfter(el, this.card(note));
+    }
+    const head = $(".entry-head");
+    for (const note of pageNotes.reverse()) head.after(this.card(note, true));
+  },
+
+  // Notes go after the element; for a list item, inside it (a <div> can't sit between <li>s).
+  placeAfter(el, node) {
+    if (el.matches("li")) el.append(node);
+    else {
+      let after = el;
+      if (el.matches(".code") && after.nextElementSibling?.matches(".output")) after = after.nextElementSibling;  // keep code and output together
+      while (after.nextElementSibling?.matches(".run-out")) after = after.nextElementSibling;
+      while (after.nextElementSibling?.matches(".note-card, .note-editor")) after = after.nextElementSibling;
+      after.after(node);
+    }
+  },
+
+  card(note, page = false) {
+    const div = document.createElement("div");
+    div.className = "note-card";
+    div.dataset.noteId = note.id;
+    div.innerHTML = `<span class="note-label">${page ? "note on the whole page" : "your note"}</span>
+      <p>${esc(note.text)}</p><button class="btn note-edit" type="button">edit</button>`;
+    return div;
+  },
+
+  openEditor(el, note = null) {
+    for (const ed of document.querySelectorAll(".note-editor")) ed.remove();
+    const ed = document.createElement("div");
+    ed.className = "note-editor";
+    ed.innerHTML = `<span class="note-label">${el ? `note on ${esc(this.describe(el))}` : "note on the whole page"}</span>
+      <textarea rows="3" placeholder="A change you want, or a question…"></textarea>
+      <div class="note-actions"><button class="btn note-save" type="button">save</button>
+      <button class="btn note-cancel" type="button">cancel</button>
+      ${note ? `<button class="btn note-delete" type="button">delete</button>` : ""}</div>`;
+    const box = ed.querySelector("textarea");
+    box.value = note ? note.text : "";
+    ed.querySelector(".note-save").onclick = () => {
+      const text = box.value.trim();
+      const all = this.load();
+      const list = all[this.entry.id] || (all[this.entry.id] = []);
+      if (note) { const n = list.find((x) => x.id === note.id); if (n) n.text = text; if (!text) list.splice(list.indexOf(n), 1); }
+      else if (text) list.push({ id: Date.now().toString(36), idx: el ? +el.dataset.noteIdx : -1, quote: el ? this.describe(el) : "", text, file: this.entry.file, title: this.entry.title });
+      this.save(all);
+      this.drawNotes(); this.drawBar(); this.refreshCounts();
+    };
+    ed.querySelector(".note-cancel").onclick = () => this.drawNotes();
+    const del = ed.querySelector(".note-delete");
+    if (del) del.onclick = () => {
+      const all = this.load();
+      all[this.entry.id] = (all[this.entry.id] || []).filter((x) => x.id !== note.id);
+      this.save(all);
+      this.drawNotes(); this.drawBar(); this.refreshCounts();
+    };
+    if (el) this.placeAfter(el, ed);
+    else $(".entry-head").after(ed);
+    box.focus({ preventScroll: true });
+    ed.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  },
+
+  drawBar() {
+    let bar = $("#reviewBar");
+    if (!this.on) { bar?.remove(); return; }
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "reviewBar";
+      bar.className = "review-bar";
+      document.body.append(bar);
+    }
+    const n = this.notesFor(this.entry.id).length;
+    bar.innerHTML = `<span class="rb-text">Tap to note${n ? ` · <b>${n}</b>` : ""}</span>
+      <button class="btn rb-page" type="button">page note</button>
+      <a class="btn rb-all" href="#/notes">all notes</a>
+      <button class="btn rb-done" type="button">done</button>`;
+  },
+
+  // The text you paste to Claude.
+  exportText() {
+    const all = this.load();
+    const ids = Object.keys(all);
+    const count = this.total();
+    let out = `py.wiki review notes: ${count} note${count === 1 ? "" : "s"} on ${ids.length} page${ids.length === 1 ? "" : "s"}\n`;
+    for (const id of ids) {
+      const notes = all[id];
+      const e = byId.get(id);
+      out += `\n## ${e ? e.title : notes[0].title} (${e ? e.file : notes[0].file})\n`;
+      notes.forEach((n, i) => { out += `${i + 1}. ${n.idx === -1 ? "Whole page" : `On ${n.quote}`}\n   → ${n.text.replace(/\n/g, "\n     ")}\n`; });
+    }
+    return out;
+  },
+
+  setup() {
+    // Capture phase, so in review mode a tap makes a note instead of following a link or opening a hover card.
+    document.addEventListener("click", (ev) => {
+      if (ev.target.closest(".review-btn")) { this.setMode(!this.on); return; }
+      if (ev.target.closest(".rb-done")) { this.setMode(false); return; }
+      if (ev.target.closest(".rb-page")) { this.openEditor(null); return; }
+      const editBtn = ev.target.closest(".note-edit");
+      if (editBtn) {
+        const id = editBtn.closest(".note-card").dataset.noteId;
+        const note = this.notesFor(this.entry.id).find((n) => n.id === id);
+        const el = note.idx === -1 ? null : this.targetFor(note);
+        editBtn.closest(".note-card").remove();
+        this.openEditor(el, note);
+        return;
+      }
+      if (!this.on || ev.target.closest(".note-editor, .note-card, .review-bar, button, textarea, .topbar")) return;
+      const el = ev.target.closest("[data-note-idx]");
+      if (!el) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      this.openEditor(el);
+    }, true);
+  },
+};
+
+function drawNotes() {
+  const all = Review.load();
+  const ids = Object.keys(all);
+  const body = ids.map((id) => {
+    const e = byId.get(id);
+    const notes = all[id];
+    return `<section class="notes-page panel"><h2><a href="#/${id}">${esc(e ? e.title : notes[0].title)}</a>
+      <span>${notes.length}</span></h2>
+      <ol>${notes.map((n) => `<li><span class="note-on">${n.idx === -1 ? "whole page" : esc(n.quote)}</span>${esc(n.text)}</li>`).join("")}</ol></section>`;
+  }).join("");
+  render(`
+    ${crumbs(`<a href="#/">home</a>`, "notes")}
+    <h1>Review notes</h1>
+    <p class="lead">${ids.length
+      ? `${Review.total()} notes on ${ids.length} page${ids.length === 1 ? "" : "s"}. Copy them and paste them to Claude in one message. They're kept in this browser only.`
+      : `No notes yet. On any page, press <b>✎ review</b>, then tap a paragraph, heading or example to note a change or a question.`}</p>
+    ${ids.length ? `<div class="notes-tools"><button class="btn notes-copy" type="button">copy all</button>
+      <button class="btn notes-clear" type="button">clear all</button></div>${body}` : ""}
+  `, "Review notes");
+  $(".notes-copy")?.addEventListener("click", async (ev) => {
+    const btn = ev.currentTarget;
+    try { await navigator.clipboard.writeText(Review.exportText()); btn.textContent = "copied ✓"; }
+    catch { btn.textContent = "couldn't copy"; }
+    setTimeout(() => { btn.textContent = "copy all"; }, 1600);
+  });
+  $(".notes-clear")?.addEventListener("click", () => {
+    if (!confirm("Delete all review notes? Copy them first if you haven't.")) return;
+    localStorage.removeItem(Review.KEY);
+    drawNotes();
+    Review.refreshCounts();
   });
 }
 
