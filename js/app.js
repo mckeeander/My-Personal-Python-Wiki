@@ -122,7 +122,7 @@ function drawHome() {
     `<span class="chip missing" title="linked from ${esc(w.from.join(", "))}">${esc(w.ref)}${w.from.length > 1 ? ` ×${w.from.length}` : ""}</span>`).join("");
 
   render(`
-    <section class="hero panel">
+    <section class="hero">
       <div class="totals">
         <div><b>${all.total}</b><span>written</span></div>
         <div><b>${all.reviewed}</b><span>reviewed</span></div>
@@ -327,6 +327,17 @@ function score(e, q) {
 function setupSearch() {
   const input = $("#search"), list = $("#results");
   let hits = [], active = 0;
+
+  // iPhones scroll the page when a text box takes focus, even one in a sticky bar that's already in
+  // view, so the page jumped up each time you tapped search. Focus it ourselves without scrolling.
+  let moved = false;
+  input.addEventListener("touchstart", () => { moved = false; }, { passive: true });
+  input.addEventListener("touchmove", () => { moved = true; }, { passive: true });
+  input.addEventListener("touchend", (ev) => {
+    if (moved || document.activeElement === input) return;  // a swipe, or already typing (taps move the caret)
+    ev.preventDefault();
+    input.focus({ preventScroll: true });
+  });
 
   function show() {
     const q = input.value.trim().toLowerCase().replace(/\(\)$/, "");
