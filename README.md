@@ -57,7 +57,7 @@ print(sorted([3, 1, 2]))
 | `summary` | yes | One line. Shown in lists, search and glossary hover cards |
 | `signature` | no | How it's called, e.g. `zip(*iterables, strict=False)` |
 | `aliases` | no | Other names that should find or link to this entry |
-| `related` | no | Entries to list at the bottom. Unwritten ones show as dashed "wanted" chips |
+| `related` | no | Entries this one is close to. Not shown on the page (link them in the text instead), but unwritten ones are listed as "wanted" |
 | `status` | no | `draft` (default), `reviewed` or `mastered`. Drives the progress bars |
 | `since` | no | Python version it appeared in, shown as a badge |
 | `order` | no | Sort key inside a section if alphabetical isn't right |

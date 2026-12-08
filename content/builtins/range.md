@@ -21,7 +21,7 @@ print(list(range(5, 0, -1)))
 [5, 4, 3, 2, 1]
 ```
 
-## Why stop is excluded
+## Why `stop` is excluded
 
 `range(n)` gives exactly `n` numbers, and they're exactly the valid indexes of a list of length `n`. Ranges also join up neatly: `range(0, 5)` then `range(5, 10)`.
 

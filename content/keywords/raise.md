@@ -58,6 +58,6 @@ logging the problem
 still raised: division by zero
 ```
 
-## raise ... from
+## `raise ... from`
 
 `raise NewError(...) from err` keeps the original error attached as the cause, so the traceback tells the full story. See [[from]].

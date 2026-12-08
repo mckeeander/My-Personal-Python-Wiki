@@ -22,7 +22,7 @@ hi
 
 The usual way round is `"text".encode()` to get bytes, and `b.decode()` to get text back.
 
-## bytes literals
+## `bytes` literals
 
 A `b` before the quotes makes a bytes value directly. Only ASCII characters are allowed inside; anything else must be written as an escape.
 
@@ -40,7 +40,7 @@ b'\xc3\xa9'
 
 One character can be several bytes, so `len()` of text and of its bytes can differ.
 
-## Gotcha: bytes and str don't mix
+## Gotcha: `bytes` and `str` don't mix
 
 ```python
 print(b"a" + "b")

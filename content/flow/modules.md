@@ -52,7 +52,7 @@ print(helpers.shout(helpers.GREETING))   # HI!
 
 Never name your own file after a module you use (`random.py`, `math.py`): your file will be imported instead, and things break mysteriously.
 
-## if __name__ == "__main__"
+## `if __name__ == "__main__"`
 
 When a file is **run** directly, its `__name__` is `"__main__"`. When it's **imported**, `__name__` is its module name. This idiom lets a file be both a script and an importable module:
 

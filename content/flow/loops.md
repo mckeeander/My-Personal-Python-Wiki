@@ -67,7 +67,7 @@ Ana
 
 Writing `for i in range(len(names)):` and then `names[i]` works, but `enumerate` says it simply.
 
-## break and continue
+## `break` and `continue`
 
 [[break]] leaves the loop immediately; [[continue]] skips to the next round.
 
@@ -86,7 +86,7 @@ for n in [4, 7, -1, 9, 0, 3]:
 9
 ```
 
-## The loop else
+## The loop `else`
 
 A loop's `else` runs only if the loop finished **without** `break`. It's ideal for searches:
 

@@ -20,7 +20,7 @@ print(list(filter(lambda w: len(w) > 3, ["ox", "bear", "cat", "horse"])))
 ['bear', 'horse']
 ```
 
-## filter(None, ...) removes falsy items
+## `filter(None, ...)` removes falsy items
 
 Passing `None` as the function keeps only truthy items. It's a quick way to drop empty strings, zeros and `None`s.
 
@@ -32,7 +32,7 @@ print(list(filter(None, ["a", "", "b", None, 0, "c"])))
 ['a', 'b', 'c']
 ```
 
-## filter or a comprehension?
+## `filter()` or a comprehension?
 
 A list comprehension does the same job and many Python programmers find it clearer:
 

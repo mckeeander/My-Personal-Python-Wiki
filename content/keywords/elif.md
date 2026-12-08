@@ -27,7 +27,7 @@ A B C F
 
 `grade(95)` is also `>= 80`, but only the first true branch runs.
 
-## elif vs several ifs
+## `elif` vs several `if`s
 
 Separate `if`s are each checked independently, so more than one can run.
 
@@ -50,6 +50,6 @@ buzz
 only this
 ```
 
-## Long elif chains
+## Long `elif` chains
 
 If you're comparing one value against many options, a dict lookup or [[match]] is often clearer than ten `elif`s.

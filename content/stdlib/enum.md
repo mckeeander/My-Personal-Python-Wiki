@@ -132,7 +132,7 @@ Perm.READ|WRITE
 True False
 ```
 
-## Enums and match
+## Enums and `match`
 
 Enums pair well with [[match]]: each `case` names a member.
 

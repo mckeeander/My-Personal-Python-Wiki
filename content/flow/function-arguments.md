@@ -1,14 +1,16 @@
 ---
 title: Function arguments
-summary: Positional, keyword, default, *args and **kwargs arguments, and the / and * markers.
+summary: How the values in a call get matched to a function's parameters: by position, by name, or from a default.
 order: 04
-aliases: [args, kwargs, "*args", "**kwargs", default arguments, keyword arguments]
+aliases: [default arguments, keyword arguments, positional arguments, keyword-only, positional-only]
 related: [Functions, parameter, argument, unpacking]
-status: draft
+status: reviewed
 ---
-A [[parameter]] is the name in the `def`; an [[argument]] is the value passed in the call. Python offers several ways to match them up.
+When you call one of your [[Functions]], Python has to match each value in the call to a name in the `def`. A [[parameter]] is the name in the `def`; an [[argument]] is the value passed in the call. There are several ways to match them up.
 
 ## Positional and keyword
+
+There are two ways to pass an argument. A **positional** argument is matched by its place: the first value goes to the first parameter, the second to the second. A **keyword** argument names the parameter it's for, written `name=value`, so its place doesn't matter. Here `greet` is called both ways:
 
 ```python
 def greet(name, greeting):
@@ -23,9 +25,11 @@ Hello, Ana!
 Hi, Ben!
 ```
 
-Keyword arguments make calls readable (`resize(width=800)` beats `resize(800)`) and the order no longer matters.
+Both calls work. Keyword arguments make calls easier to read (`resize(width=800)` says more than `resize(800)`), and you can't mix up the order.
 
 ## Defaults
+
+A parameter can have a **default value**, written `name=value` in the `def`. If the call leaves that argument out, the default is used:
 
 ```python
 def greet(name, greeting="Hello"):
@@ -40,9 +44,11 @@ Hello, Ana!
 Welcome, Ana!
 ```
 
-## The mutable default trap
+Parameters with defaults have to come after the ones without, so Python can tell which values are which.
 
-A default is created **once**, when the function is defined, not on every call. A list default is shared between calls:
+## Defaults are created once
+
+A default value is created **once**, when the function is defined, not fresh on every call. For a number or a string that never matters, because they can't be changed. But a list default is one list, shared by every call, and changes to it pile up:
 
 ```python
 def add_item(item, basket=[]):
@@ -58,7 +64,7 @@ print(add_item("milk"))
 ['egg', 'milk']
 ```
 
-Use `None` as the default and create the list inside:
+So whenever the default would be something you **change inside the function**, like a list, dict or set you append or add to, use `None` as the default and create a new one inside. Each call that leaves the argument out then gets its own empty list:
 
 ```python
 def add_item(item, basket=None):
@@ -74,41 +80,11 @@ print(add_item("egg"), add_item("milk"))
 ['egg'] ['milk']
 ```
 
-## *args and **kwargs
-
-`*args` collects extra positional arguments into a tuple; `**kwargs` collects extra keyword arguments into a dict. The names are only convention; the stars do the work.
-
-```python
-def report(title, *args, **kwargs):
-    print(title, args, kwargs)
-
-report("scores", 9, 7, 8, unit="pts", best=True)
-```
-
-```output
-scores (9, 7, 8) {'unit': 'pts', 'best': True}
-```
-
-## Unpacking into a call
-
-Stars in a **call** do the reverse, spreading a list or dict into arguments:
-
-```python
-def point(x, y, z):
-    return x + y + z
-
-coords = [1, 2, 3]
-named = {"x": 1, "y": 2, "z": 3}
-print(point(*coords), point(**named))
-```
-
-```output
-6 6
-```
+Defaults that can't be changed (numbers, strings, `True`/`False`, `None`, tuples) are always safe to use directly.
 
 ## Keyword-only and positional-only
 
-A bare `*` makes every parameter after it keyword-only; a `/` makes those before it positional-only.
+You can also decide **how** each argument may be passed. A bare `*` in the parameter list makes every parameter after it **keyword-only**; a `/` makes every parameter before it **positional-only**. Here `host` must be positional, `port` can be either, and `timeout` must be named:
 
 ```python
 def connect(host, /, port=80, *, timeout=5):
@@ -125,8 +101,12 @@ Traceback (most recent call last):
 TypeError: connect() takes from 1 to 2 positional arguments but 3 were given
 ```
 
-Keyword-only arguments force callers to write `timeout=2`, so nobody passes the wrong number in the wrong place.
+The second call fails because `2` would have to land in `timeout`, and `timeout` only accepts a keyword. Keyword-only parameters force callers to write `timeout=2`, so nobody passes a number into the wrong slot by accident. Positional-only is rarer: it's for parameters whose name means nothing to the caller, like the one value [[len()]] takes, which you'd never write as a keyword anyway.
 
 ## The full order
 
-`def f(positional_only, /, normal, *args, keyword_only, **kwargs)`
+Put together, parameters go in this order:
+
+`def f(positional_only, /, normal, *, keyword_only)`
+
+A function that takes any number of arguments puts `*args` where the bare `*` is and `**kwargs` at the very end; that's covered in [[*args and **kwargs]].

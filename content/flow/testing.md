@@ -10,7 +10,7 @@ A test is a small piece of code that runs your code and checks the result. Once 
 
 (This wiki does it too: `tools/check_examples.py` is a test that runs every example on these pages.)
 
-## The simplest test: assert
+## The simplest test: `assert`
 
 ```python
 def slugify(title):
@@ -61,7 +61,7 @@ test_slugify.py .....                       [100%]
 
 When a test fails, pytest shows both values, so you see exactly what differed.
 
-## unittest (built in)
+## `unittest` (built in)
 
 The standard library has `unittest`, which needs no install but is wordier:
 

@@ -21,7 +21,7 @@ a 1 True None
 after the blank line
 ```
 
-## sep and end
+## `sep` and `end`
 
 `sep` goes between items; `end` goes after the last one.
 
@@ -55,7 +55,7 @@ score = 9.5
 
 `{score = }` (Python 3.8+) prints the expression and its value: great for quick debugging.
 
-## Gotcha: print returns None
+## Gotcha: `print()` returns `None`
 
 `print` shows a value; it doesn't give it back. A function that prints its answer instead of returning it can't be used in further calculations.
 

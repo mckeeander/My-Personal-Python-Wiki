@@ -99,6 +99,6 @@ print(data)
 ['original', 'added']
 ```
 
-## == vs is
+## `==` vs `is`
 
 `==` asks "equal values?"; `is` asks "the same object?". Use `is` only for `None` (and other single objects like `True`).

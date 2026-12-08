@@ -33,7 +33,7 @@ done checking
 | `else` | no exception was raised |
 | `finally` | always, last of all |
 
-## Keep try blocks small
+## Keep `try` blocks small
 
 Put only the line that might fail inside `try`. Then an `except ValueError` can't accidentally catch a different `ValueError` from somewhere unrelated.
 

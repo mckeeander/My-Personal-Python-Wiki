@@ -31,7 +31,7 @@ print(8 / 2, 2 ** -1, 7.0 // 2)
 
 Mixing an int and a float gives a float.
 
-## // and % go together
+## `//` and `%` go together
 
 `a // b` is how many whole times `b` fits; `a % b` is what's left. They always satisfy `(a // b) * b + (a % b) == a`, and both round **down**, even for negatives.
 
@@ -49,7 +49,7 @@ print(int(-17 / 5))
 
 `//` rounds towards negative infinity; `int()` cuts towards zero. [[divmod()]] gives both at once.
 
-## Uses of %
+## Uses of `%`
 
 ```python
 print(10 % 2 == 0)

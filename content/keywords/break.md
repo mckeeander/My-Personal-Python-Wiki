@@ -25,7 +25,7 @@ done
 
 `3` was never checked: the loop ended at `12`.
 
-## With while True
+## With `while True`
 
 A common pattern: loop forever and `break` out when a condition is met.
 
@@ -62,6 +62,6 @@ for row in range(3):
 
 To leave several loops at once, put them in a function and `return`.
 
-## break and else
+## `break` and `else`
 
 A loop's [[else]] block runs only if the loop finished *without* a `break`.

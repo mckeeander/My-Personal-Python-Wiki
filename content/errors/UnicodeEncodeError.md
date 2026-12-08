@@ -19,7 +19,7 @@ UnicodeEncodeError: 'ascii' codec can't encode character '\xe9' in position 3: o
 
 ASCII only has 128 characters, and `é` isn't one of them. UTF-8 can encode every character, so use it unless something forces otherwise.
 
-## The errors= option
+## The `errors=` option
 
 ```python
 print("café".encode("ascii", errors="replace"))

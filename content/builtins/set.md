@@ -45,7 +45,7 @@ print(a ^ b)
 
 Checking `x in some_set` takes the same time however big the set is, unlike a list, which checks items one by one. Items must be hashable.
 
-## Gotcha: {} is a dict, not a set
+## Gotcha: `{}` is a dict, not a set
 
 ```python
 print(type({}))

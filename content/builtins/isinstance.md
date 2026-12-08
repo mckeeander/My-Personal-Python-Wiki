@@ -23,7 +23,7 @@ True
 
 A tuple of classes (or `int | float`, Python 3.10+) means "any of these".
 
-## isinstance vs type() ==
+## `isinstance()` vs `type() ==`
 
 `isinstance` respects inheritance; comparing [[type()]] doesn't. Usually inheritance is what you want.
 
@@ -41,7 +41,7 @@ True
 False
 ```
 
-## Gotcha: bool is an int
+## Gotcha: `bool` is an `int`
 
 `True` and `False` are instances of `int`, which surprises people checking for numbers.
 

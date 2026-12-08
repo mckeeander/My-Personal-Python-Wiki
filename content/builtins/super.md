@@ -46,7 +46,7 @@ print(TimedLogger().save("notes"))
 saved notes (timed)
 ```
 
-## Why super() and not the parent's name?
+## Why `super()` and not the parent's name?
 
 You could write `Animal.__init__(self, name)`, but `super()` follows the class's method resolution order. That keeps things working if you rename the parent or use multiple inheritance, where several parents each need their turn.
 

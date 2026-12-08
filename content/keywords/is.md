@@ -22,7 +22,7 @@ True
 
 `a is b` is `True` because `b = a` didn't copy anything; both names point at one list.
 
-## Use is for None
+## Use `is` for `None`
 
 The main everyday use is checking for `None` (and `True`/`False` when you mean exactly those objects).
 
@@ -37,7 +37,7 @@ True
 False
 ```
 
-## Gotcha: don't use is for numbers or strings
+## Gotcha: don't use `is` for numbers or strings
 
 Python caches some small integers and short strings, so `is` sometimes *seems* to work on them. It isn't reliable; always compare values with `==`.
 

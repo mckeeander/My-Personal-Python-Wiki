@@ -22,7 +22,7 @@ print("liftoff")
 liftoff
 ```
 
-## for or while?
+## `for` or `while`?
 
 - Use `for` when you're going through a collection or a known number of steps.
 - Use `while` when you don't know in advance how many times: "until the user quits", "until the value settles".
@@ -40,7 +40,7 @@ print(steps)
 111
 ```
 
-## while True with break
+## `while True` with `break`
 
 ```python
 attempts = ["wrong", "nope", "secret"]

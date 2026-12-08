@@ -53,6 +53,6 @@ add() missing 1 required positional argument: 'b'
 - **not subscriptable** on `NoneType` usually means a function returned `None` (e.g. you used the result of `list.sort()`).
 - **not callable** often means you named a variable `str` or `list`, hiding the built-in.
 
-## TypeError vs ValueError
+## `TypeError` vs `ValueError`
 
 Wrong **kind** of value → `TypeError` (`int([1])`). Right kind, bad **content** → [[ValueError]] (`int("abc")`).

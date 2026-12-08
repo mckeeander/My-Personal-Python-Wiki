@@ -41,7 +41,7 @@ Traceback (most recent call last):
 NameError: name 'x' is not defined
 ```
 
-## Gotcha: del removes a name, not the object
+## Gotcha: `del` removes a name, not the object
 
 If another name still points at the object, it stays alive. Python frees objects only when nothing refers to them any more.
 
@@ -56,6 +56,6 @@ print(b)
 [1, 2]
 ```
 
-## del or pop?
+## `del` or `pop()`?
 
 `del items[i]` and `del d[key]` just remove. `items.pop(i)` and `d.pop(key)` remove **and** give you the value back.

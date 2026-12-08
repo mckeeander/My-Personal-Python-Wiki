@@ -72,7 +72,7 @@ HI
 ['A', 'B']
 ```
 
-## Gotcha: no return means None
+## Gotcha: no `return` means `None`
 
 A function without `return` (or with a bare `return`) gives back `None`.
 

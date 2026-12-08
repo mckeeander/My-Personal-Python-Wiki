@@ -38,7 +38,7 @@ print(a, b)
 [1, 2] [1, 2, 3]
 ```
 
-## Gotcha: list("text") splits into letters
+## Gotcha: `list("text")` splits into letters
 
 To split a sentence into words, use `.split()`.
 

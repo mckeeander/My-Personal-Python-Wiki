@@ -19,7 +19,7 @@ fig 3
 kiwi 4
 ```
 
-## Counting with range
+## Counting with `range()`
 
 Python has no `for (i = 0; i < 3; i++)`. To loop a set number of times, loop over [[range]].
 
@@ -49,7 +49,7 @@ for position, letter in enumerate("abc", start=1):
 3 c
 ```
 
-## The else clause
+## The `else` clause
 
 A `for` loop can have an `else` block. It runs only if the loop finished **without** hitting `break`. It reads oddly, so think of it as "no break".
 

@@ -32,6 +32,6 @@ except KeyboardInterrupt:
     print("bye")
 ```
 
-## Gotcha: bare except traps Ctrl+C
+## Gotcha: bare `except` traps Ctrl+C
 
 `except:` with no type catches `KeyboardInterrupt` too, making a loop impossible to stop. Use `except Exception:`.

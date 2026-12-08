@@ -1,13 +1,11 @@
 ---
 title: Functions
-summary: Packaging code under a name with def, so it can be reused, tested and understood.
+summary: A named, reusable piece of code: define it once with def and call it as often as you like.
 order: 03
 aliases: [defining functions]
 related: [def, return, function, Function arguments, Scope, lambda]
-status: draft
+status: reviewed
 ---
-A function is a named, reusable piece of code. You **define** it once with [[def]] and **call** it as often as you like.
-
 ```python
 def area(width, height):
     """Return the area of a rectangle."""
@@ -24,9 +22,11 @@ print(area(10, 2))
 
 Functions let you name an idea (`area`), avoid copy-pasting, and test one small piece at a time.
 
+The [[def]] line gives the function its name and lists its parameters, here `width` and `height`. [[Function arguments]] covers the different ways to pass values in, and [[Scope]] explains why variables created inside a function stay inside it.
+
 ## `return` vs `print`
 
-`return` hands a value **back to the caller**, who can store it or use it. `print` only shows text. A function with no `return` gives back `None`:
+[[return]] hands a value **back to the caller**, who can store it or use it. `print` only shows text. A function with no `return` gives back `None`:
 
 ```python
 def shout(word):

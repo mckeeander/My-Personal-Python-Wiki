@@ -22,7 +22,7 @@ print(sorted([3, 1, 2], reverse=True))
 [3, 2, 1]
 ```
 
-## key: sort by something else
+## `key`: sort by something else
 
 `key` is a function that turns each item into the value to sort by.
 
@@ -56,7 +56,7 @@ print(sorted(people, key=lambda p: (-p[1], p[0])))
 
 Sorting is *stable*: items that tie keep their original order. A tuple key sorts by the first part, then the second; `-p[1]` sorts ages from oldest down.
 
-## sorted() vs .sort()
+## `sorted()` vs `.sort()`
 
 `list.sort()` sorts a list in place and returns `None`; `sorted()` works on any iterable and returns a new list.
 

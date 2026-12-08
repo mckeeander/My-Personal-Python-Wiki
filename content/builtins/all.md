@@ -34,7 +34,7 @@ True
 False
 ```
 
-## Gotcha: empty means True
+## Gotcha: empty means `True`
 
 `all([])` is `True`. There are no items that fail the test, so "all of them pass" counts as true. This is called *vacuous truth*. If an empty list should mean "no", check for it separately.
 

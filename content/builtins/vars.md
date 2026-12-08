@@ -21,7 +21,7 @@ print(vars(p))
 {'name': 'Ana', 'level': 7}
 ```
 
-## vars() vs dir()
+## `vars()` vs `dir()`
 
 `vars()` shows only the object's **own data**. [[dir()]] shows every name you can reach, including methods and everything inherited.
 

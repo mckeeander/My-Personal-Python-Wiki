@@ -7,7 +7,7 @@ status: draft
 ---
 `else` shows up in three places, and means something slightly different in each.
 
-## 1. With if: otherwise
+## 1. With `if`: otherwise
 
 ```python
 temp = 12
@@ -21,7 +21,7 @@ else:
 bring a jacket
 ```
 
-## 2. With for and while: no break happened
+## 2. With `for` and `while`: no `break` happened
 
 A loop's `else` runs if the loop ended normally, and is skipped if it ended with [[break]]. It's perfect for searches.
 
@@ -45,7 +45,7 @@ not found
 
 Think of it as "no break" rather than "else".
 
-## 3. With try: no exception happened
+## 3. With `try`: no exception happened
 
 In a [[try]] statement, `else` runs only if the `try` block raised nothing. Putting follow-up code there (instead of inside `try`) means you don't accidentally catch errors from it.
 

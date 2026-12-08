@@ -18,7 +18,7 @@ True
 True
 ```
 
-## False vs falsy
+## `False` vs falsy
 
 Plenty of values *act* false in an `if` without being `False`. Only `False` itself `is False`.
 
@@ -34,6 +34,6 @@ False False True
 None False False
 ```
 
-## Gotcha: functions that return False or 0
+## Gotcha: functions that return `False` or `0`
 
 When `0` is a valid answer, `if not result:` can't tell it apart from a failure. Return `None` for "no answer" and check `if result is None:`.

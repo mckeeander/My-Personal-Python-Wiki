@@ -242,9 +242,6 @@ function drawEntry(e) {
   const list = bySection.get(e.section);
   const i = list.indexOf(e);
   const prev = list[i - 1], next = list[i + 1];
-  const related = e.related.map((r) => r.href
-    ? `<a class="chip" href="${r.href}">${esc(r.label)}</a>`
-    : `<span class="chip missing" title="not written yet">${esc(r.label)}</span>`).join("");
 
   render(`
     <div class="crumb-row">${crumbs(`<a href="#/">home</a>`, `<a href="#/${s.id}">${esc(s.id)}</a>`, esc(e.slug))}
@@ -260,7 +257,6 @@ function drawEntry(e) {
       <div class="chips">${e.anchors.map((a) => `<a class="chip" href="#/${e.id}/${a.anchor}" title="${esc(a.summary)}">${esc(a.title.split(".").pop())}</a>`).join("")}</div>
     </nav>` : ""}
     <article class="prose">${e.html}</article>
-    ${related ? `<section class="related"><h2>Related</h2><div class="chips">${related}</div></section>` : ""}
     <nav class="pager">
       ${prev ? `<a class="panel prev" href="#/${prev.id}"><small>← previous</small>${esc(prev.title)}</a>` : ""}
       ${next ? `<a class="panel next" href="#/${next.id}"><small>next →</small>${esc(next.title)}</a>` : ""}
@@ -821,10 +817,11 @@ const Review = {
   },
 
   // The text you paste to Claude.
-  exportText() {
+  // All pages' notes, or just one page's when given its id.
+  exportText(onlyId) {
     const all = this.load();
-    const ids = Object.keys(all);
-    const count = this.total();
+    const ids = Object.keys(all).filter((id) => !onlyId || id === onlyId);
+    const count = ids.reduce((n, id) => n + all[id].length, 0);
     let out = `py.wiki review notes: ${count} note${count === 1 ? "" : "s"} on ${ids.length} page${ids.length === 1 ? "" : "s"}\n`;
     for (const id of ids) {
       const notes = all[id];
@@ -868,7 +865,11 @@ function drawNotes() {
     const notes = all[id];
     return `<section class="notes-page panel"><h2><a href="#/${id}">${esc(e ? e.title : notes[0].title)}</a>
       <span>${notes.length}</span></h2>
-      <ol>${notes.map((n) => `<li><span class="note-on">${n.idx === -1 ? "whole page" : esc(n.quote)}</span>${esc(n.text)}</li>`).join("")}</ol></section>`;
+      <ol>${notes.map((n) => `<li><span class="note-on">${n.idx === -1 ? "whole page" : esc(n.quote)}</span>${esc(n.text)}</li>`).join("")}</ol>
+      <div class="notes-page-tools">
+        <button class="btn notes-copy" type="button" data-page="${esc(id)}">copy this page</button>
+        <button class="btn notes-clear" type="button" data-page="${esc(id)}">clear</button>
+      </div></section>`;
   }).join("");
   render(`
     ${crumbs(`<a href="#/">home</a>`, "notes")}
@@ -879,27 +880,35 @@ function drawNotes() {
     ${ids.length ? `<div class="notes-tools"><button class="btn notes-copy" type="button">copy all</button></div>${body}
       <div class="notes-tools bottom"><button class="btn notes-clear" type="button">clear all</button></div>` : ""}
   `, "Review notes");
-  $(".notes-copy")?.addEventListener("click", async (ev) => {
-    const btn = ev.currentTarget;
-    try { await navigator.clipboard.writeText(Review.exportText()); btn.textContent = "copied ✓"; }
+  // Copy buttons: "copy all" at the top, "copy this page" on each page (data-page holds its id).
+  document.querySelectorAll(".notes-copy").forEach((btn) => btn.addEventListener("click", async () => {
+    const label = btn.textContent;
+    try { await navigator.clipboard.writeText(Review.exportText(btn.dataset.page)); btn.textContent = "copied ✓"; }
     catch { btn.textContent = "couldn't copy"; }
-    setTimeout(() => { btn.textContent = "copy all"; }, 1600);
-  });
-  // Two presses: the first arms the button, the second (within 4 seconds) deletes.
-  $(".notes-clear")?.addEventListener("click", (ev) => {
-    const btn = ev.currentTarget;
+    setTimeout(() => { btn.textContent = label; }, 1600);
+  }));
+  // Clear buttons need two presses: the first arms the button, the second (within 4 seconds) deletes.
+  document.querySelectorAll(".notes-clear").forEach((btn) => btn.addEventListener("click", () => {
+    const page = btn.dataset.page;
     if (!btn.classList.contains("armed")) {
+      const label = btn.textContent;
+      const n = page ? Review.load()[page].length : Review.total();
       btn.classList.add("armed");
-      const n = Review.total();
-      btn.textContent = n === 1 ? "tap again to delete it" : `tap again to delete all ${n} notes`;
+      btn.textContent = n === 1 ? "tap again to delete it" : `tap again to delete ${page ? "these" : "all"} ${n} notes`;
       clearTimeout(btn.timer);
-      btn.timer = setTimeout(() => { btn.classList.remove("armed"); btn.textContent = "clear all"; }, 4000);
+      btn.timer = setTimeout(() => { btn.classList.remove("armed"); btn.textContent = label; }, 4000);
       return;
     }
-    localStorage.removeItem(Review.KEY);
+    if (page) {
+      const all = Review.load();
+      delete all[page];
+      Review.save(all);
+    } else {
+      localStorage.removeItem(Review.KEY);
+    }
     drawNotes();
     Review.refreshCounts();
-  });
+  }));
 }
 
 start();

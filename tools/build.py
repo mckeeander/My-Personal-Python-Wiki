@@ -290,7 +290,13 @@ class Renderer:
                 while i < len(lines) and lines[i].strip() and not self.starts_block(lines[i]):
                     para.append(lines[i].strip())
                     i += 1
-                out.append(f"<p>{self.inline(' '.join(para))}</p>")
+                text = " ".join(para)
+                # A paragraph that is nothing but one bit of code (a long signature, say) goes in a
+                # box that scrolls sideways, instead of wrapping and breaking the code midway.
+                if re.fullmatch(r"`[^`]+`", text):
+                    out.append(f'<p class="code-line">{self.inline(text)}</p>')
+                else:
+                    out.append(f"<p>{self.inline(text)}</p>")
         return "\n".join(out)
 
     @staticmethod

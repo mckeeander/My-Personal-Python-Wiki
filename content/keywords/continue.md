@@ -38,7 +38,7 @@ print(total)
 35
 ```
 
-## continue vs break vs pass
+## `continue` vs `break` vs `pass`
 
 | Keyword | Effect |
 |---|---|
@@ -46,7 +46,7 @@ print(total)
 | `break` | leave the loop entirely |
 | `pass` | do nothing at all; carry on with the next line |
 
-## Gotcha: while loops
+## Gotcha: `while` loops
 
 In a `while` loop, make sure whatever moves the loop forward happens **before** `continue`, or you'll loop forever.
 

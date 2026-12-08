@@ -19,7 +19,7 @@ inside: False
 after: True
 ```
 
-## Why not just call close()?
+## Why not just call `close()`?
 
 If an error happens before your `close()` line, it never runs. `with` is like a `try`/`finally` written for you.
 

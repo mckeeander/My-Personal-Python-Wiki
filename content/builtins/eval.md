@@ -35,7 +35,7 @@ Traceback (most recent call last):
 SyntaxError: invalid syntax
 ```
 
-## Warning: never eval text you didn't write
+## Warning: never `eval()` text you didn't write
 
 `eval()` runs *any* expression, including ones that delete files or leak data. Never pass it user input, file contents or anything from the internet. To turn text into Python values safely, use `ast.literal_eval()`, which only accepts literals like numbers, strings, lists and dicts.
 

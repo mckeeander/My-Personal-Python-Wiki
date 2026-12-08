@@ -85,7 +85,7 @@ print(Point(1, 2), Point(1, 2) == Point(1, 2))
 Point(x=1, y=2) True
 ```
 
-## classmethod and staticmethod
+## `@classmethod` and `@staticmethod`
 
 ```python
 class Temperature:

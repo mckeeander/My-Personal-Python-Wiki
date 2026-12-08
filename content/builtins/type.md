@@ -23,7 +23,7 @@ list
 
 `.__name__` gives just the name, without the `<class '...'>` wrapper.
 
-## Checking types: prefer isinstance
+## Checking types: prefer `isinstance()`
 
 `type(x) == int` ignores inheritance. [[isinstance()]] is almost always the better check.
 

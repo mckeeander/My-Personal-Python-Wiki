@@ -37,6 +37,6 @@ surprise
 
 That works, but it's hard to read. Code that creates variables this way is almost always clearer with an ordinary dict.
 
-## Globals vs locals
+## `globals()` vs `locals()`
 
 Inside a function, `globals()` still shows the *module's* names, not the function's. For the function's own variables, see [[locals()]]. To *assign* to a global variable from inside a function, use the `global` keyword rather than `globals()`.

@@ -37,7 +37,7 @@ Generic says ...
 
 `intro` is written once in `Animal`, but each subclass **overrides** `speak`. Python looks for a method on the object's own class first, then its parent, and so on.
 
-## super()
+## `super()`
 
 [[super()]] calls the parent's version of a method. You almost always need it in `__init__`, so the parent sets up its part:
 

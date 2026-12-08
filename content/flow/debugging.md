@@ -83,7 +83,7 @@ Editors like VS Code and PyCharm have graphical debuggers: click left of a line 
 4. **Explain** the code out loud, line by line (rubber duck debugging). You'll often hear the mistake.
 5. After fixing it, add a test so it can't come back.
 
-## assert for your assumptions
+## `assert` for your assumptions
 
 ```python
 def average(nums):

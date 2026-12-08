@@ -26,7 +26,7 @@ asyncio.run(main())
 got 42
 ```
 
-## Gotcha: only inside async functions
+## Gotcha: only inside `async` functions
 
 ```python
 import asyncio
@@ -40,6 +40,6 @@ SyntaxError: 'await' outside function
 
 (The interactive `python -m asyncio` shell is an exception: it allows top-level `await`.)
 
-## Gotcha: await runs things one after another
+## Gotcha: `await` runs things one after another
 
 Awaiting one coroutine and then another runs them in sequence. To run them at the same time, use `asyncio.gather()` or tasks; see [[async]].

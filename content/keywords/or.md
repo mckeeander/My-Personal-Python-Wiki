@@ -50,7 +50,7 @@ print(50 if volume is None else volume)
 0
 ```
 
-## Gotcha: or doesn't distribute
+## Gotcha: `or` doesn't distribute
 
 `if color == "red" or "blue":` is always true, because it means `(color == "red") or ("blue")`, and `"blue"` is truthy.
 

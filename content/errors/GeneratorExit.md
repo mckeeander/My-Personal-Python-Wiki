@@ -27,6 +27,6 @@ closing file
 
 It inherits from `BaseException` rather than `Exception` so that `except Exception` inside a generator doesn't accidentally swallow it.
 
-## Gotcha: don't yield after it
+## Gotcha: don't `yield` after it
 
 A generator that catches `GeneratorExit` and then yields again gets `RuntimeError: generator ignored GeneratorExit`. Clean up and return.

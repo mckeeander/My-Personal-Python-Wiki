@@ -8,7 +8,7 @@ status: draft
 ---
 Sometimes a base class only describes **what** subclasses must be able to do, without doing it itself. Python has two tools for this.
 
-## abc.ABC: enforced by inheritance
+## `abc.ABC`: enforced by inheritance
 
 Mark methods with `@abstractmethod`. Python then refuses to create an object of any class that hasn't written them all:
 
@@ -62,7 +62,7 @@ print(len(Playlist(["a", "b"])))
 2
 ```
 
-## typing.Protocol: duck typing with type hints
+## `typing.Protocol`: duck typing with type hints
 
 A `Protocol` describes the required methods for **type checkers**, without anyone needing to inherit from it:
 

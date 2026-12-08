@@ -74,7 +74,7 @@ True
 
 When passing one to a function, you can drop the extra parentheses, as with `sum(...)`.
 
-## yield from
+## `yield from`
 
 `yield from` hands out every item of another iterable:
 

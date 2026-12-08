@@ -30,7 +30,7 @@ Traceback (most recent call last):
 NameError: name 'true' is not defined. Did you mean: 'True'?
 ```
 
-## True is 1
+## `True` is `1`
 
 `bool` is a subclass of `int`, so `True` behaves like `1` in arithmetic. Adding up booleans counts how many are true.
 
@@ -45,6 +45,6 @@ True 2
 2 correct
 ```
 
-## Gotcha: don't write == True
+## Gotcha: don't write `== True`
 
 `if done == True:` works but is redundant; `if done:` says the same thing. To check for exactly `True` (not just any truthy value), use `is True`.

@@ -29,7 +29,7 @@ TypeError: unsupported operand type(s) for +: 'Meters' and 'str'
 
 Returning `NotImplemented` gave `str` a chance to handle it; when it couldn't either, Python raised a clear `TypeError`.
 
-## Don't confuse it with NotImplementedError
+## Don't confuse it with `NotImplementedError`
 
 | Name | What it is | Used for |
 |---|---|---|

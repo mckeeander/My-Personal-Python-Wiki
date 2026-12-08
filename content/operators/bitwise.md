@@ -61,6 +61,6 @@ print({"a": 1} | {"b": 2})
 {'a': 1, 'b': 2}
 ```
 
-## Gotcha: & is not and
+## Gotcha: `&` is not `and`
 
 `&` and `|` bind more tightly than comparisons, so `x > 1 & y > 1` doesn't mean what it looks like. For conditions, use `and`/`or` (pandas is the exception, where you write `(a > 1) & (b > 1)` with brackets).

@@ -73,7 +73,7 @@ Traceback (most recent call last):
 UnboundLocalError: cannot access local variable 'count' where it is not associated with a value
 ```
 
-## global and nonlocal
+## `global` and `nonlocal`
 
 [[global]] and [[nonlocal]] tell Python an assignment means the outer variable:
 

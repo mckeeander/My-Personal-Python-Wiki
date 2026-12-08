@@ -44,7 +44,7 @@ print(sum(len(w) for w in words))
 
 The set comprehension removed the duplicate `bob`; it's wrapped in `sorted()` only because sets have no fixed order to print in. The last one is a *generator expression*: it makes values one at a time instead of building a list (see [[Generators]]).
 
-## if at the end vs if-else at the start
+## `if` at the end vs `if … else` at the start
 
 A filter `if` goes at the **end** and drops items. A conditional expression goes at the **start** and transforms every item:
 

@@ -21,7 +21,7 @@ print(len(range(0, 100, 10)))
 10
 ```
 
-## The last index is len - 1
+## The last index is `len(x) - 1`
 
 Indexes start at 0, so the last valid index is `len(x) - 1`. Using `len(x)` itself as an index is a classic off-by-one bug.
 

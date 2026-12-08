@@ -32,7 +32,9 @@ done
 
 `@loud` above `def add` is just a shortcut for `add = loud(add)`. After it, the name `add` refers to `wrapper`.
 
-## Keep the original's name with functools.wraps
+`wrapper` takes `*args, **kwargs` so it can accept whatever arguments the original function takes and pass them straight on; see [[*args and **kwargs]].
+
+## Keep the original's name with `functools.wraps`
 
 Without help, the decorated function forgets its name and [[docstring]]:
 

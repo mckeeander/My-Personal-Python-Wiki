@@ -45,6 +45,6 @@ print("kept going")
 kept going
 ```
 
-## pass vs ...
+## `pass` vs `...`
 
 `...` (the [[Ellipsis]]) also works as a placeholder body, and many people use it for "not written yet". `pass` reads as "intentionally empty".

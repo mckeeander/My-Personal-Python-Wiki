@@ -36,7 +36,7 @@ print(score)
 7
 ```
 
-## Gotcha: += changes lists in place
+## Gotcha: `+=` changes lists in place
 
 For mutable objects, `+=` modifies the object itself (it calls `__iadd__`), while `x = x + y` builds a new one. That matters when two names share the object.
 
@@ -57,7 +57,7 @@ print(c)
 [1]
 ```
 
-## Gotcha: a = b = [] shares one list
+## Gotcha: `a = b = []` shares one list
 
 ```python
 a = b = []
@@ -71,7 +71,7 @@ print(b)
 
 Both names point at the same list. Write `a, b = [], []` for two separate ones.
 
-## The walrus operator :=
+## The walrus operator `:=`
 
 `:=` (3.8+) assigns **and** returns the value, so you can use it inside an expression, like a `while` condition or a comprehension.
 

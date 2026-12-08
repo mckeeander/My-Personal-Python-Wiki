@@ -20,7 +20,7 @@ print(stats.mean([1, 2, 3]), root(9))
 
 Common conventions: `import numpy as np`, `import pandas as pd`.
 
-## 2. Naming what a with block opens
+## 2. Naming what a `with` block opens
 
 ```python
 with open("demo.txt", "w", encoding="utf-8") as f:
@@ -47,7 +47,7 @@ problem: invalid literal for int() with base 10: 'abc'
 
 The `err` name is deleted when the `except` block ends.
 
-## 4. Capturing part of a match pattern
+## 4. Capturing part of a `match` pattern
 
 ```python
 point = (0, 5)

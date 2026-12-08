@@ -41,6 +41,6 @@ except ValueError as err:
 ['while reading settings.txt line 3']
 ```
 
-## Why not catch BaseException?
+## Why not catch `BaseException`?
 
 `except BaseException:` (or a bare `except:`) also swallows Ctrl+C and `sys.exit()`, so the program can't be stopped. Catch `Exception` unless you really mean "absolutely everything", and even then re-raise.

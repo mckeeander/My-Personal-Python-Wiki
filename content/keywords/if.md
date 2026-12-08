@@ -23,7 +23,7 @@ else:
 C or better
 ```
 
-## Conditions don't have to be True or False
+## Conditions don't have to be `True` or `False`
 
 Any value can be a condition. Empty things (`0`, `""`, `[]`, `{}`, `None`) count as false. Almost everything else counts as true.
 

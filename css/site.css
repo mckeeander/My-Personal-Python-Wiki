@@ -283,6 +283,12 @@ h1 code { font-weight: 700; letter-spacing: -.5px; }
 /* Linked names ("Higher-order functions") are short: keep each on one line. */
 .prose a.ref code { color: var(--accent); border-color: rgba(74, 222, 128, .3); white-space: nowrap; }
 .prose a.gl { color: inherit; text-decoration: underline dotted var(--accent2); text-underline-offset: 3px; }
+/* A paragraph that is only one bit of code: a box that scrolls sideways instead of wrapping. */
+.prose p.code-line {
+  overflow-x: auto; white-space: nowrap; padding: 10px 14px;
+  background: rgba(2, 10, 7, .75); border: 1px solid var(--line); border-radius: 10px;
+}
+.prose p.code-line code { padding: 0; border: 0; background: none; font-size: 13px; }
 .missing { color: var(--muted); border-bottom: 1px dashed var(--muted); cursor: help; }
 
 .note {
@@ -360,8 +366,6 @@ th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--lin
 th { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); background: linear-gradient(180deg, var(--panel2), var(--panel)); }
 tr:last-child td { border-bottom: 0; }
 
-.related { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line-soft); }
-.related h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
   font-size: 12px; padding: 3px 11px; border-radius: 999px; color: var(--text);
@@ -380,7 +384,7 @@ tr:last-child td { border-bottom: 0; }
 }
 .site-foot a { color: var(--accent2); }
 .site-foot .sep { margin: 0 8px; opacity: .5; }
-.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 34px; }
 .pager a { padding: 12px 14px; color: var(--text); font-size: 13px; }
 .pager small { display: block; color: var(--muted); font-size: 11px; }
 .pager .next { text-align: right; grid-column: 2; }
@@ -554,10 +558,11 @@ li > .note-card, li > .note-editor { margin: 6px 0 8px; }
 
 .notes-tools { display: flex; gap: 8px; margin: 0 0 16px; }
 .notes-tools.bottom { margin: 20px 0 0; }
-.notes-tools .notes-clear.armed { color: #1a0505; background: var(--bad); border-color: var(--bad); }
-.notes-tools .btn { margin: 0; font-size: 12px; padding: 5px 14px; }
-.notes-tools .notes-copy { color: var(--accent); border-color: rgba(74, 222, 128, .45); }
-.notes-tools .notes-clear { color: var(--bad); border-color: rgba(248, 113, 113, .4); }
+.notes-page-tools { display: flex; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line-soft); }
+.notes-tools .btn, .notes-page-tools .btn { margin: 0; font-size: 12px; padding: 5px 14px; }
+.btn.notes-copy { color: var(--accent); border-color: rgba(74, 222, 128, .45); }
+.btn.notes-clear { color: var(--bad); border-color: rgba(248, 113, 113, .4); }
+.btn.notes-clear.armed { color: #1a0505; background: var(--bad); border-color: var(--bad); }
 .notes-page { padding: 14px 16px; margin-bottom: 12px; }
 .notes-page h2 { font-size: 15px; margin: 0 0 8px; display: flex; gap: 8px; align-items: baseline; }
 .notes-page h2 span { font-size: 12px; color: var(--warn); }

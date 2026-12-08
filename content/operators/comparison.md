@@ -70,7 +70,7 @@ True
 
 `"10" < "9"` because `"1"` comes before `"9"`. Convert to numbers before comparing numeric text.
 
-## == vs is
+## `==` vs `is`
 
 `==` compares **values**; [[is]] compares **identity**. Use `==` for values, and `is` only for `None`.
 

@@ -26,7 +26,7 @@ HI
 
 Note `add_three` without `()`: you pass the function itself, not the result of calling it.
 
-## lambda: tiny unnamed functions
+## `lambda`: tiny unnamed functions
 
 [[lambda]] writes a one-expression function inline. It's handy when you need a small function only once:
 
@@ -47,7 +47,7 @@ banana
 
 `key=str.lower` and `key=len` pass existing functions; the lambda builds one on the spot (and here does the same as `len`). If a lambda gets complicated, use `def` and give it a name.
 
-## map and filter
+## `map()` and `filter()`
 
 ```python
 nums = [1, 2, 3, 4, 5]

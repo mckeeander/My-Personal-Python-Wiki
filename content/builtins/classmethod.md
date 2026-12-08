@@ -27,7 +27,7 @@ print(d.year, d.month, d.day)
 2026 12 8
 ```
 
-## Why cls instead of the class name?
+## Why `cls` instead of the class name?
 
 Using `cls(...)` rather than `Date(...)` means subclasses get the right type back automatically.
 

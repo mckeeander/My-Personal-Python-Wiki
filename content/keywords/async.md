@@ -51,7 +51,7 @@ slow done
 
 Both waits overlap, so this takes about 0.2 seconds, not 0.3.
 
-## async for and async with
+## `async for` and `async with`
 
 `async for` loops over an asynchronous iterable, and `async with` uses an asynchronous context manager. Both can only appear inside an `async def`.
 

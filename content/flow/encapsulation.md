@@ -35,7 +35,7 @@ False
 
 "We're all consenting adults here" is the Python attitude: mark things clearly, and trust people to respect it.
 
-## @property: attributes with rules
+## `@property`: attributes with rules
 
 A [[property()]] looks like an attribute from outside but runs a method. That lets you add checks or computed values **without changing how callers use the class**.
 

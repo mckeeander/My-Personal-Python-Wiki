@@ -73,6 +73,6 @@ caught: name 'pirnt' is not defined
 
 Here catching `NameError` hid a typo. That's rarely what you want. (Notice the message has no "Did you mean: 'print'?" hint: Python only adds that when it prints a traceback, not to the error's own text.)
 
-## except* (3.11+)
+## `except*` (3.11+)
 
 `except*` handles *exception groups* (several errors raised together, e.g. by concurrent tasks). You'll only need it with advanced async code.

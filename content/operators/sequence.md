@@ -46,7 +46,7 @@ Traceback (most recent call last):
 IndexError: list index out of range
 ```
 
-## Unpacking with * and **
+## Unpacking with `*` and `**`
 
 In a call or a literal, `*` spreads an iterable into separate items and `**` spreads a dict into keyword arguments or pairs.
 

@@ -22,7 +22,7 @@ b
 
 After two `next()` calls, only `"c"` is left for `list()` to collect.
 
-## What a for loop really does
+## What a `for` loop really does
 
 These two do the same thing:
 

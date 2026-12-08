@@ -47,7 +47,7 @@ False
 
 `True` means you're inside a virtual environment (the example runs outside one). `sys.executable` shows the exact Python running. Using `python -m pip install ...` guarantees pip installs into the same Python that `python` runs.
 
-## requirements.txt
+## `requirements.txt`
 
 ```text
 requests==2.32.3

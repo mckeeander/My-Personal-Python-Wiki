@@ -33,7 +33,7 @@ if not cart:
 cart is empty
 ```
 
-## not in, is not
+## `not in`, `is not`
 
 Two operators read like English: `x not in y` and `x is not y`. Prefer them over `not x in y`.
 

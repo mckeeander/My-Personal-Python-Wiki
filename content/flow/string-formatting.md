@@ -58,7 +58,7 @@ cake    |  12.00
 *****menu*****
 ```
 
-## Debugging with =
+## Debugging with `=`
 
 Adding `=` prints the expression and its value, which is great for quick checks:
 
@@ -73,7 +73,7 @@ x=7, len(items)=2
 x * 2 = 14
 ```
 
-## !r for repr
+## `!r` for `repr()`
 
 `!r` shows the [[repr()]], with quotes, so you can see blank spaces and types:
 

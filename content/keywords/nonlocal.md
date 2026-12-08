@@ -51,7 +51,7 @@ Traceback (most recent call last):
 UnboundLocalError: cannot access local variable 'total' where it is not associated with a value
 ```
 
-## global vs nonlocal
+## `global` vs `nonlocal`
 
 | Keyword | Refers to a variable in... |
 |---|---|

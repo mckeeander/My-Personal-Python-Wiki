@@ -28,7 +28,7 @@ True
 - For strings it checks for a **substring**.
 - For dicts it checks the **keys** (use `x in d.values()` for values).
 
-## 2. Part of a for loop
+## 2. Part of a `for` loop
 
 In `for item in items:`, `in` separates the loop variable from what you're looping over.
 

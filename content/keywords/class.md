@@ -71,7 +71,7 @@ I say meow
 
 `intro` came from `Animal`, but it called `Cat`'s `speak`.
 
-## Gotcha: forgetting self
+## Gotcha: forgetting `self`
 
 ```python
 class Counter:

@@ -23,7 +23,7 @@ mild
 
 Python checks each condition from the top and runs the **first** block whose condition is true.
 
-## Conditions don't need to be True or False
+## Conditions don't need to be `True` or `False`
 
 `if` accepts any value and asks whether it's [[truthy]]. Empty things, zero and `None` count as false:
 
@@ -73,7 +73,7 @@ True
 True
 ```
 
-## When there are many cases: match
+## When there are many cases: `match`
 
 For comparing one value against many shapes or constants, [[match]] is often clearer than a long `elif` chain.
 

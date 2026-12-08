@@ -56,6 +56,6 @@ print(describe(-3), describe(0), describe(9))
 negative zero positive
 ```
 
-## return vs print
+## `return` vs `print`
 
 `print` shows a value on screen; `return` gives it to the program. A function that only prints can't have its result stored or used in further calculations. No `return` at all means the function returns [[None]].

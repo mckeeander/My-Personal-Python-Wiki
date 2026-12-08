@@ -39,7 +39,7 @@ print(pow(3, -1, 7))
 
 `pow(3, -1, 7)` (Python 3.8+) finds the *modular inverse*: the number that times 3 gives remainder 1 when divided by 7. Check: `3 * 5 = 15 = 2 * 7 + 1`.
 
-## Gotcha: ** binds tighter than minus
+## Gotcha: `**` binds tighter than minus
 
 ```python
 print(-2 ** 2)

@@ -145,7 +145,7 @@ print([(f.name, f.type.__name__) for f in fields(Book)])
 [('title', 'str'), ('pages', 'int')]
 ```
 
-## frozen=True
+## `frozen=True`
 
 Makes objects read-only after they're made. Frozen objects are also [[hashable]], so they can go in a set or be dict keys.
 
@@ -169,7 +169,7 @@ Traceback (most recent call last):
 dataclasses.FrozenInstanceError: cannot assign to field 'x'
 ```
 
-## order=True
+## `order=True`
 
 Adds `<`, `<=`, `>` and `>=`, comparing field by field in order, so a list of them can be sorted.
 
@@ -188,7 +188,7 @@ print(sorted([Version(1, 10), Version(1, 2), Version(0, 9)]))
 [Version(major=0, minor=9), Version(major=1, minor=2), Version(major=1, minor=10)]
 ```
 
-## __post_init__
+## `__post_init__`
 
 The generated `__init__` calls `__post_init__` at the end, if you write one. Use it to check or work out values.
 

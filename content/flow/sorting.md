@@ -6,7 +6,7 @@ aliases: [sort, key function, sorted]
 related: [sorted(), list.sort(), Higher-order functions, min(), max()]
 status: draft
 ---
-## sorted() vs .sort()
+## `sorted()` vs `.sort()`
 
 ```python
 scores = [7, 2, 9, 4]

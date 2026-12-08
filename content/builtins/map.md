@@ -47,6 +47,6 @@ print(nums, sum(nums))
 [3, 14, 15, 92] 124
 ```
 
-## map or a comprehension?
+## `map()` or a comprehension?
 
 `[f(x) for x in items]` does the same thing. `map` is neat with an existing function (`map(int, ...)`); a comprehension is clearer when you'd need a `lambda`.

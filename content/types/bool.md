@@ -29,7 +29,7 @@ True False True
 
 Comparisons can be chained: `0 <= x < 10` means `0 <= x and x < 10`.
 
-## bool is a subclass of int
+## `bool` is a subclass of `int`
 
 `True == 1` and `False == 0`, so bools work in arithmetic. That's useful for counting.
 

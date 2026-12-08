@@ -28,7 +28,7 @@ Compare `import math`, after which you'd write `math.pi` and `math.sqrt`.
 | `from math import sqrt` | `sqrt(2)` | names you use a lot |
 | `from math import *` | `sqrt(2)` | avoid: you can't tell what got imported |
 
-## raise ... from
+## `raise ... from`
 
 `raise NewError from original` links two exceptions, so the traceback shows both. See [[raise]].
 
@@ -46,7 +46,7 @@ except RuntimeError as err:
 config is broken | caused by: ValueError("invalid literal for int() with base 10: 'x'")
 ```
 
-## yield from
+## `yield from`
 
 Inside a generator, `yield from other` yields every item from another iterable. See [[yield]].
 

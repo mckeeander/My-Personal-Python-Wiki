@@ -49,6 +49,6 @@ ValueError: bad
 
 The exception still crashes the program, but only after `finally` ran.
 
-## finally vs with
+## `finally` vs `with`
 
 For files and similar resources, a [[with]] block does the clean-up for you and is usually clearer. Reach for `finally` when there's no context manager for what you need to undo.

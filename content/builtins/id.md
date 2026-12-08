@@ -24,7 +24,7 @@ True
 
 `a` and `c` are equal (same contents) but separate lists. `a` and `b` are one list with two names.
 
-## id() and the is operator
+## `id()` and the `is` operator
 
 `x is y` is exactly `id(x) == id(y)`. You'll write `is` far more often, mainly as `x is None`.
 

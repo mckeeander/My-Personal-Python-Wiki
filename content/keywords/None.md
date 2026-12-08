@@ -57,7 +57,7 @@ print(add_item("fig"))
 
 Using `basket=[]` as the default instead would share **one** list between every call, a classic bug. `None` plus a check avoids it.
 
-## Gotcha: None isn't 0 or ""
+## Gotcha: `None` isn't `0` or `""`
 
 `None` is falsy, but it isn't equal to `0`, `False` or an empty string, and you can't do arithmetic with it.
 

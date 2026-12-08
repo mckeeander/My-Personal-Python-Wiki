@@ -46,6 +46,6 @@ print(list(enumerate("ab")))
 [(0, 'a'), (1, 'b')]
 ```
 
-## Why not range(len(...))?
+## Why not `range(len(...))`?
 
 Both work, but `enumerate` reads better, works on things that have no length (like files or generators), and avoids indexing mistakes.

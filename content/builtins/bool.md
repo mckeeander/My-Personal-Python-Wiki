@@ -23,7 +23,7 @@ False
 
 Notice `bool("False")` is `True`: it's a non-empty string. To turn the *text* "False" into a boolean, compare it: `text == "True"`.
 
-## bool is a kind of int
+## `bool` is a kind of `int`
 
 `True` and `False` are really the integers 1 and 0 in disguise. That's why you can add them up to count matches.
 
