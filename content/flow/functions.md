@@ -1,0 +1,95 @@
+---
+title: Functions
+summary: Packaging code under a name with def, so it can be reused, tested and understood.
+order: 03
+aliases: [defining functions]
+related: [def, return, function, Function arguments, Scope, lambda]
+status: draft
+---
+A function is a named, reusable piece of code. You **define** it once with [[def]] and **call** it as often as you like.
+
+```python
+def area(width, height):
+    """Return the area of a rectangle."""
+    return width * height
+
+print(area(3, 4))
+print(area(10, 2))
+```
+
+```output
+12
+20
+```
+
+Why bother? Functions let you name an idea (`area`), avoid copy-pasting, and test one small piece at a time.
+
+## return vs print
+
+`return` hands a value **back to the caller**, who can store it or use it. `print` only shows text. A function with no `return` gives back `None`:
+
+```python
+def shout(word):
+    print(word.upper())
+
+result = shout("hi")
+print(result)
+```
+
+```output
+HI
+None
+```
+
+A good rule: functions that compute something should `return` it, and let the caller decide whether to print.
+
+## return ends the function
+
+```python
+def sign(n):
+    if n > 0:
+        return "positive"
+    if n < 0:
+        return "negative"
+    return "zero"
+
+print(sign(-4), sign(0))
+```
+
+```output
+negative zero
+```
+
+You can return several values at once; they come back as a tuple you can unpack:
+
+```python
+def min_max(numbers):
+    return min(numbers), max(numbers)
+
+low, high = min_max([4, 9, 1])
+print(low, high)
+```
+
+```output
+1 9
+```
+
+## Functions are values
+
+A function is an object like any other: you can store it in a variable, put it in a list, or pass it to another function. This is the idea behind [[Higher-order functions]] and [[Decorators]].
+
+```python
+def double(x):
+    return x * 2
+
+f = double
+print(f(5), list(map(double, [1, 2, 3])))
+```
+
+```output
+10 [2, 4, 6]
+```
+
+## Docstrings
+
+The string right under `def` is the function's [[docstring]]. `help(area)` shows it, and editors show it on hover.

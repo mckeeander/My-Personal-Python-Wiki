@@ -351,16 +351,25 @@ class Renderer:
         text = re.sub(r"`([^`]+)`", lambda m: keep(f"<code>{html.escape(m.group(1))}</code>"), text)
         text = html.escape(text, quote=False)
         text = re.sub(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]", lambda m: keep(self.wiki_link(m.group(1), m.group(2))), text)
-        text = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)",
-                      lambda m: keep(f'<a href="{html.escape(m.group(2))}" target="_blank" rel="noopener">{m.group(1)}</a>'),
-                      text)
+        text = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: keep(self.plain_link(m.group(1), m.group(2))), text)
         if link_terms:
             text = self.link_glossary(text, keep)
         text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
         text = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", text)
         return re.sub(r"\x00(\d+)\x00", lambda m: stash[int(m.group(1))], text)
 
+    @staticmethod
+    def plain_link(label, href):
+        """A [label](href) link. Only links that leave the site open in a new tab."""
+        if href.startswith(("http://", "https://")):
+            return f'<a href="{html.escape(href)}" target="_blank" rel="noopener">{label}</a>'
+        return f'<a href="{html.escape(href)}">{label}</a>'
+
     def wiki_link(self, ref: str, label: str | None) -> str:
+        # The surrounding text was already HTML-escaped, so turn "&amp;" back into "&"
+        # before looking the name up (and before escaping it again for output).
+        ref = html.unescape(ref)
+        label = html.unescape(label) if label else label
         target = self.index.get(ref)
         if target is None:
             want(ref, self.entry)
