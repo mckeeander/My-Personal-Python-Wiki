@@ -38,6 +38,7 @@ async function start() {
       SEARCH.push({ title: a.title, aliases: [bare], summary: a.summary, html: "", href: `#/${e.id}/${a.anchor}`, label: `${e.title} method` });
     }
   }
+  drawFooter();
   setupSearch();
   setupHovercards();
   setupMisc();
@@ -53,11 +54,15 @@ function counts(entries) {
 }
 
 // A progress bar. With ticks, it's divided into one cell per planned entry, so you can
-// count entries along the line.
+// count entries along the line. Each coloured part draws its own notches (--k = its entry
+// count), so a notch never lands right on the line where one colour meets the next.
+// Past ~100 cells the notches would be closer together than they are wide (a hatch, not
+// ticks), so those bars ("dense") keep the look but drop the notches.
 function progressBar(c, target, ticks = false) {
   const of = Math.max(target, c.total, 1);
-  return `<div class="bar${ticks ? " ticks" : ""}" style="--n:${of}" title="${c.draft} written, ${c.reviewed} reviewed, ${c.mastered} mastered, of ${target}">` +
-    STATUSES.map((s) => `<span class="b-${s}" style="width:${(c[s] / of) * 100}%"></span>`).join("") + `</div>`;
+  return `<div class="bar${ticks ? " ticks" : ""}${ticks && of > 100 ? " dense" : ""}" style="--n:${of}" title="${c.draft} written, ${c.reviewed} reviewed, ${c.mastered} mastered, of ${target}">` +
+    STATUSES.map((s) => `<span class="b-${s}" style="width:${(c[s] / of) * 100}%;--k:${c[s]}"></span>`).join("") +
+    (ticks ? `<span class="b-empty" style="--k:${of - c.total}"></span>` : "") + `</div>`;
 }
 
 // Titles that are code (print(), str.join(), KeyError, for) stay monospace; word titles use the text font.
@@ -72,6 +77,14 @@ function render(html, title) {
   document.title = title ? `${title} · py.wiki` : "py.wiki";
   window.scrollTo(0, 0);
   hideHovercard();
+}
+
+// Site footer: how the examples are checked, where the full reference lives, and when the data was built.
+function drawFooter() {
+  const built = DATA.built ? new Date(DATA.built + "T12:00:00Z").toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }) : "";
+  $("#siteFoot").innerHTML = `Each example is run on Python 3.13.<span class="sep">·</span>` +
+    `Full reference: <a href="https://docs.python.org/3.13/" target="_blank" rel="noopener">the official Python docs ↗</a>` +
+    (built ? `<span class="sep">·</span>Last built ${esc(built)}` : "");
 }
 
 /* ------------------------------------------------------------ router */

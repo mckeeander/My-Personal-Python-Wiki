@@ -155,18 +155,22 @@ h1 code { font-weight: 700; letter-spacing: -.5px; }
 
 .bar { height: 6px; border-radius: 3px; background: rgba(2, 10, 7, .7); overflow: hidden; display: flex; }
 .bar span { display: block; height: 100%; transition: width .6s cubic-bezier(.2, .8, .2, 1); }
-.bar .b-mastered { background: var(--good); }
-.bar .b-reviewed { background: var(--accent2); }
-.bar .b-draft { background: rgba(251, 191, 36, .7); }
-/* One cell per planned entry, marked by short notches. A notch is a see-through dark tint, so it's a
-   darker shade of whatever it sits on (yellow on yellow, teal on teal). The overlay runs one notch-width
-   past the right edge, so the last notch is cut off and the bar's rounded end always shows. */
-.bar.ticks { --gap: 1.5px; position: relative; height: 8px; border-radius: 3px; background: rgba(74, 222, 128, .07); }
-.bar.ticks::after {
-  content: ""; position: absolute; left: 0; right: calc(-1 * var(--gap)); top: 25%; bottom: 25%; pointer-events: none;
-  background: repeating-linear-gradient(90deg, transparent 0, transparent calc(100% / var(--n) - var(--gap)),
-    rgba(0, 0, 0, .38) calc(100% / var(--n) - var(--gap)), rgba(0, 0, 0, .38) calc(100% / var(--n)));
+.bar .b-mastered { background-color: var(--good); }
+.bar .b-reviewed { background-color: var(--accent2); }
+.bar .b-draft { background-color: rgba(251, 191, 36, .7); }
+/* One cell per planned entry, marked by short notches. Each coloured part (and the empty rest)
+   tiles its own notches, one per entry it holds (--k). The tile is a notch-width wider than 1/k,
+   so the part's last notch falls just past its end and is cut off: notches sit only between
+   entries, never on a colour change or the bar's rounded ends. A notch is a see-through dark tint,
+   so it's a darker shade of whatever it sits on (yellow on yellow, teal on teal). */
+.bar.ticks { --gap: 1.5px; height: 8px; border-radius: 3px; background: rgba(74, 222, 128, .07); }
+.bar.ticks span {
+  background-image: linear-gradient(90deg, transparent calc(100% - var(--gap)), rgba(0, 0, 0, .38) 0);
+  background-size: calc((100% + var(--gap)) / var(--k)) 50%;
+  background-repeat: repeat-x; background-position: 0 50%;
 }
+.bar.ticks .b-empty { flex: 1; }
+.bar.ticks.dense span { background-image: none; }
 
 /* ------------------------------------------------------------ home */
 .hero { padding: 26px 26px 22px; margin-bottom: 22px; position: relative; overflow: hidden; }
@@ -315,6 +319,12 @@ tr:last-child td { border-bottom: 0; }
   margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--line-soft); font-size: 12px; color: var(--muted);
 }
 .entry-foot a { color: var(--muted); }
+.site-foot {
+  margin: 0 32px; padding: 18px 0 40px; border-top: 1px solid var(--line-soft);
+  font-family: var(--sans); font-size: 12.5px; color: var(--muted); line-height: 1.8;
+}
+.site-foot a { color: var(--accent2); }
+.site-foot .sep { margin: 0 8px; opacity: .5; }
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
 .pager a { padding: 12px 14px; color: var(--text); font-size: 13px; }
 .pager small { display: block; color: var(--muted); font-size: 11px; }
@@ -385,6 +395,7 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 /* ------------------------------------------------------------ small screens */
 @media (max-width: 860px) {
   main { padding: 20px 16px 60px; }
+  .site-foot { margin: 0 16px; }
   .search-key, .section-head .kbd-hint { display: none; }
 }
 @media (max-width: 560px) {

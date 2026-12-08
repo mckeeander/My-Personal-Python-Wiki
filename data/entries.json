@@ -1,9 +1,10 @@
 {
+ "built": "2026-12-08",
  "sections": [
   {
    "id": "flow",
    "title": "Flow & Concepts",
-   "glyph": "->",
+   "glyph": "if:",
    "target": 30,
    "blurb": "How programs run: branching, loops, functions, scope, classes, generators and more."
   },

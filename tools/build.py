@@ -23,6 +23,7 @@ import keyword
 import re
 import sys
 import tokenize
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -479,6 +480,7 @@ def build() -> int:
 
     OUT.parent.mkdir(exist_ok=True)
     data = {
+        "built": datetime.now(timezone.utc).date().isoformat(),  # shown in the site footer
         "sections": sections,
         "entries": entries,
         "wanted": [{"ref": ref, "from": sorted(sources)}

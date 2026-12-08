@@ -1,5 +1,5 @@
 [
-  {"id": "flow", "title": "Flow & Concepts", "glyph": "->", "target": 30, "blurb": "How programs run: branching, loops, functions, scope, classes, generators and more."},
+  {"id": "flow", "title": "Flow & Concepts", "glyph": "if:", "target": 30, "blurb": "How programs run: branching, loops, functions, scope, classes, generators and more."},
   {"id": "types", "title": "Value Types", "glyph": "int", "target": 9, "blurb": "The basic kinds of value: numbers, text, bytes, booleans, None and two special constants."},
   {"id": "operators", "title": "Operators", "glyph": "+=", "target": 8, "blurb": "Arithmetic, comparison, logical, bitwise, identity, membership, slicing and unpacking."},
   {"id": "structures", "title": "Data Structures", "glyph": "[ ]", "target": 11, "blurb": "Containers for many values: list, tuple, dict, set, and their standard-library cousins."},
