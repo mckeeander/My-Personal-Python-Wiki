@@ -6,7 +6,7 @@ related: [int(), float, bool, divmod()]
 order: 1
 status: draft
 ---
-An `int` is a whole number: `0`, `42`, `-7`. Python integers can be as big as your memory allows; they never overflow.
+An `int` is a whole number: `0`, `42`, `-7`. A Python int can be as big as your memory allows. It never overflows.
 
 ```python
 print(2 ** 100)
@@ -20,15 +20,15 @@ print(1_000_000 + 1)
 1000001
 ```
 
-Underscores in a number are ignored; they just make big numbers readable.
+Python ignores underscores in a number. They only make big numbers easier to read.
 
 ## Arithmetic
 
 | Operator | Meaning | `7 op 2` |
 |---|---|---|
 | `+` `-` `*` | add, subtract, multiply | `9`, `5`, `14` |
-| `/` | true division, always a float | `3.5` |
-| `//` | floor division (round down) | `3` |
+| `/` | division, always a float | `3.5` |
+| `//` | floor division (rounds down) | `3` |
 | `%` | remainder (modulo) | `1` |
 | `**` | power | `49` |
 
@@ -42,7 +42,7 @@ print(6 / 3)
 2.0
 ```
 
-`/` always gives a float, even when it divides evenly. Use `//` to stay in integers.
+`/` always gives a float, even when the numbers divide evenly. Use `//` to stay in ints.
 
 ## Other ways to write integers
 
@@ -54,15 +54,15 @@ print(0b1010, 0o17, 0xff)
 10 15 255
 ```
 
-Binary (`0b`), octal (`0o`) and hexadecimal (`0x`) literals are all plain ints. See [[bin()]], [[oct()]], [[hex()]].
+Binary (`0b`), octal (`0o`) and hexadecimal (`0x`) numbers are all plain ints. See [[bin()]], [[oct()]], [[hex()]].
 
 ## Methods and attributes
 
-Integers have 7 methods and 4 attributes. Call a method on a literal with brackets, `(255).bit_length()`, because `255.bit_length()` would look like a decimal point.
+Ints have 7 methods and 4 attributes. To call a method on a number you typed, wrap it in brackets: `(255).bit_length()`. Without them, `255.bit_length()` looks like a decimal point.
 
 ### int.bit_length()
 
-How many bits are needed to write the number in binary (ignoring the sign).
+How many bits it takes to write the number in binary (the sign isn't counted).
 
 ```python
 print((255).bit_length(), (256).bit_length(), (-5).bit_length())
@@ -74,7 +74,7 @@ print((255).bit_length(), (256).bit_length(), (-5).bit_length())
 
 ### int.bit_count()
 
-How many 1s are in the binary form, the "population count" (3.10+).
+How many 1s are in the number's binary form, also called the "population count" (3.10+).
 
 ```python
 print(bin(10), (10).bit_count())
@@ -102,7 +102,7 @@ b'\xff'
 
 ### int.from_bytes()
 
-A class method, the reverse of `to_bytes()`: `int.from_bytes(data, byteorder="big", *, signed=False)`.
+The reverse of `to_bytes()`, called on the class: `int.from_bytes(data, byteorder="big", *, signed=False)`.
 
 ```python
 print(int.from_bytes(b"\x04\x00", "big"))
@@ -116,7 +116,7 @@ print(int.from_bytes(b"\xff", signed=True))
 
 ### int.as_integer_ratio()
 
-Returns the number as a fraction `(numerator, denominator)`; for an int the denominator is always 1. It exists so ints and floats can be treated alike.
+Returns the number as a fraction, `(numerator, denominator)`. For an int the denominator is always 1. It's there so ints and floats can be used the same way.
 
 ```python
 print((7).as_integer_ratio())
@@ -128,7 +128,7 @@ print((7).as_integer_ratio())
 
 ### int.is_integer()
 
-Always `True` for an int (3.12+). It exists to match [[float.is_integer()]], so code can call it on any number.
+Always `True` for an int (3.12+). It's there to match [[float.is_integer()]], so you can call it on any number.
 
 ```python
 print((7).is_integer())
@@ -140,7 +140,7 @@ True
 
 ### int.conjugate()
 
-Returns the complex conjugate, which for a real number is itself. It's here so ints can be used anywhere complex numbers are.
+Returns the complex conjugate. For a number that isn't complex, that's the number itself. It's there so ints can be used anywhere complex numbers are.
 
 ```python
 print((5).conjugate())
@@ -152,7 +152,7 @@ print((5).conjugate())
 
 ### int.real
 
-The real part: the number itself.
+The real part, which is the number itself.
 
 ```python
 print((5).real)
@@ -164,7 +164,7 @@ print((5).real)
 
 ### int.imag
 
-The imaginary part: always `0` for an int.
+The imaginary part, which is always `0` for an int.
 
 ```python
 print((5).imag)
@@ -176,7 +176,7 @@ print((5).imag)
 
 ### int.numerator
 
-The top of the fraction: the number itself.
+The top of the fraction, which is the number itself.
 
 ```python
 print((5).numerator)
@@ -188,7 +188,7 @@ print((5).numerator)
 
 ### int.denominator
 
-The bottom of the fraction: always `1`. Together with `numerator`, it lets ints work alongside `fractions.Fraction`.
+The bottom of the fraction, which is always `1`. Together with `numerator`, it lets ints work with `fractions.Fraction`.
 
 ```python
 from fractions import Fraction
@@ -199,4 +199,4 @@ print((5).denominator, Fraction(3, 4) + 1)
 1 7/4
 ```
 
-`int` is immutable: `n += 1` makes a new int and rebinds the name.
+`int` is immutable: `n += 1` makes a new int and points the name at it.

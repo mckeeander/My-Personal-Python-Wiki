@@ -1,12 +1,12 @@
 ---
 title: bool
-summary: The type of True and False, used for every yes/no answer in Python.
+summary: The type of True and False. Every yes/no answer in Python is a bool.
 aliases: [boolean, booleans]
 related: [True, False, bool(), and, or, not]
 order: 4
 status: draft
 ---
-`bool` has exactly two values, [[True]] and [[False]]. Comparisons, `in`, `isinstance()` and many methods return bools.
+`bool` has two values: [[True]] and [[False]]. Comparisons, `in`, `isinstance()` and many methods return bools.
 
 ```python
 print(type(True))
@@ -23,15 +23,15 @@ True False True
 | Operator | Meaning |
 |---|---|
 | `==` `!=` | equal, not equal |
-| `<` `<=` `>` `>=` | ordering |
+| `<` `<=` `>` `>=` | order |
 | `is` `is not` | same object |
 | `in` `not in` | membership |
 
-Comparisons can be chained: `0 <= x < 10` means `0 <= x and x < 10`.
+You can chain comparisons: `0 <= x < 10` means `0 <= x and x < 10`.
 
 ## `bool` is a subclass of `int`
 
-`True == 1` and `False == 0`, so bools work in arithmetic. That's useful for counting.
+`True == 1` and `False == 0`, so bools work in arithmetic. This is useful for counting.
 
 ```python
 print(issubclass(bool, int))
@@ -46,4 +46,4 @@ True
 
 ## Truthiness
 
-Every value can be used where a bool is expected; Python asks it for its truthiness. [[bool()]] shows you the answer, and the [[truthy]] glossary entry lists the rules.
+Any value can be used where a bool is expected. Python asks the value whether it's truthy. [[bool()]] shows you the answer, and the [[truthy]] glossary entry lists the rules.

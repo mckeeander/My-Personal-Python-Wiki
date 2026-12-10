@@ -1,6 +1,6 @@
 ---
 title: complex
-summary: Numbers with a real and an imaginary part, written like 3+4j.
+summary: Numbers with a real part and an imaginary part, written like 3+4j.
 related: [complex(), float, abs()]
 order: 3
 status: draft
@@ -22,7 +22,7 @@ print(abs(z))
 5.0
 ```
 
-They support `+`, `-`, `*`, `/` and `**`, but not `<` or `>` (complex numbers have no natural order).
+They work with `+`, `-`, `*`, `/` and `**`, but not with `<` or `>`, because complex numbers have no natural order.
 
 ```python
 print((1 + 2j) * (1 - 2j))
@@ -36,7 +36,7 @@ Traceback (most recent call last):
 TypeError: '<' not supported between instances of 'complex' and 'complex'
 ```
 
-The `cmath` module has complex versions of `sqrt`, `exp` and friends. Outside of maths, science and engineering you'll rarely meet complex numbers.
+The `cmath` module has complex versions of `sqrt`, `exp` and similar functions. Outside of maths, science and engineering, you'll rarely use complex numbers.
 
 ## Methods and attributes
 

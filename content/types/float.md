@@ -1,12 +1,12 @@
 ---
 title: float
-summary: Numbers with a decimal point, stored approximately in binary.
+summary: Numbers with a decimal point, stored in binary as close approximations.
 aliases: [floating point, floats]
 related: [float(), int, round(), complex]
 order: 2
 status: draft
 ---
-A `float` is a number with a fractional part, like `3.14` or `-0.5`. Any calculation involving a float, or a true division with `/`, gives a float.
+A `float` is a number with a fractional part, like `3.14` or `-0.5`. Any calculation with a float in it gives a float, and so does any division with `/`.
 
 ```python
 print(3.14, 1e3, 2.5e-3)
@@ -24,7 +24,7 @@ print(1 + 2.0, 7 / 7)
 
 ## Floats are approximate
 
-Floats are stored in binary with about 15-17 significant digits. Many decimals, like 0.1, can't be stored exactly, so small errors creep in.
+Floats are stored in binary, with about 15–17 significant digits. Many decimals, like 0.1, can't be stored exactly, so small errors creep in.
 
 ```python
 print(0.1 + 0.2)
@@ -39,7 +39,7 @@ print(math.isclose(0.1 + 0.2, 0.3))
 True
 ```
 
-Never compare floats with `==` after calculations; use `math.isclose()`. For money, use `decimal.Decimal`.
+After a calculation, don't compare floats with `==`. Use `math.isclose()`. For money, use `decimal.Decimal`.
 
 ## Limits and special values
 
@@ -56,7 +56,7 @@ inf
 nan
 ```
 
-Too big becomes `inf`; meaningless results become `nan` ("not a number").
+A number that's too big becomes `inf`. A result that has no meaning becomes `nan` ("not a number").
 
 ## Methods and attributes
 
@@ -76,7 +76,7 @@ False True
 
 ### float.as_integer_ratio()
 
-Returns the **exact** fraction the float stores. It reveals that 0.1 isn't really 0.1.
+Returns the **exact** fraction the float stores. It shows that 0.1 isn't really 0.1.
 
 ```python
 print((0.75).as_integer_ratio())
@@ -90,7 +90,7 @@ print((0.1).as_integer_ratio())
 
 ### float.hex()
 
-Writes the float's exact binary value in hexadecimal notation, with no rounding error.
+Writes the float's exact binary value in hexadecimal, with no rounding error.
 
 ```python
 print((0.5).hex(), (3.0).hex())
@@ -102,7 +102,7 @@ print((0.5).hex(), (3.0).hex())
 
 ### float.fromhex()
 
-A class method, the reverse of `hex()`.
+The reverse of `hex()`, called on the class.
 
 ```python
 print(float.fromhex("0x1.8p+1"))
@@ -114,7 +114,7 @@ print(float.fromhex("0x1.8p+1"))
 
 ### float.conjugate()
 
-Returns the float itself; it exists so floats work wherever complex numbers do.
+Returns the float itself. It's there so floats work anywhere complex numbers do.
 
 ```python
 print((2.5).conjugate())
@@ -126,7 +126,7 @@ print((2.5).conjugate())
 
 ### float.real
 
-The real part: the float itself.
+The real part, which is the float itself.
 
 ```python
 print((2.5).real)
@@ -138,7 +138,7 @@ print((2.5).real)
 
 ### float.imag
 
-The imaginary part: always `0.0`.
+The imaginary part, which is always `0.0`.
 
 ```python
 print((2.5).imag)

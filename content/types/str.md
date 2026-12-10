@@ -6,7 +6,7 @@ related: [str(), repr(), format(), bytes, f-string]
 order: 5
 status: draft
 ---
-A `str` holds text. Single and double quotes are the same; triple quotes allow several lines.
+A `str` holds text. Single and double quotes work the same. Triple quotes let a string run over several lines.
 
 ```python
 a = 'single'
@@ -27,7 +27,7 @@ lines
 
 ## Indexing and slicing
 
-Strings are sequences, so they support indexes, slices, `len`, `in` and loops.
+Strings are sequences, so you can use indexes, slices, `len`, `in` and loops on them.
 
 ```python
 s = "python"
@@ -42,7 +42,7 @@ True
 
 ## Strings are immutable
 
-You can't change a character in place; methods return **new** strings.
+You can't change a character in place. Methods return a **new** string instead.
 
 ```python
 s = "cat"
@@ -58,7 +58,7 @@ bat
 
 ## Methods
 
-Strings have 47 methods. None of them change the string (strings are immutable); they all return something new.
+Strings have 47 methods. Since strings are immutable, none of them change the string. They all return something new.
 
 ## Changing case
 
@@ -88,7 +88,7 @@ hello, world
 
 ### str.casefold()
 
-Like `lower()`, but more aggressive, for case-insensitive comparisons across languages. Use it when comparing, `lower()` when displaying.
+Like `lower()`, but more thorough, so case-insensitive comparisons work across languages. Use it for comparing and `lower()` for displaying.
 
 ```python
 print("Straße".lower(), "Straße".casefold())
@@ -114,7 +114,7 @@ Hello world
 
 ### str.title()
 
-Capitalises the first letter of every word. It treats apostrophes as word breaks, which can look odd.
+Capitalises the first letter of every word. It treats an apostrophe as a word break, which can look odd.
 
 ```python
 print("the lord of the rings".title())
@@ -167,7 +167,7 @@ print("banana".rfind("an"))
 
 ### str.index()
 
-Like `find()`, but raises `ValueError` instead of returning `-1`. Use it when a missing substring is a bug.
+Like `find()`, but raises `ValueError` instead of returning `-1`. Use it when a missing substring means something went wrong.
 
 ```python
 print("banana".index("n"))
@@ -207,7 +207,7 @@ print("banana".count("a"), "banana".count("ana"), "aaaa".count("aa"))
 
 ### str.startswith()
 
-`startswith(prefix)` returns `True` if the string begins with `prefix`. Pass a tuple to check several at once.
+`startswith(prefix)` returns `True` if the string begins with `prefix`. To check several prefixes at once, pass a tuple.
 
 ```python
 name = "report.pdf"
@@ -258,11 +258,11 @@ print("2026".isdigit(), "2²".isdigit(), "-5".isdigit(), "3.5".isdigit())
 True True False False
 ```
 
-`-5` and `3.5` fail: the `-` and `.` aren't digits. To check "is this a number?", try `float(s)` inside `try`.
+`-5` and `3.5` fail because `-` and `.` aren't digits. To check whether a string is a number, try `float(s)` inside `try`.
 
 ### str.isdecimal()
 
-Only the characters 0-9 (and their equivalents in other scripts). The strictest of the three number checks; the best one before calling `int()`.
+Only the characters 0-9 (and the same digits in other scripts). It's the strictest of the three number checks, so use it before calling `int()`.
 
 ```python
 print("42".isdecimal(), "2²".isdecimal())
@@ -346,7 +346,7 @@ True False
 
 ### str.isascii()
 
-Every character is plain ASCII (code points 0-127). Unlike the others, this is `True` for an empty string.
+Every character is plain ASCII (code points 0-127). Unlike the other checks, it returns `True` for an empty string.
 
 ```python
 print("hello".isascii(), "café".isascii(), "".isascii())
@@ -358,7 +358,7 @@ True False True
 
 ### str.isidentifier()
 
-Is it a valid Python name? (Use `keyword.iskeyword()` too, since keywords pass this check.)
+Checks whether the string is a valid Python name. Keywords pass this check too, so use `keyword.iskeyword()` as well.
 
 ```python
 print("total_2".isidentifier(), "2total".isidentifier(), "for".isidentifier())
@@ -427,7 +427,7 @@ print(text.splitlines())
 
 ### str.partition()
 
-`partition(sep)` splits at the **first** `sep` into exactly three parts: before, the separator, after. Never raises.
+`partition(sep)` splits at the **first** `sep` into exactly three parts: before, the separator, and after. It never raises.
 
 ```python
 print("key=value=more".partition("="))
@@ -453,7 +453,7 @@ print("path/to/file.txt".rpartition("/"))
 
 ### str.join()
 
-`sep.join(iterable)` glues strings together with `sep` between them. Note it's called on the **separator**. Every item must already be a string.
+`sep.join(iterable)` joins strings with `sep` between them. It's called on the **separator**, not the list. Every item must already be a string.
 
 ```python
 print(", ".join(["apple", "fig", "kiwi"]))
@@ -471,7 +471,7 @@ desserts
 
 ### str.strip()
 
-Removes whitespace from both ends. Pass characters to remove those instead (any of them, in any order).
+Removes whitespace from both ends. When you pass characters, it removes those instead (any of them, in any order).
 
 ```python
 print(repr("  hi there \n".strip()))
@@ -497,7 +497,7 @@ print(repr("   indented".lstrip()))
 
 ### str.rstrip()
 
-Like `strip()`, but only from the right (end). Common for removing a trailing newline.
+Like `strip()`, but only from the right (end). It's often used to remove a trailing newline.
 
 ```python
 print(repr("line\n".rstrip()))
@@ -509,7 +509,7 @@ print(repr("line\n".rstrip()))
 
 ### str.removeprefix()
 
-Removes an exact prefix if it's there (3.9+). Unlike `lstrip()`, it treats the argument as a whole string, not a set of characters.
+Removes an exact prefix if it's there (3.9+). Unlike `lstrip()`, it treats the argument as one whole string, not a set of characters.
 
 ```python
 print("unhappy".removeprefix("un"))
@@ -529,7 +529,7 @@ print("nuance".removeprefix("un"), "nuance".lstrip("un"))
 nuance ance
 ```
 
-`lstrip("un")` stripped every leading `u` and `n`. `removeprefix` is almost always what you meant.
+`lstrip("un")` removed every leading `u` and `n`. `removeprefix` is almost always what you want.
 
 ### str.removesuffix()
 
@@ -559,7 +559,7 @@ print("menu".center(12, "*"))
 
 ### str.ljust()
 
-Pads on the right, so the text sits on the left. Handy for columns.
+Pads on the right, so the text sits on the left. Useful for lining up columns.
 
 ```python
 for item, price in [("fig", 1.5), ("watermelon", 4)]:
@@ -625,7 +625,7 @@ ab-c
 
 ### str.maketrans()
 
-A static method that builds a translation table for `translate()`. Give it two equal-length strings (map each character), and optionally a third of characters to delete.
+A static method that builds a translation table for `translate()`. Give it two strings of the same length to map each character to another. An optional third string lists characters to delete.
 
 ```python
 table = str.maketrans("ae", "43", "!")
@@ -655,7 +655,7 @@ l33t sp34k
 
 ### str.format()
 
-Fills `{}` placeholders with arguments. f-strings have mostly replaced it, but it's useful when the template is stored separately from the values.
+Fills `{}` placeholders with arguments. f-strings have mostly replaced it. It's still useful when the template is stored separately from the values.
 
 ```python
 template = "{name} is {age} years old"
@@ -683,7 +683,7 @@ Ben (27)
 
 ### str.encode()
 
-Turns text into bytes using an encoding (UTF-8 by default). [[bytes.decode()]] goes back.
+Turns text into bytes with an encoding (UTF-8 by default). [[bytes.decode()]] turns it back.
 
 ```python
 print("café".encode())
@@ -710,7 +710,7 @@ Fig costs $1.50
 
 ## Escapes and raw strings
 
-`\n` is a newline, `\t` a tab, `\\` a backslash. An `r` before the quotes turns escapes off, which helps with Windows paths and regular expressions.
+`\n` is a newline, `\t` is a tab, and `\\` is a backslash. An `r` before the quotes turns escapes off, which helps with Windows paths and regular expressions.
 
 ```python
 print("a\tb")

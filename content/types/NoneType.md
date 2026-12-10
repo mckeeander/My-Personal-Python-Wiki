@@ -17,11 +17,11 @@ print(type(None)() is None)
 True
 ```
 
-Since 3.10 it's also available as `types.NoneType`.
+Since 3.10 you can also get it as `types.NoneType`.
 
 ## In error messages
 
-When something unexpectedly turned out to be `None`, the error usually mentions `NoneType`. The fix is to find out why the value is `None`, often a function that forgot to `return`.
+When a value turns out to be `None` when you didn't expect it, the error usually mentions `NoneType`. To fix it, find out why the value is `None`. Often it's a function that's missing a `return`.
 
 ```python
 def find_user(name):
@@ -40,7 +40,7 @@ TypeError: 'NoneType' object is not subscriptable
 
 ## In type hints
 
-`X | None` (or `Optional[X]`) says "an X, or None".
+`X | None` (or `Optional[X]`) means "an X, or None".
 
 ```python
 def find(name: str) -> dict | None:
