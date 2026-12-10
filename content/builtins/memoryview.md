@@ -5,7 +5,7 @@ signature: memoryview(object)
 related: [bytes(), bytearray()]
 status: draft
 ---
-Slicing [[bytes()]] or [[bytearray()]] normally copies the data. A `memoryview` lets you look at (and, for mutable data, change) part of the original bytes **without copying**. That matters when you're handling big files, images or network buffers.
+Slicing [[bytes()]] or [[bytearray()]] normally copies the data. A `memoryview` lets you look at part of the original bytes **without copying** them, and change them if the data is mutable. This matters when you're handling big files, images or network buffers.
 
 ```python
 data = bytearray(b"hello world")
@@ -40,4 +40,4 @@ Traceback (most recent call last):
 TypeError: cannot modify read-only memory
 ```
 
-This is an advanced, performance-oriented tool. You can safely skip it until you're working with large binary data.
+This is an advanced tool for speed. You can skip it until you're working with large binary data.

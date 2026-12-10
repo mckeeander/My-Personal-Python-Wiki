@@ -5,7 +5,7 @@ signature: complex(real=0, imag=0)
 related: [float(), int(), abs()]
 status: draft
 ---
-A complex number has a real part and an imaginary part, written in Python with `j` (engineers' notation for the square root of -1). You'll meet them in maths, physics and signal processing; most everyday code never uses them.
+A complex number has a real part and an imaginary part. Python writes the imaginary part with `j` (engineers' notation for the square root of -1). They're used in maths, physics and signal processing. Most everyday code never uses them.
 
 ```python
 z = complex(3, 4)
@@ -40,7 +40,7 @@ print((1j) ** 2)
 (-1+0j)
 ```
 
-`1j ** 2` is -1: that's the defining rule of imaginary numbers.
+`1j ** 2` is -1. That's the defining rule of imaginary numbers.
 
 ## Gotcha: no spaces in the string
 

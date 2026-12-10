@@ -21,7 +21,7 @@ B
 
 ## A simple shift cipher
 
-Because letters are consecutive numbers, `ord` and `chr` together can shift them.
+Letters are consecutive numbers, so `ord` and `chr` together can shift them:
 
 ```python
 def shift(text, n):
@@ -36,7 +36,7 @@ khoor
 hello
 ```
 
-`97` is `ord("a")`; `% 26` wraps around from z back to a.
+`97` is `ord("a")`. `% 26` wraps around from z back to a.
 
 ## Gotcha: exactly one character
 

@@ -5,7 +5,7 @@ signature: globals()
 related: [locals(), vars(), dir(), exec()]
 status: draft
 ---
-Every module keeps its top-level variables, functions and imports in a dictionary. `globals()` gives you that dictionary itself, so changes to it really change the module's variables.
+Every module keeps its top-level variables, functions and imports in a dictionary. `globals()` gives you that dictionary itself, so changing it really changes the module's variables.
 
 ```python
 x = 10
@@ -39,4 +39,4 @@ That works, but it's hard to read. Code that creates variables this way is almos
 
 ## `globals()` vs `locals()`
 
-Inside a function, `globals()` still shows the *module's* names, not the function's. For the function's own variables, see [[locals()]]. To *assign* to a global variable from inside a function, use the `global` keyword rather than `globals()`.
+Inside a function, `globals()` still shows the *module's* names, not the function's. For the function's own variables, see [[locals()]]. To *assign* to a global variable from inside a function, use the `global` keyword instead of `globals()`.

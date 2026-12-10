@@ -1,11 +1,11 @@
 ---
 title: super()
-summary: Calls a method from the parent class, typically to extend it rather than replace it.
+summary: Calls a method from the parent class, usually to add to it instead of replacing it.
 signature: super()
 related: [classmethod(), issubclass(), object(), type()]
 status: draft
 ---
-When a subclass overrides a method, the parent's version is hidden. `super()` reaches past the override to call the parent's version, so you can **add to** its behaviour instead of rewriting it.
+When a subclass overrides a method, the parent's version is hidden. `super()` calls the parent's version anyway, so you can **add to** its behaviour instead of rewriting it.
 
 ```python
 class Animal:
@@ -48,7 +48,7 @@ saved notes (timed)
 
 ## Why `super()` and not the parent's name?
 
-You could write `Animal.__init__(self, name)`, but `super()` follows the class's method resolution order. That keeps things working if you rename the parent or use multiple inheritance, where several parents each need their turn.
+You could write `Animal.__init__(self, name)` instead. But `super()` follows the class's method resolution order, so it keeps working if you rename the parent or use multiple inheritance, where several parents each need their turn.
 
 ```python
 class A:

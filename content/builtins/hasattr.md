@@ -5,7 +5,7 @@ signature: hasattr(object, name)
 related: [getattr(), setattr(), delattr(), callable()]
 status: draft
 ---
-`hasattr(obj, "name")` checks whether `obj.name` would work. It actually tries to get the attribute, and returns `False` if that raises `AttributeError`.
+`hasattr(obj, "name")` checks whether `obj.name` would work. It tries to get the attribute and returns `False` if that raises `AttributeError`.
 
 ```python
 class Bird:
@@ -30,7 +30,7 @@ Penguin can't fly
 
 ## Look before you leap, or ask forgiveness?
 
-Checking first (`hasattr`) is one style. Python code often prefers the other: just try it and handle the error. That's called *EAFP*, "easier to ask forgiveness than permission".
+Checking first with `hasattr` is one way. Python code often does the opposite: try it and handle the error. This is called *EAFP*, "easier to ask forgiveness than permission".
 
 ```python
 class Penguin:
@@ -46,4 +46,4 @@ except AttributeError:
 no fly method
 ```
 
-Both are fine; EAFP avoids checking twice and is common in Python. [[getattr()]] with a default is a third option.
+Both are fine. EAFP avoids checking twice and is common in Python. [[getattr()]] with a default is a third option.

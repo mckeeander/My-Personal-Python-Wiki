@@ -5,7 +5,7 @@ signature: max(iterable, *, key=None, default)
 related: [min(), sorted(), sum()]
 status: draft
 ---
-`max()` works two ways: give it one iterable, or give it several separate values.
+You can use `max()` two ways: give it one iterable, or give it several separate values.
 
 ```python
 print(max([3, 9, 2]))
@@ -21,11 +21,11 @@ n
 pear
 ```
 
-Strings compare alphabetically (by character code), so `"pear"` is the "largest".
+Strings compare alphabetically (by character code), so `"pear"` is the largest.
 
 ## key: what to compare by
 
-`key` is a function applied to each item to decide the ranking. The item itself is returned, not the key.
+`key` is a function applied to each item to decide the ranking. `max` returns the item itself, not the key.
 
 ```python
 words = ["pear", "watermelon", "fig"]
@@ -40,11 +40,11 @@ watermelon
 Cal
 ```
 
-`max(ages, key=ages.get)` loops over the keys and compares their values: a neat way to find the key with the biggest value.
+`max(ages, key=ages.get)` loops over the keys and compares their values. This finds the key with the biggest value.
 
 ## Empty iterables
 
-`max()` of nothing is an error, unless you give a `default`.
+`max()` of an empty iterable is an error, unless you give a `default`.
 
 ```python
 print(max([], default=0))
@@ -58,4 +58,4 @@ Traceback (most recent call last):
 ValueError: max() iterable argument is empty
 ```
 
-If several items tie for largest, `max` returns the first one it saw.
+When several items tie for largest, `max` returns the first one.

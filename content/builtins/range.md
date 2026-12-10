@@ -23,11 +23,11 @@ print(list(range(5, 0, -1)))
 
 ## Why `stop` is excluded
 
-`range(n)` gives exactly `n` numbers, and they're exactly the valid indexes of a list of length `n`. Ranges also join up neatly: `range(0, 5)` then `range(5, 10)`.
+`range(n)` gives exactly `n` numbers, which are exactly the valid indexes of a list of length `n`. Ranges also join up cleanly: `range(0, 5)` then `range(5, 10)`.
 
 ## It's lazy, and tiny
 
-A range doesn't store its numbers; it works them out when asked. So a huge range costs almost no memory, and still supports `len`, indexing, slicing and `in`.
+A range doesn't store its numbers. It works them out when asked. So a huge range uses almost no memory, and it still supports `len`, indexing, slicing and `in`.
 
 ```python
 big = range(0, 1_000_000_000, 3)

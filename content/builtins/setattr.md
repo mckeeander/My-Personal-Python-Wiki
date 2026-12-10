@@ -5,7 +5,7 @@ signature: setattr(object, name, value)
 related: [getattr(), hasattr(), delattr(), vars()]
 status: draft
 ---
-`setattr(obj, "name", value)` does the same as `obj.name = value`, but the name is a string, so it can come from data.
+`setattr(obj, "name", value)` does the same as `obj.name = value`, except the name is a string, so it can come from data.
 
 ```python
 class Profile:
@@ -40,4 +40,4 @@ green 14 True
 
 ## When not to use it
 
-If you're inventing attribute names at runtime and never use them as `obj.name` in code, a plain dict is usually simpler. `setattr` shines when the attributes are real and fixed, but which one to set is decided by data.
+If you're making up attribute names while the program runs and never write them as `obj.name` in code, a plain dict is usually simpler. Use `setattr` when the attributes are real and fixed, but data decides which one to set.

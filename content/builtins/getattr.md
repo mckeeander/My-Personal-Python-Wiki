@@ -5,7 +5,7 @@ signature: getattr(object, name, default)
 related: [setattr(), hasattr(), delattr(), dir()]
 status: draft
 ---
-`getattr(obj, "name")` is the same as `obj.name`, except the attribute name is a string. That lets you choose the attribute at runtime.
+`getattr(obj, "name")` is the same as `obj.name`, except the attribute name is a string. This lets you choose the attribute while the program runs.
 
 ```python
 class Dog:
@@ -23,7 +23,7 @@ legs 4
 
 ## A default instead of an error
 
-With a third argument, `getattr` returns it when the attribute doesn't exist, instead of raising `AttributeError`.
+When you pass a third argument, `getattr` returns it if the attribute doesn't exist, instead of raising `AttributeError`.
 
 ```python
 class Dog:
@@ -42,7 +42,7 @@ AttributeError: type object 'Dog' has no attribute 'tail'
 
 ## Calling a method by name
 
-Methods are attributes too, so `getattr` can pick a method from a string.
+Methods are attributes too, so `getattr` can pick a method from a string:
 
 ```python
 text = "Hello"

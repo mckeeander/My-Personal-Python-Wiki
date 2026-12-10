@@ -5,7 +5,7 @@ signature: chr(i)
 related: [ord(), ascii(), str()]
 status: draft
 ---
-Every character has a number, its Unicode *code point*. `chr()` goes from number to character; [[ord()]] goes the other way.
+Every character has a number, called its Unicode *code point*. `chr()` turns a number into a character. [[ord()]] does the reverse.
 
 ```python
 print(chr(65), chr(97))
@@ -21,7 +21,7 @@ A a
 
 ## Walking through the alphabet
 
-Because letters have consecutive numbers, you can do arithmetic on them.
+Letters have consecutive numbers, so you can do arithmetic on them:
 
 ```python
 start = ord("a")

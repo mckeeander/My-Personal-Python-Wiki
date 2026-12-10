@@ -19,7 +19,7 @@ Hello, Ana!
 
 ## Gotcha: it's always a string
 
-Even if the user types a number, you get text. Convert it before doing maths.
+Even when the user types a number, you get text. Convert it before doing maths.
 
 ```python norun
 age = input("Age: ")          # user types 30
@@ -29,7 +29,7 @@ print(int(age) + 1)           # 31
 
 ## Handling bad input
 
-If they type something that isn't a number, `int()` raises `ValueError`. A loop with `try` asks again:
+When they type something that isn't a number, `int()` raises `ValueError`. A loop with `try` asks again:
 
 ```python norun
 while True:

@@ -5,7 +5,7 @@ signature: @property
 related: [classmethod(), staticmethod(), getattr(), setattr()]
 status: draft
 ---
-`@property` lets you write `obj.area` instead of `obj.area()`, while still computing the value fresh each time. Add a *setter* and you can also check or transform values when someone assigns to it.
+`@property` lets you write `obj.area` instead of `obj.area()`, while still working out the value each time. When you add a *setter*, you can also check or change values when someone assigns to it.
 
 ```python
 class Rectangle:
@@ -28,7 +28,7 @@ print(r.area)
 40
 ```
 
-`area` always matches the current width and height, because it's computed when you read it.
+`area` always matches the current width and height, because it's worked out when you read it.
 
 ## Adding a setter for validation
 
@@ -61,8 +61,8 @@ Traceback (most recent call last):
 ValueError: temperature must be 5-30
 ```
 
-The real value lives in `_temp`. The leading underscore is a convention meaning "internal, please don't touch".
+The real value is stored in `_temp`. The leading underscore is a convention that means "internal, please don't touch".
 
 ## Why bother?
 
-You can start with a plain attribute and switch to a property later without changing any code that uses the class. In Python you don't need `get_x()`/`set_x()` methods "just in case".
+You can start with a plain attribute and switch to a property later without changing any code that uses the class. So in Python you don't need `get_x()`/`set_x()` methods "just in case".

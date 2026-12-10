@@ -21,7 +21,7 @@ list
 <class 'NoneType'>
 ```
 
-`.__name__` gives just the name, without the `<class '...'>` wrapper.
+`.__name__` gives only the name, without the `<class '...'>` around it.
 
 ## Checking types: prefer `isinstance()`
 
@@ -39,7 +39,7 @@ True
 
 ## Classes are objects too
 
-A class is itself an object, and its type is `type`. That's why `type` is called a *metaclass*: the class that classes are made from.
+A class is also an object, and its type is `type`. That's why `type` is called a *metaclass*: the class that classes are made from.
 
 ```python
 print(type(int))
@@ -53,7 +53,7 @@ print(type(type))
 
 ## Making a class with three arguments
 
-`type(name, bases, attributes)` builds a class on the fly. These two are the same:
+`type(name, bases, attributes)` builds a class while the program runs. These two do the same thing:
 
 ```python
 class Dog:
@@ -67,4 +67,4 @@ print(Dog.sound, Cat.sound, Cat.__name__)
 woof meow Cat
 ```
 
-You'll rarely need this form, but it shows that `class` statements are just a nicer way of calling `type`.
+You'll rarely need this form. It shows that a `class` statement is a cleaner way of calling `type`.

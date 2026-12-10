@@ -21,7 +21,7 @@ print(float())
 0.0
 ```
 
-Spaces around the number are fine, and `1e3` means 1 × 10³.
+Spaces around the number are allowed, and `1e3` means 1 × 10³.
 
 ## Special values
 
@@ -43,7 +43,7 @@ False
 
 ## Gotcha: floats are approximate
 
-Floats are stored in binary, and most decimals (like 0.1) can't be stored exactly. Tiny errors show up in arithmetic.
+Floats are stored in binary, and most decimals (like 0.1) can't be stored exactly. So small errors show up in arithmetic.
 
 ```python
 print(0.1 + 0.2)

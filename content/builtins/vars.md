@@ -5,7 +5,7 @@ signature: vars(object)
 related: [dir(), locals(), getattr(), setattr()]
 status: draft
 ---
-Most objects store their attributes in a dictionary called `__dict__`. `vars(obj)` returns it. It's a quick way to see an object's data.
+Most objects store their attributes in a dictionary called `__dict__`. `vars(obj)` returns it, so it's a quick way to see an object's data.
 
 ```python
 class Player:

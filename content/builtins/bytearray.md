@@ -34,7 +34,7 @@ bytearray(b'Hi')
 bytearray(b'h\xc3\xa9')
 ```
 
-An integer makes that many zero bytes; a list of numbers makes those bytes; a string needs an encoding to say how to turn characters into bytes. `é` takes two bytes in UTF-8.
+An integer makes that many zero bytes. A list of numbers makes those bytes. A string needs an encoding, which says how to turn characters into bytes. `é` takes two bytes in UTF-8.
 
 ## Gotcha: items are numbers
 

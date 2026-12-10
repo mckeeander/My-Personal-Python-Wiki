@@ -5,7 +5,7 @@ signature: reversed(seq)
 related: [sorted(), iter(), range(), list()]
 status: draft
 ---
-`reversed()` walks a sequence from the end to the start. It doesn't copy or change anything; it returns an iterator.
+`reversed()` goes through a sequence from the end to the start. It doesn't copy or change anything. It returns an iterator.
 
 ```python
 for letter in reversed("abc"):
@@ -44,7 +44,7 @@ print(items)
 
 ## Reversing a string
 
-`reversed()` gives characters, so join them back up, or just slice.
+`reversed()` gives characters, so join them back together, or use a slice instead.
 
 ```python
 print("".join(reversed("python")))

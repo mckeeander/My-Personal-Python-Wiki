@@ -5,7 +5,7 @@ signature: isinstance(object, classinfo)
 related: [type(), issubclass(), callable()]
 status: draft
 ---
-`isinstance(x, SomeClass)` asks "is `x` a `SomeClass`, or a kind of one?". It's the right way to check types.
+`isinstance(x, SomeClass)` checks whether `x` is a `SomeClass`, or a kind of one. It's the right way to check types.
 
 ```python
 print(isinstance(5, int))
@@ -25,7 +25,7 @@ A tuple of classes (or `int | float`, Python 3.10+) means "any of these".
 
 ## `isinstance()` vs `type() ==`
 
-`isinstance` respects inheritance; comparing [[type()]] doesn't. Usually inheritance is what you want.
+`isinstance` follows inheritance. Comparing with [[type()]] doesn't. Usually you want inheritance followed.
 
 ```python
 class Animal: pass
@@ -43,7 +43,7 @@ False
 
 ## Gotcha: `bool` is an `int`
 
-`True` and `False` are instances of `int`, which surprises people checking for numbers.
+`True` and `False` are instances of `int`. This surprises people who check for numbers.
 
 ```python
 print(isinstance(True, int))
@@ -56,4 +56,4 @@ True
 False
 ```
 
-Python style generally prefers *duck typing* (just use the object and handle errors) over lots of type checks, but `isinstance` is the right tool when you do need one.
+Python style usually prefers *duck typing* (use the object and handle errors) over lots of type checks. When you do need a check, `isinstance` is the right tool.

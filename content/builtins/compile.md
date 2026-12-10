@@ -5,7 +5,7 @@ signature: compile(source, filename, mode, flags=0, dont_inherit=False, optimize
 related: [exec(), eval()]
 status: draft
 ---
-Before Python runs any code, it compiles the text into a *code object* (bytecode). `compile()` lets you do that step yourself. The result can be run later with [[exec()]] or [[eval()]], as many times as you like.
+Before Python runs any code, it compiles the text into a *code object* (bytecode). `compile()` lets you do that step yourself. You can run the result later with [[exec()]] or [[eval()]], as many times as you like.
 
 `mode` says what kind of source it is:
 
@@ -31,7 +31,7 @@ for x in range(1, 4):
 9
 ```
 
-`filename` is only used in error messages, which is why made-up names like `"<my code>"` are normal.
+`filename` is only used in error messages. That's why made-up names like `"<my code>"` are normal.
 
 ## Checking syntax without running
 
@@ -48,4 +48,4 @@ except SyntaxError as err:
 bad syntax: '(' was never closed
 ```
 
-Most programs never need `compile()`. It matters for tools that work on code: linters, notebooks, template engines.
+Most programs never need `compile()`. It's used by tools that work on code, like linters, notebooks and template engines.

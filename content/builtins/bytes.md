@@ -5,7 +5,7 @@ signature: bytes(source=b'')
 related: [bytearray(), str(), memoryview(), ord()]
 status: draft
 ---
-`bytes` is raw binary data: a sequence of integers from 0 to 255 that can't be changed. Text (`str`) is made of characters; bytes are what that text turns into when it's saved to a file or sent over a network.
+`bytes` is raw binary data: a sequence of integers from 0 to 255 that can't be changed. Text (`str`) is made of characters. Bytes are what that text turns into when it's saved to a file or sent over a network.
 
 ```python
 b = bytes("hi", "utf-8")
@@ -20,11 +20,11 @@ b'hi'
 hi
 ```
 
-The usual way round is `"text".encode()` to get bytes, and `b.decode()` to get text back.
+Usually you call `"text".encode()` to get bytes and `b.decode()` to get text back.
 
 ## `bytes` literals
 
-A `b` before the quotes makes a bytes value directly. Only ASCII characters are allowed inside; anything else must be written as an escape.
+A `b` before the quotes makes a bytes value directly. Only ASCII characters are allowed inside. Anything else must be written as an escape.
 
 ```python
 print(b"abc" == bytes([97, 98, 99]))

@@ -38,13 +38,13 @@ print(list(pairs))
 []
 ```
 
-The second `list(pairs)` is empty: an iterator can only be used once.
+The second `list(pairs)` is empty because an iterator can only be used once.
 
 > **Note:** the `0x...` part is a memory address that changes every run. In an output block, `...` matches anything, so the checker still passes.
 
 ## Uneven lengths
 
-By default `zip()` stops at the shortest iterable and silently drops the rest. Pass `strict=True` (Python 3.10+) to get an error instead.
+By default, `zip()` stops at the shortest iterable and drops the rest without warning. To get an error instead, pass `strict=True` (Python 3.10+).
 
 ```python
 print(list(zip([1, 2, 3], "ab")))
@@ -60,7 +60,7 @@ ValueError: zip() argument 2 is shorter than argument 1
 
 ## Building a dict
 
-Zip keys with values and pass the result to `dict()`.
+Zip keys with values and pass the result to `dict()`:
 
 ```python
 print(dict(zip(["x", "y"], [10, 20])))

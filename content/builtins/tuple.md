@@ -5,7 +5,7 @@ signature: tuple(iterable=())
 related: [list(), list, frozenset(), zip()]
 status: draft
 ---
-A tuple is like a list that can't be changed once made. `tuple()` builds one from any iterable.
+A tuple is like a list that can't change after it's made. `tuple()` builds one from any iterable.
 
 ```python
 print(tuple([1, 2, 3]))
@@ -36,7 +36,7 @@ tuple tuple int
 
 ## Why use a tuple instead of a list?
 
-- It signals "this is a fixed group", like coordinates or an RGB colour.
+- It shows "this is a fixed group", like coordinates or an RGB colour.
 - It's hashable (if its items are), so it can be a dict key or set item.
 - Functions return several values as a tuple, which you can unpack.
 

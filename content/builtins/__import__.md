@@ -6,7 +6,7 @@ aliases: [import function]
 related: [globals(), help()]
 status: draft
 ---
-Every `import` statement ends up calling `__import__()`. You can call it yourself with a module name as a string, but it has odd behaviour with dotted names, so the documentation recommends `importlib.import_module()` instead.
+Every `import` statement ends up calling `__import__()`. You can call it yourself with a module name as a string. It behaves oddly with dotted names, though, so the documentation recommends `importlib.import_module()` instead.
 
 ```python
 math = __import__("math")
@@ -37,8 +37,8 @@ os
 True
 ```
 
-(`os.path` is really a module named `posixpath` on Linux and Mac, or `ntpath` on Windows.)
+(`os.path` is really a module called `posixpath` on Linux and Mac, or `ntpath` on Windows.)
 
 ## When would you import by name?
 
-Plugins and optional features: load a module whose name comes from a settings file. For everything else, a normal `import` statement is clearer.
+Use it for plugins and optional features, where you load a module whose name comes from a settings file. For everything else, a normal `import` statement is clearer.

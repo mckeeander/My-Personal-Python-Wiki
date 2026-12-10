@@ -5,7 +5,7 @@ signature: delattr(object, name)
 related: [getattr(), setattr(), hasattr(), vars()]
 status: draft
 ---
-`delattr(obj, "name")` does the same as `del obj.name`. The difference is that the name is a string, so it can come from a variable.
+`delattr(obj, "name")` does the same as `del obj.name`, except the name is a string, so it can come from a variable.
 
 ```python
 class Settings:
@@ -40,4 +40,4 @@ Traceback (most recent call last):
 AttributeError: 'Box' object has no attribute 'lid'
 ```
 
-Check with [[hasattr()]] first if it might not be there. `delattr` is one of four related tools: [[getattr()]] reads, [[setattr()]] writes, [[hasattr()]] checks, and `delattr` removes.
+If the attribute might not be there, check with [[hasattr()]] first. `delattr` is one of four related tools: [[getattr()]] reads, [[setattr()]] writes, [[hasattr()]] checks, and `delattr` removes.

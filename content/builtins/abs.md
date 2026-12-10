@@ -5,7 +5,7 @@ signature: abs(x)
 related: [round(), divmod(), pow()]
 status: draft
 ---
-`abs()` strips the sign off a number. It works on `int`, `float` and `complex`, and on your own classes if they define `__abs__`.
+`abs()` removes the sign from a number. It works on `int`, `float` and `complex`, and on your own classes if they define `__abs__`.
 
 ```python
 print(abs(-7))
@@ -21,7 +21,7 @@ print(abs(-0.0))
 
 ## Distance between two numbers
 
-A common use: how far apart two values are, whichever is bigger.
+A common use is finding how far apart two values are, whichever is bigger:
 
 ```python
 a, b = 12, 30
@@ -36,7 +36,7 @@ print(abs(b - a))
 
 ## Complex numbers
 
-For a complex number, `abs()` gives its magnitude (its length as a point on a plane), which is always a `float`.
+For a complex number, `abs()` gives its magnitude (its length as a point on a plane). It's always a `float`.
 
 ```python
 print(abs(3 + 4j))

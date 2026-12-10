@@ -5,9 +5,9 @@ signature: @classmethod
 related: [staticmethod(), property(), super(), type()]
 status: draft
 ---
-A normal method gets the instance as its first argument, `self`. Put `@classmethod` above a method and it gets the **class** instead, by convention called `cls`. You can call it on the class itself, without making an instance first.
+A normal method gets the instance as its first argument, `self`. When you put `@classmethod` above a method, it gets the **class** instead, which is called `cls` by convention. You can call it on the class itself, without making an instance first.
 
-The main use is **alternative constructors**: other ways to build an object.
+It's mainly used for **alternative constructors**: other ways to build an object.
 
 ```python
 class Date:
@@ -29,7 +29,7 @@ print(d.year, d.month, d.day)
 
 ## Why `cls` instead of the class name?
 
-Using `cls(...)` rather than `Date(...)` means subclasses get the right type back automatically.
+Using `cls(...)` instead of `Date(...)` means subclasses get the right type back.
 
 ```python
 class Date:

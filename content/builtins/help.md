@@ -5,7 +5,7 @@ signature: help(request)
 related: [dir(), print(), type()]
 status: draft
 ---
-`help()` prints the documentation for whatever you give it: a function, a class, a module, a method, or even a keyword as a string. It's most useful in the interactive Python prompt (the `>>>` shell).
+`help()` prints the documentation for whatever you give it: a function, a class, a module, a method, or a keyword as a string. It's most useful in the interactive Python prompt (the `>>>` shell).
 
 ```python norun
 help(len)
@@ -22,11 +22,11 @@ len(obj, /)
     Return the number of items in a container.
 ```
 
-Calling `help()` with no argument starts an interactive help browser; type `quit` to leave.
+Calling `help()` with no argument starts an interactive help browser. Type `quit` to leave.
 
 ## Where the text comes from
 
-`help()` shows an object's *docstring*: the string written as the first line inside a function or class. Your own functions get help pages too.
+`help()` shows an object's *docstring*: the string written on the first line inside a function or class. Your own functions get help pages too.
 
 ```python
 def area(width, height):
@@ -40,4 +40,4 @@ print(area.__doc__)
 Return the area of a rectangle.
 ```
 
-> **Note:** the first example is `norun` because `help()` may open a pager and wait for keys. Pair it with [[dir()]]: `dir()` shows what's there, `help()` explains it.
+> **Note:** the first example is `norun` because `help()` may open a pager and wait for keys. Use it with [[dir()]]: `dir()` shows what's there, and `help()` explains it.

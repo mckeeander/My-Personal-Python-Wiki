@@ -5,7 +5,7 @@ signature: exec(source, /, globals=None, locals=None, *, closure=None)
 related: [eval(), compile(), globals()]
 status: draft
 ---
-`exec()` is [[eval()]]'s bigger sibling: it runs any amount of Python code, statements included, but always returns `None`. Anything the code creates ends up in the namespace it ran in.
+`exec()` is like [[eval()]], but it runs any amount of Python code, statements included. It always returns `None`. Anything the code creates ends up in the namespace it ran in.
 
 ```python
 code = """
@@ -23,7 +23,7 @@ total is 10
 
 ## Giving it its own namespace
 
-Pass a dict as `globals` to keep the code's variables out of yours, and to read them back afterwards.
+Pass a dict as `globals` to keep the code's variables separate from yours. You can read them back from the dict afterwards.
 
 ```python
 space = {}
@@ -39,4 +39,4 @@ False
 
 ## Warning
 
-Like `eval()`, `exec()` runs anything. Never use it on text from users, files or the network. If you find yourself building code as strings, there's almost always a cleaner way: a dict, a function, or [[getattr()]].
+Like `eval()`, `exec()` runs anything. Never use it on text from users, files or the network. If you're building code as strings, there's almost always a cleaner way: a dict, a function, or [[getattr()]].

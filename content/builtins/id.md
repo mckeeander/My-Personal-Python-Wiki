@@ -5,7 +5,7 @@ signature: id(object)
 related: [hash(), type(), is]
 status: draft
 ---
-Every object has an identity that never changes while it's alive. `id()` returns that identity as an integer. Two names with the same `id` point at the **same object**, not just equal ones.
+Every object has an identity that never changes while it exists. `id()` returns that identity as an integer. When two names have the same `id`, they refer to the **same object**, not only equal ones.
 
 ```python
 a = [1, 2]
@@ -26,7 +26,7 @@ True
 
 ## `id()` and the `is` operator
 
-`x is y` is exactly `id(x) == id(y)`. You'll write `is` far more often, mainly as `x is None`.
+`x is y` is the same as `id(x) == id(y)`. You'll write `is` much more often, mostly as `x is None`.
 
 ```python
 a = [1]
@@ -40,6 +40,6 @@ True False
 
 ## Gotchas
 
-- The number itself means nothing useful (in CPython it's a memory address) and changes between runs.
-- After an object is deleted, its id can be reused by a new object.
-- Python reuses some small values, so `id()` of equal small ints or short strings may match. Never rely on that; compare values with `==`.
+- The number itself isn't useful (in CPython it's a memory address), and it changes between runs.
+- After an object is deleted, a new object can reuse its id.
+- Python reuses some small values, so equal small ints or short strings may have the same `id()`. Don't rely on that. Compare values with `==`.

@@ -5,7 +5,7 @@ signature: min(iterable, *, key=None, default)
 related: [max(), sorted(), abs()]
 status: draft
 ---
-`min()` is the mirror image of [[max()]]: same arguments, same rules, opposite answer.
+`min()` is the opposite of [[max()]]: same arguments, same rules, opposite answer.
 
 ```python
 print(min([3, 9, 2]))
@@ -38,7 +38,7 @@ The second example finds the point closest to (0, 0).
 
 ## Clamping a value
 
-`min` and `max` together keep a number inside a range.
+Use `min` and `max` together to keep a number inside a range:
 
 ```python
 for volume in [-5, 7, 15]:

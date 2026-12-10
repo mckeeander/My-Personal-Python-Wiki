@@ -6,7 +6,7 @@ since: 3.7
 related: [print(), help()]
 status: draft
 ---
-Put `breakpoint()` in your code and, when Python reaches it, the program pauses and drops you into `pdb`, the built-in debugger. From there you can look at variables, step through lines and continue. It's a big upgrade on sprinkling `print()` everywhere.
+When Python reaches a `breakpoint()` in your code, the program pauses and opens `pdb`, the built-in debugger. From there you can look at variables, step through lines and continue. It's much better than adding `print()` calls everywhere.
 
 ```python norun
 def average(nums):

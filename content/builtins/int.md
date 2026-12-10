@@ -25,7 +25,7 @@ print(int(True))
 
 ## Gotcha: it cuts off, it doesn't round
 
-`int()` drops everything after the decimal point (it truncates towards zero). Use [[round()]] to round.
+`int()` drops everything after the decimal point (it cuts towards zero). To round, use [[round()]].
 
 ```python
 print(int(2.7), round(2.7))
@@ -37,7 +37,7 @@ print(int(2.7), round(2.7))
 
 ## Gotcha: decimal strings fail
 
-A string must look like a whole number. Go through `float()` first if it has a decimal point.
+A string must look like a whole number. If it has a decimal point, convert it with `float()` first.
 
 ```python
 print(int(float("3.5")))
@@ -53,7 +53,7 @@ ValueError: invalid literal for int() with base 10: '3.5'
 
 ## Other bases
 
-`base` reads strings written in binary, hex or any base from 2 to 36. `base=0` works it out from the prefix.
+`base` reads strings written in binary, hex or any base from 2 to 36. `base=0` works out the base from the prefix.
 
 ```python
 print(int("ff", 16))
@@ -69,4 +69,4 @@ print(int("1_000_000"))
 1000000
 ```
 
-Underscores are allowed between digits to make big numbers readable, in strings and in code (`1_000_000`).
+Underscores are allowed between digits to make big numbers easier to read, in strings and in code (`1_000_000`).

@@ -5,7 +5,7 @@ signature: all(iterable)
 related: [any(), bool(), filter()]
 status: draft
 ---
-`all()` checks every item and returns `True` only if none of them are falsy. It stops at the first falsy item, so it doesn't waste time checking the rest.
+`all()` checks every item and returns `True` only if none of them are falsy. It stops at the first falsy item, so it doesn't check the rest.
 
 ```python
 print(all([1, 2, 3]))
@@ -21,7 +21,7 @@ False
 
 ## With a generator expression
 
-The most common pattern: ask a yes/no question about every item.
+The most common use is asking a yes/no question about every item:
 
 ```python
 scores = [72, 88, 95, 61]
@@ -36,7 +36,7 @@ False
 
 ## Gotcha: empty means `True`
 
-`all([])` is `True`. There are no items that fail the test, so "all of them pass" counts as true. This is called *vacuous truth*. If an empty list should mean "no", check for it separately.
+`all([])` is `True`. No item fails the test, so "all of them pass" counts as true. This is called *vacuous truth*. When an empty list should mean "no", check for it separately.
 
 ```python
 print(all([]))

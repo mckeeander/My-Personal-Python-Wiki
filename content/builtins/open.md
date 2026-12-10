@@ -5,7 +5,7 @@ signature: open(file, mode='r', encoding=None, ...)
 related: [print(), with, bytes(), str()]
 status: draft
 ---
-`open()` connects your program to a file. Always use it with a `with` block, which closes the file for you automatically, even if an error happens.
+`open()` connects your program to a file. Always use it with a `with` block. The block closes the file for you, even if an error happens.
 
 ```python
 with open("notes.txt", "w", encoding="utf-8") as f:
@@ -22,7 +22,7 @@ second line
 
 ```
 
-The empty last line is there because the file ends with `\n` and `print` adds its own.
+The empty last line is there because the file ends with `\n`, and `print` adds its own.
 
 ## Modes
 
@@ -37,7 +37,7 @@ The empty last line is there because the file ends with `\n` and `print` adds it
 
 ## Reading line by line
 
-Looping over a file gives one line at a time, which works even for huge files.
+Looping over a file gives one line at a time, so it works even for huge files.
 
 ```python
 with open("list.txt", "w", encoding="utf-8") as f:
@@ -58,6 +58,6 @@ KIWI
 
 ## Gotchas
 
-- Always pass `encoding="utf-8"` for text. Without it the default depends on the computer, which causes bugs on Windows.
+- Always pass `encoding="utf-8"` for text. Without it, the default depends on the computer, which causes bugs on Windows.
 - Reading a missing file raises `FileNotFoundError`.
-- `"w"` silently wipes an existing file. Use `"a"` or `"x"` if that would hurt.
+- `"w"` wipes an existing file without warning. If that would be a problem, use `"a"` or `"x"`.

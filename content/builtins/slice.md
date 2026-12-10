@@ -5,7 +5,7 @@ signature: slice(start, stop, step=None)
 related: [range(), list, str()]
 status: draft
 ---
-When you write `items[1:5:2]`, Python builds a `slice(1, 5, 2)` behind the scenes. Calling `slice()` yourself lets you give a slice a name and reuse it.
+When you write `items[1:5:2]`, Python builds a `slice(1, 5, 2)` for you. Calling `slice()` yourself lets you name a slice and reuse it.
 
 ```python
 letters = "abcdefgh"
@@ -26,7 +26,7 @@ True
 
 ## Naming fixed-width fields
 
-Slices make code that picks apart fixed-format text much easier to read.
+Named slices make code that splits up fixed-format text much easier to read.
 
 ```python
 record = "20261208ANA   031"

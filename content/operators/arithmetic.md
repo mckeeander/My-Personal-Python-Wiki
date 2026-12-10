@@ -63,7 +63,7 @@ True
 4
 ```
 
-Checking even or odd, wrapping around a clock, and getting the last digit:
+The three lines above check for an even number, wrap around a 12-hour clock, and get the last digit.
 
 ## On other types
 

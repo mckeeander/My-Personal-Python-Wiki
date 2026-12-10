@@ -19,11 +19,11 @@ print(list(map(len, ["ox", "bear"])))
 [2, 4]
 ```
 
-Notice there are no `()` after `str.upper` or `int`: you pass the function itself, and `map` calls it.
+There are no `()` after `str.upper` or `int`. You pass the function itself, and `map` calls it.
 
 ## Several iterables at once
 
-With more iterables, the function gets one item from each, like [[zip()]].
+With more than one iterable, the function gets one item from each, like [[zip()]].
 
 ```python
 print(list(map(pow, [2, 3, 4], [2, 2, 2])))
@@ -49,4 +49,4 @@ print(nums, sum(nums))
 
 ## `map()` or a comprehension?
 
-`[f(x) for x in items]` does the same thing. `map` is neat with an existing function (`map(int, ...)`); a comprehension is clearer when you'd need a `lambda`.
+`[f(x) for x in items]` does the same thing. Use `map` with a function you already have (`map(int, ...)`). Use a comprehension when you'd need a `lambda`.

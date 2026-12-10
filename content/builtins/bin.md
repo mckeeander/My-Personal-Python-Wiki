@@ -5,7 +5,7 @@ signature: bin(x)
 related: [hex(), oct(), int(), format()]
 status: draft
 ---
-`bin()` writes an integer in base 2 (just 0s and 1s) as a string, with a `0b` prefix so you can tell it's binary.
+`bin()` writes an integer in base 2 (only 0s and 1s) as a string. The `0b` prefix shows it's binary.
 
 ```python
 print(bin(5))
@@ -37,4 +37,4 @@ print(f"{5:08b}")
 00000101
 ```
 
-`08b` means "binary, padded with zeros to 8 digits", handy for showing bytes.
+`08b` means "binary, padded with zeros to 8 digits". It's useful for showing bytes.

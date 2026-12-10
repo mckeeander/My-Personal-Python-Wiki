@@ -38,7 +38,7 @@ print(sum(n for n in range(10) if n % 2 == 0))
 
 ## Averages
 
-There's no built-in average; divide by the count, or use the `statistics` module.
+There's no built-in average. Divide by the count, or use the `statistics` module.
 
 ```python
 scores = [72, 88, 95]
@@ -51,7 +51,7 @@ print(sum(scores) / len(scores))
 
 ## More accurate float sums (3.12+)
 
-Since Python 3.12, `sum()` uses a more careful method for floats, so tiny rounding errors don't pile up.
+Since Python 3.12, `sum()` adds floats more carefully, so small rounding errors don't build up.
 
 ```python
 print(sum([0.1] * 10))

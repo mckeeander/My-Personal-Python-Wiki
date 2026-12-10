@@ -5,7 +5,7 @@ signature: dict(iterable=(), **kwargs)
 related: [list(), zip(), set(), KeyError]
 status: draft
 ---
-`dict()` builds a dictionary: a collection that maps keys to values. Most of the time you'd write `{}` directly, but `dict()` is handy when the pairs come from somewhere else.
+`dict()` builds a dictionary: a collection that maps keys to values. Most of the time you'd write `{}` directly. `dict()` is useful when the pairs come from somewhere else.
 
 ```python
 print(dict(name="Ana", age=31))
@@ -40,7 +40,7 @@ print(original, copy)
 
 ## Combining
 
-Extra keyword arguments add to (or override) what came first.
+Extra keyword arguments add to (or replace) what came first.
 
 ```python
 defaults = {"color": "green", "size": 10}

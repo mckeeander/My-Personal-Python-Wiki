@@ -5,7 +5,7 @@ signature: enumerate(iterable, start=0)
 related: [for, zip(), range()]
 status: draft
 ---
-`enumerate()` pairs each item with a counter. It's the Pythonic replacement for `for i in range(len(items))`.
+`enumerate()` pairs each item with a counter. Use it instead of `for i in range(len(items))`.
 
 ```python
 for i, fruit in enumerate(["apple", "fig", "kiwi"]):
@@ -22,7 +22,7 @@ The `i, fruit` part unpacks each `(index, item)` pair into two names.
 
 ## Starting from 1
 
-For human-friendly numbering, pass `start`.
+To start counting from 1, pass `start`:
 
 ```python
 for n, task in enumerate(["wake up", "coffee"], start=1):
@@ -36,7 +36,7 @@ for n, task in enumerate(["wake up", "coffee"], start=1):
 
 ## What it really gives you
 
-`enumerate()` is lazy: it returns an iterator of tuples, produced one at a time.
+`enumerate()` is lazy: it returns an iterator that makes the tuples one at a time.
 
 ```python
 print(list(enumerate("ab")))
@@ -48,4 +48,4 @@ print(list(enumerate("ab")))
 
 ## Why not `range(len(...))`?
 
-Both work, but `enumerate` reads better, works on things that have no length (like files or generators), and avoids indexing mistakes.
+Both work, but `enumerate` is easier to read, works on things that have no length (like files or generators), and avoids indexing mistakes.

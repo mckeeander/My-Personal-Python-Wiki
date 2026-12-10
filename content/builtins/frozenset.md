@@ -22,7 +22,7 @@ frozenset({1, 2, 3})
 
 ## Why would you want that?
 
-Because it's immutable, a frozenset is hashable, so it can be a dict key or live inside another set. A normal set can't.
+Since it's immutable, a frozenset is hashable. That means it can be a dict key or go inside another set. A normal set can't.
 
 ```python
 pairs = {frozenset({"Ana", "Ben"}): "teammates"}

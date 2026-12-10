@@ -5,7 +5,7 @@ signature: str(object='')
 related: [repr(), format(), bytes(), print()]
 status: draft
 ---
-`str()` gives you the human-friendly text version of a value. It's what [[print()]] uses for every argument.
+`str()` gives you the readable text version of a value. [[print()]] uses it for every argument.
 
 ```python
 print(str(42) + "!")
@@ -19,11 +19,11 @@ print(str([1, "a"]))
 [1, 'a']
 ```
 
-Notice the list's string still shows `'a'` with quotes: containers use [[repr()]] for their items.
+The list's string still shows `'a'` with quotes, because containers use [[repr()]] for their items.
 
 ## Why you need it
 
-Python won't silently mix text and numbers, so you convert explicitly (or use an f-string, which converts for you).
+Python won't mix text and numbers for you, so you convert them yourself (or use an f-string, which converts for you).
 
 ```python
 age = 31

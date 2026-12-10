@@ -23,7 +23,7 @@ A negative `ndigits` rounds to tens, hundreds and so on.
 
 ## Gotcha: halves round to even
 
-When a number is exactly halfway, Python rounds to the nearest **even** number. This is "banker's rounding"; it avoids always nudging totals upwards.
+When a number is exactly halfway, Python rounds to the nearest **even** number. This is called "banker's rounding". It stops totals from always drifting upwards.
 
 ```python
 print(round(0.5), round(1.5), round(2.5), round(3.5))
@@ -47,7 +47,7 @@ print(round(2.675, 2))
 
 ## Rounding for display
 
-If you only want to *show* fewer decimals, format the number instead of rounding it.
+When you only want to *show* fewer decimals, format the number instead of rounding it.
 
 ```python
 price = 4.5
@@ -58,4 +58,4 @@ print(f"${price:.2f}")
 $4.50
 ```
 
-`round(4.5, 2)` would give `4.5`, not `4.50`: numbers don't keep trailing zeros, only formatted text does.
+`round(4.5, 2)` gives `4.5`, not `4.50`. Numbers don't keep trailing zeros. Only formatted text does.

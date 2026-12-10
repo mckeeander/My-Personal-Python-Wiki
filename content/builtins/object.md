@@ -5,7 +5,7 @@ signature: object()
 related: [type(), issubclass(), super(), dir()]
 status: draft
 ---
-`object` sits at the top of every class family tree. When you write `class Dog:`, Python quietly makes it `class Dog(object):`. Everything `object` provides (like default `__repr__`, `__eq__` and `__hash__`) is inherited by every class.
+`object` is at the top of every class family tree. When you write `class Dog:`, Python makes it `class Dog(object):` for you. Every class inherits what `object` provides, like the default `__repr__`, `__eq__` and `__hash__`.
 
 ```python
 class Dog:
@@ -26,7 +26,7 @@ True True
 
 ## A unique marker
 
-A bare `object()` has no data and no attributes, and it's equal only to itself. That makes it perfect as a *sentinel*: a "nothing was passed" marker that can't be confused with `None` or any real value.
+A bare `object()` has no data and no attributes, and it's only equal to itself. That makes it a good *sentinel*: a "nothing was passed" marker that can't be confused with `None` or any real value.
 
 ```python
 MISSING = object()
@@ -47,4 +47,4 @@ None
 None
 ```
 
-You can't add attributes to a bare `object()`: it has no `__dict__`.
+You can't add attributes to a bare `object()`, because it has no `__dict__`.

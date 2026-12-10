@@ -5,7 +5,7 @@ signature: next(iterator, default)
 related: [iter(), anext(), for, StopIteration]
 status: draft
 ---
-`next()` asks an iterator for its next item. When there are none left it raises `StopIteration`, unless you give a default.
+`next()` asks an iterator for its next item. When there are none left, it raises `StopIteration`, unless you give a default.
 
 ```python
 it = iter([10, 20])
@@ -26,7 +26,7 @@ StopIteration
 
 ## Finding the first match
 
-`next()` with a generator expression grabs the first item that passes a test, and stops searching there.
+`next()` with a generator expression gets the first item that passes a test, and stops searching there.
 
 ```python
 nums = [3, 8, 5, 12, 7]
@@ -42,7 +42,7 @@ None
 
 ## Gotcha: lists aren't iterators
 
-`next()` needs an iterator. Wrap a list in [[iter()]] first.
+`next()` needs an iterator. For a list, wrap it in [[iter()]] first.
 
 ```python
 next([1, 2])

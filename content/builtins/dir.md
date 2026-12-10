@@ -5,7 +5,7 @@ signature: dir(object)
 related: [vars(), help(), getattr(), globals()]
 status: draft
 ---
-`dir()` answers "what can I do with this?". Give it an object and it returns a sorted list of attribute and method names. It's one of the best tools for exploring something unfamiliar.
+`dir()` shows what you can do with an object. Give it an object and it returns a sorted list of attribute and method names. It's one of the best tools for exploring something you don't know.
 
 ```python
 methods = [name for name in dir("") if name.startswith("is")]
@@ -16,7 +16,7 @@ print(methods)
 ['isalnum', 'isalpha', 'isascii', 'isdecimal', 'isdigit', 'isidentifier', 'islower', 'isnumeric', 'isprintable', 'isspace', 'istitle', 'isupper']
 ```
 
-The full list for a string also includes many names with double underscores like `__len__`. Those are *dunder* methods that power Python's syntax; filtering them out is common.
+The full list for a string also includes many names with double underscores, like `__len__`. These are *dunder* methods that make Python's syntax work. People often filter them out.
 
 ```python
 public = [n for n in dir([]) if not n.startswith("_")]
@@ -44,4 +44,4 @@ print(f())
 ['a', 'b']
 ```
 
-Pair it with [[help()]]: `dir()` tells you a method exists, `help()` tells you what it does.
+Use it with [[help()]]: `dir()` tells you a method exists, and `help()` tells you what it does.

@@ -23,7 +23,7 @@ At the top level of a module, `locals()` is the same as [[globals()]].
 
 ## Gotcha: inside a function it's a snapshot
 
-Changing the dict doesn't change the actual variables. (Since Python 3.13 this is guaranteed: each call returns a fresh snapshot.)
+Changing the dict doesn't change the actual variables. Since Python 3.13 this is guaranteed: each call returns a fresh snapshot.
 
 ```python
 def f():
@@ -38,4 +38,4 @@ print(f())
 1
 ```
 
-To change a variable, just assign to it. `locals()` is mostly for debugging and for tricks like `"{name} is {size}".format(**locals())`, which f-strings have largely replaced.
+To change a variable, assign to it. `locals()` is mostly for debugging and for tricks like `"{name} is {size}".format(**locals())`, which f-strings have mostly replaced.

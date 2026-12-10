@@ -19,4 +19,4 @@ print(ascii(["naïve", 1]))
 ['na\xefve', 1]
 ```
 
-When it's useful: logging or debugging text where you need to *see* exactly which characters are there, or writing to something that only accepts ASCII. Day to day, you'll use [[repr()]] far more often.
+Use it when logging or debugging text where you need to *see* exactly which characters are there, or when writing to something that only accepts ASCII. Most of the time you'll use [[repr()]] instead.

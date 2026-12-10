@@ -21,11 +21,11 @@ print(pow(2, -1))
 0.5
 ```
 
-A power of 0.5 is a square root; a negative power gives a fraction (and so a `float`).
+A power of 0.5 is a square root. A negative power gives a fraction, so the result is a `float`.
 
 ## The three-argument form
 
-`pow(base, exp, mod)` computes `(base ** exp) % mod` much faster than doing it in two steps, because it never builds the giant number in the middle. Cryptography relies on this.
+`pow(base, exp, mod)` works out `(base ** exp) % mod` much faster than doing it in two steps, because it never builds the huge number in the middle. Cryptography relies on this.
 
 ```python
 print(pow(7, 2_000_003, 13))

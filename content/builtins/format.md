@@ -5,7 +5,7 @@ signature: format(value, format_spec='')
 related: [str(), repr(), round(), bin(), hex()]
 status: draft
 ---
-`format()` turns a value into text following a small *format spec* language. It's the same language used after the colon in f-strings: `format(x, ".2f")` gives the same result as `f"{x:.2f}"`.
+`format()` turns a value into text using a short *format spec*. It's the same format used after the colon in f-strings: `format(x, ".2f")` gives the same result as `f"{x:.2f}"`.
 
 ```python
 print(format(3.14159, ".2f"))
@@ -23,7 +23,7 @@ ff
 
 ## Width and alignment
 
-A number sets the width; `<`, `>` and `^` align left, right and centre. A character before the arrow fills the space.
+A number sets the width. `<`, `>` and `^` align left, right and centre. A character before the arrow fills the space.
 
 ```python
 print("[" + format("hi", "<6") + "]")
@@ -49,4 +49,4 @@ print("[" + format(42, "05") + "]")
 | `>10` | right-align in 10 spaces | `    1234.5` |
 | `.0f` | no decimals (rounds) | `1234` |
 
-In practice you'll write f-strings far more than calling `format()` directly, but it's the same mini-language.
+You'll write f-strings much more often than calling `format()`, but the specs are the same.

@@ -1,11 +1,11 @@
 ---
 title: staticmethod()
-summary: Makes a method that gets neither self nor cls; a plain function living inside a class.
+summary: Makes a method that gets neither self nor cls: a plain function inside a class.
 signature: @staticmethod
 related: [classmethod(), property()]
 status: draft
 ---
-A `@staticmethod` is an ordinary function that happens to be defined inside a class. It gets no automatic first argument, so it can't see the instance or the class. You call it through the class (or an instance).
+A `@staticmethod` is an ordinary function that's defined inside a class. It gets no automatic first argument, so it can't see the instance or the class. You call it through the class (or an instance).
 
 ```python
 class Temperature:
@@ -32,4 +32,4 @@ print(Temperature().c_to_f(0))
 
 ## Should it be a static method at all?
 
-Often a plain function at the top of the module is simpler. Static methods make sense when the function is closely tied to the class and you want it found there, or so subclasses can override it.
+Often a plain function at the top of the module is simpler. Use a static method when the function is closely tied to the class and you want people to find it there, or so subclasses can override it.

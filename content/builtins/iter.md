@@ -5,7 +5,7 @@ signature: iter(object, sentinel)
 related: [next(), for, aiter(), reversed()]
 status: draft
 ---
-`iter()` turns an iterable (something you *can* loop over) into an iterator (the thing that actually hands out items and remembers its place). Every `for` loop calls `iter()` behind the scenes.
+`iter()` turns an iterable (something you *can* loop over) into an iterator (the thing that hands out items and remembers its place). Every `for` loop calls `iter()` for you.
 
 ```python
 it = iter(["a", "b", "c"])
@@ -61,4 +61,4 @@ for n in iter(lambda: data.pop(0), 0):
 7
 ```
 
-It stopped at `0` and never reached `9`. This is handy for reading chunks until an empty one.
+It stopped at `0` and never reached `9`. This is useful for reading chunks until you get an empty one.

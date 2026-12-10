@@ -23,7 +23,7 @@ print(int("0o17", 8), int("17", 8))
 
 ## Where you'll see octal
 
-Mostly in Unix file permissions, where each digit is a set of read/write/execute flags.
+It's mostly used for Unix file permissions, where each digit is a set of read/write/execute flags.
 
 ```python
 mode = 0o755
@@ -36,4 +36,4 @@ print(format(mode, "o"))
 755
 ```
 
-`0o755` written in code is just the integer 493.
+`0o755` written in code is the integer 493.

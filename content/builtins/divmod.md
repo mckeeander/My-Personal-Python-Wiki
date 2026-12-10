@@ -20,7 +20,7 @@ print(f"17 = 5 * {q} + {r}")
 
 ## Converting units
 
-It's perfect for "how many hours and minutes is this?".
+It's useful for questions like "how many hours and minutes is this?":
 
 ```python
 seconds = 7384
@@ -35,7 +35,7 @@ print(f"{hours}h {minutes}m {secs}s")
 
 ## Gotcha: negative numbers round down
 
-`//` always rounds towards negative infinity, not towards zero, so the remainder takes the sign of the divisor.
+`//` always rounds towards negative infinity, not towards zero. So the remainder takes the sign of the divisor.
 
 ```python
 print(divmod(-7, 2))

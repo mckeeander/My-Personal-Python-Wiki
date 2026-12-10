@@ -24,7 +24,7 @@ True True
 False
 ```
 
-`greet` is the function itself (callable); `greet()` is what it returned, the string `"hi"` (not callable).
+`greet` is the function itself, so it's callable. `greet()` is what it returned, the string `"hi"`, which isn't callable.
 
 ## Objects you can call
 

@@ -22,7 +22,7 @@ print(list(filter(lambda w: len(w) > 3, ["ox", "bear", "cat", "horse"])))
 
 ## `filter(None, ...)` removes falsy items
 
-Passing `None` as the function keeps only truthy items. It's a quick way to drop empty strings, zeros and `None`s.
+When you pass `None` as the function, it keeps only truthy items. This is a quick way to drop empty strings, zeros and `None`s.
 
 ```python
 print(list(filter(None, ["a", "", "b", None, 0, "c"])))
@@ -34,7 +34,7 @@ print(list(filter(None, ["a", "", "b", None, 0, "c"])))
 
 ## `filter()` or a comprehension?
 
-A list comprehension does the same job and many Python programmers find it clearer:
+A list comprehension does the same job, and many people find it clearer:
 
 ```python
 nums = range(10)
@@ -45,4 +45,4 @@ print([n for n in nums if n % 2 == 0])
 [0, 2, 4, 6, 8]
 ```
 
-`filter` reads well when you already have a named function; comprehensions win when you'd need a `lambda`.
+Use `filter` when you already have a named function. Use a comprehension when you'd need a `lambda`.

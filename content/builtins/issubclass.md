@@ -5,7 +5,7 @@ signature: issubclass(class, classinfo)
 related: [isinstance(), type(), super(), object()]
 status: draft
 ---
-[[isinstance()]] asks about an object; `issubclass()` asks about a **class**: does it inherit from this other class?
+[[isinstance()]] asks about an object. `issubclass()` asks about a **class**: does it inherit from this other class?
 
 ```python
 class Animal: pass
@@ -27,7 +27,7 @@ A class counts as a subclass of itself.
 
 ## Built-in family trees
 
-Every class inherits from `object`, and the exception classes form a big tree.
+Every class inherits from `object`, and the exception classes form a big tree:
 
 ```python
 print(issubclass(bool, int))

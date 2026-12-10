@@ -5,7 +5,7 @@ signature: hex(x)
 related: [bin(), oct(), int(), format()]
 status: draft
 ---
-Hexadecimal uses sixteen digits, 0-9 then a-f. `hex()` writes an integer that way with a `0x` prefix. Hex shows up in colours (`#4ade80`), memory addresses and byte values, because two hex digits are exactly one byte.
+Hexadecimal uses sixteen digits: 0-9, then a-f. `hex()` writes an integer that way with a `0x` prefix. Hex is used for colours (`#4ade80`), memory addresses and byte values, because two hex digits are exactly one byte.
 
 ```python
 print(hex(255))

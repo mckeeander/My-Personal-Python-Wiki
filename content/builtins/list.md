@@ -5,7 +5,7 @@ signature: list(iterable=())
 related: [list, tuple(), sorted(), range()]
 status: draft
 ---
-`list()` collects the items of any iterable into a new [[list]]. It's how you "unpack" lazy things like `range`, `zip` or `map` to see what's inside.
+`list()` collects the items of any iterable into a new [[list]]. Use it to see what's inside lazy objects like `range`, `zip` or `map`.
 
 ```python
 print(list("abc"))
@@ -21,11 +21,11 @@ print(list())
 []
 ```
 
-A dict gives its **keys**. Use `list(d.values())` or `list(d.items())` for the rest.
+A dict gives its **keys**. For the values or pairs, use `list(d.values())` or `list(d.items())`.
 
 ## Making a copy
 
-`list(other)` makes a new list with the same items, so changes to one don't affect the other. (The items themselves are shared: this is a *shallow* copy.)
+`list(other)` makes a new list with the same items, so changing one doesn't affect the other. The items themselves are shared, so this is a *shallow* copy.
 
 ```python
 a = [1, 2]

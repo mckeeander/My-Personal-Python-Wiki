@@ -20,7 +20,7 @@ print(eval("[n ** 2 for n in range(4)]"))
 [0, 1, 4, 9]
 ```
 
-It can't run statements like `x = 5` or `import os`. That's [[exec()]]'s job.
+It can't run statements like `x = 5` or `import os`. Use [[exec()]] for those.
 
 ```python
 eval("x = 5")

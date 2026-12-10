@@ -5,7 +5,7 @@ signature: sorted(iterable, /, *, key=None, reverse=False)
 related: [list, reversed(), min(), max()]
 status: draft
 ---
-`sorted()` takes any iterable and returns a **new list** in order. The original is left alone.
+`sorted()` takes any iterable and returns a **new list** in order. The original doesn't change.
 
 ```python
 nums = [3, 1, 2]
@@ -39,7 +39,7 @@ print(sorted(words, key=len))
 ['Fig', 'apple', 'banana']
 ```
 
-Plain sorting puts capitals first (they have smaller character codes); `key=str.lower` ignores case.
+Plain sorting puts capitals first, because they have smaller character codes. `key=str.lower` ignores case.
 
 ## Sorting records
 
@@ -54,11 +54,11 @@ print(sorted(people, key=lambda p: (-p[1], p[0])))
 [('Ana', 31), ('Cal', 31), ('Ben', 27)]
 ```
 
-Sorting is *stable*: items that tie keep their original order. A tuple key sorts by the first part, then the second; `-p[1]` sorts ages from oldest down.
+Sorting is *stable*: items that tie keep their original order. A tuple key sorts by the first part, then the second. `-p[1]` sorts ages from oldest to youngest.
 
 ## `sorted()` vs `.sort()`
 
-`list.sort()` sorts a list in place and returns `None`; `sorted()` works on any iterable and returns a new list.
+`list.sort()` sorts a list in place and returns `None`. `sorted()` works on any iterable and returns a new list.
 
 ## Gotcha: mixed types
 

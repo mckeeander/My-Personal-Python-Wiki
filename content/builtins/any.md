@@ -19,7 +19,7 @@ False
 False
 ```
 
-`any([])` is `False`: an empty list has no truthy item.
+`any([])` is `False`, because an empty list has no truthy item.
 
 ## Asking "is there at least one?"
 
@@ -36,7 +36,7 @@ False
 
 ## Why it stops early matters
 
-Because it stops at the first match, `any()` on a generator only does as much work as it needs.
+It stops at the first match, so `any()` on a generator only does as much work as it needs to.
 
 ```python
 def check(n):
