@@ -1,12 +1,12 @@
 ---
 title: Assignment operators
-summary: = binds a name; += -= *= and friends update in place; := assigns inside an expression.
+summary: = binds a name. += -= *= and the others update a value. := assigns inside an expression.
 aliases: [assignment, "=", "+=", "-=", augmented assignment, ":=", walrus, walrus operator]
 related: [variable, unpacking, mutable, Arithmetic operators]
 order: 4
 status: draft
 ---
-`=` makes a name refer to a value. It's a statement, not an operator that produces a value, and it never copies.
+`=` makes a name refer to a value. It's a statement, so it doesn't produce a value. It never copies.
 
 ```python
 x = 5
@@ -38,7 +38,7 @@ print(score)
 
 ## Gotcha: `+=` changes lists in place
 
-For mutable objects, `+=` modifies the object itself (it calls `__iadd__`), while `x = x + y` builds a new one. That matters when two names share the object.
+For mutable objects, `+=` changes the object itself (it calls `__iadd__`). `x = x + y` builds a new object. This matters when two names share the same object.
 
 ```python
 a = [1]
@@ -69,11 +69,11 @@ print(b)
 ['x']
 ```
 
-Both names point at the same list. Write `a, b = [], []` for two separate ones.
+Both names refer to the same list. To get two separate lists, write `a, b = [], []`.
 
 ## The walrus operator `:=`
 
-`:=` (3.8+) assigns **and** returns the value, so you can use it inside an expression, like a `while` condition or a comprehension.
+`:=` (3.8+) assigns the value **and** returns it, so you can use it inside an expression, like a `while` condition or a comprehension.
 
 ```python
 data = [5, 3, 0, 8]
@@ -90,4 +90,4 @@ got 3
 [18, 24]
 ```
 
-It's called the walrus because `:=` looks like one on its side. Use it when it removes repetition, not everywhere.
+It's called the walrus because `:=` looks like one on its side. Use it when it removes repetition. Don't use it everywhere.

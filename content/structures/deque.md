@@ -1,12 +1,12 @@
 ---
 title: deque
-summary: A double-ended queue from collections: fast adds and removes at both ends.
+summary: A double-ended queue from collections: fast adding and removing at both ends.
 signature: collections.deque(iterable=(), maxlen=None)
 related: [list, Counter, defaultdict]
 order: 07
 status: draft
 ---
-A `deque` (say "deck") is like a list optimised for both ends. Adding or removing at the **front** of a list is slow, because every other item has to shift; a deque does it instantly.
+A `deque` (said "deck") is like a list that's fast at both ends. Adding or removing at the **front** of a list is slow, because every other item has to shift. A deque does it instantly.
 
 ```python
 from collections import deque
@@ -45,7 +45,7 @@ serving Cal
 
 ## Keeping only the last N items
 
-With `maxlen`, old items fall off the other end automatically.
+With `maxlen` set, old items drop off the other end.
 
 ```python
 from collections import deque
@@ -73,7 +73,7 @@ print(d)
 deque([4, 1, 2, 3])
 ```
 
-Indexing the middle of a deque is slower than a list, so use a list when you mostly access items by position.
+Indexing the middle of a deque is slower than a list. When you mostly get items by position, use a list.
 
 ## All methods
 

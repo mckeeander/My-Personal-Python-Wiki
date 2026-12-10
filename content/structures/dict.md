@@ -1,12 +1,12 @@
 ---
 title: dict
-summary: A mapping from unique keys to values, written {key: value}; Python's most-used data structure.
+summary: A mapping from unique keys to values, written {key: value}. Python's most-used data structure.
 aliases: [dictionary, dictionaries, dicts]
 related: [dict(), KeyError, set, defaultdict, Counter]
 order: 03
 status: draft
 ---
-A dict stores *pairs*: each unique key points to a value. Looking up a value by its key is near-instant, however big the dict gets.
+A dict stores *pairs*: each unique key points to a value. Looking up a value by its key is almost instant, however big the dict gets.
 
 ```python
 ages = {"Ana": 31, "Ben": 27}
@@ -25,7 +25,7 @@ Assigning to an existing key replaces its value. Dicts remember insertion order 
 
 ## Looping
 
-Looping over a dict gives its keys. Use `.items()` for pairs, `.values()` for values.
+Looping over a dict gives its keys. Use `.items()` for pairs and `.values()` for values.
 
 ```python
 prices = {"apple": 0.5, "fig": 1.25}
@@ -63,7 +63,7 @@ Dicts have 11 methods.
 
 ### dict.get()
 
-`get(key, default=None)` returns the value for `key`, or `default` if it's missing. Never raises `KeyError`.
+`get(key, default=None)` returns the value for `key`, or `default` if it's missing. It never raises `KeyError`.
 
 ```python
 ages = {"Ana": 31}
@@ -76,7 +76,7 @@ print(ages.get("Ana"), ages.get("Cal"), ages.get("Cal", 0))
 
 ### dict.keys()
 
-Returns a *view* of the keys. Views are live: they update when the dict changes, and support set operations.
+Returns a *view* of the keys. Views are live: they update when the dict changes. They also support set operations.
 
 ```python
 d = {"a": 1, "b": 2}
@@ -106,7 +106,7 @@ print(sum(prices.values()), max(prices.values()))
 
 ### dict.items()
 
-Returns a live view of `(key, value)` pairs, the usual way to loop over both.
+Returns a live view of `(key, value)` pairs. This is the usual way to loop over both.
 
 ```python
 for name, age in {"Ana": 31, "Ben": 27}.items():
@@ -137,7 +137,7 @@ none left
 
 ### dict.popitem()
 
-Removes and returns the **last** inserted pair. Handy for processing a dict until it's empty.
+Removes and returns the **last** pair added. Useful for working through a dict until it's empty.
 
 ```python
 tasks = {"wash": 1, "dry": 2, "fold": 3}
@@ -152,7 +152,7 @@ print(tasks)
 
 ### dict.setdefault()
 
-`setdefault(key, default=None)` returns the value for `key`; if it's missing, it inserts `default` first.
+`setdefault(key, default=None)` returns the value for `key`. If the key is missing, it inserts `default` first.
 
 ```python
 groups = {}
@@ -165,11 +165,11 @@ print(groups)
 {'a': ['apple', 'avocado'], 'b': ['banana']}
 ```
 
-[[defaultdict]] does the same job more cleanly when you'd do this for every key.
+When you'd do this for every key, [[defaultdict]] does the same job more cleanly.
 
 ### dict.update()
 
-Adds pairs from another dict (or pairs, or keyword arguments), overwriting existing keys. Changes the dict in place; `|=` does the same.
+Adds pairs from another dict (or from pairs, or keyword arguments), overwriting keys that already exist. It changes the dict in place. `|=` does the same.
 
 ```python
 settings = {"theme": "dark", "size": 12}
@@ -195,7 +195,7 @@ print(list(dict.fromkeys("banana")))
 ['b', 'a', 'n']
 ```
 
-The second line is a neat order-keeping way to remove duplicates. Beware: with a mutable value like `[]`, every key shares the **same** list.
+The second line removes duplicates and keeps the order. Be careful: with a mutable value like `[]`, every key shares the **same** list.
 
 ### dict.copy()
 
@@ -241,11 +241,11 @@ print({n: n * n for n in range(4)})
 {0: 0, 1: 1, 2: 4, 3: 9}
 ```
 
-`|` (3.9+) merges; the right side wins on clashes.
+`|` (3.9+) merges two dicts. When both have the same key, the right side wins.
 
 ## Gotcha: keys must be hashable
 
-Strings, numbers and tuples work as keys; lists don't.
+Strings, numbers and tuples work as keys. Lists don't.
 
 ```python
 {[1, 2]: "x"}

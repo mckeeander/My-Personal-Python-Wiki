@@ -1,12 +1,12 @@
 ---
 title: defaultdict
-summary: A dict from collections that creates a default value for missing keys automatically.
+summary: A dict from collections that creates a default value for a missing key.
 signature: collections.defaultdict(default_factory)
 related: [dict, Counter, KeyError]
 order: 09
 status: draft
 ---
-A normal dict raises [[KeyError]] for a missing key. A `defaultdict` instead calls a *factory* function to create a starting value, stores it, and carries on.
+A normal dict raises [[KeyError]] for a missing key. A `defaultdict` calls a *factory* function instead, stores the value it returns, and carries on.
 
 ```python
 from collections import defaultdict
@@ -47,7 +47,7 @@ print(dict(scores))
 
 ## Gotcha: just looking creates the key
 
-Reading a missing key adds it. Use `in` to check without creating.
+Reading a missing key adds it. To check without creating it, use `in`.
 
 ```python
 from collections import defaultdict

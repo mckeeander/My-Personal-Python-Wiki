@@ -1,12 +1,12 @@
 ---
 title: tuple
-summary: An ordered, unchangeable sequence, written with commas (and usually parentheses).
+summary: An ordered sequence that can't change, written with commas (and usually parentheses).
 aliases: [tuples]
 related: [list, tuple(), namedtuple, hashable]
 order: 02
 status: draft
 ---
-A tuple is like a list that can't change after it's made. Use it for a fixed group of values that belong together: a point `(x, y)`, an RGB colour, a database row.
+A tuple is like a list that can't change after it's made. Use it for a fixed group of values that belong together: a point `(x, y)`, an RGB colour, or a database row.
 
 ```python
 point = (3, 4)
@@ -20,11 +20,11 @@ print(len(rgb), 222 in rgb)
 3 True
 ```
 
-It's the **commas** that make a tuple; parentheses just group. A one-item tuple needs a trailing comma: `(5,)`.
+The **commas** make a tuple. The parentheses only group. A one-item tuple needs a trailing comma: `(5,)`.
 
 ## Unpacking
 
-Tuples shine at unpacking: assigning each item to its own name in one line.
+Tuples are good for unpacking: assigning each item to its own name in one line.
 
 ```python
 name, age = ("Ana", 31)
@@ -44,11 +44,11 @@ Ana 31
 1 [2, 3, 4]
 ```
 
-`a, b = b, a` swaps two variables without a temporary.
+`a, b = b, a` swaps two variables without a temporary one.
 
 ## Methods
 
-Because tuples can't change, they only have two methods.
+Tuples can't change, so they only have two methods.
 
 ### tuple.count()
 
@@ -64,7 +64,7 @@ print(("a", "b", "a").count("a"))
 
 ### tuple.index()
 
-`index(x, start=0, end=len)` returns the position of the first `x`, or raises `ValueError`.
+`index(x, start=0, end=len)` returns the position of the first `x`. It raises `ValueError` if `x` is missing.
 
 ```python
 print(("a", "b", "a").index("b"))

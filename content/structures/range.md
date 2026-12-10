@@ -5,7 +5,7 @@ related: [range(), for, list, slice()]
 order: 06
 status: draft
 ---
-A `range` represents numbers from a start up to (not including) a stop, by a step. It doesn't store the numbers: it calculates them as needed, so even huge ranges are tiny in memory. See [[range()]] for how to create one.
+A `range` represents numbers from a start up to (but not including) a stop, by a step. It doesn't store the numbers. It works them out when needed, so even a huge range uses very little memory. See [[range()]] for how to make one.
 
 ```python
 r = range(0, 50, 10)
@@ -24,7 +24,7 @@ True False
 
 ## It's a real sequence
 
-Unlike most lazy objects (like `map` or a generator), a range supports `len`, indexing, slicing, `in`, `count` and `index`, and can be looped over again and again.
+Most lazy objects (like `map` or a generator) can only be looped over once. A range supports `len`, indexing, slicing, `in`, `count` and `index`, and you can loop over it as many times as you like.
 
 ```python
 r = range(10)
@@ -50,7 +50,7 @@ print(sys.getsizeof(range(10 ** 9)) < 100)
 True
 ```
 
-A billion-number range takes less than 100 bytes; a list of them would need gigabytes.
+A range of a billion numbers takes less than 100 bytes. A list of them would need gigabytes.
 
 ## Methods and attributes
 

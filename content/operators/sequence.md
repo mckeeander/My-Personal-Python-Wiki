@@ -6,7 +6,7 @@ related: [slicing, index, unpacking, list, str]
 order: 7
 status: draft
 ---
-Sequences (lists, tuples, strings, ranges, bytes) share a set of operators.
+Sequences (lists, tuples, strings, ranges and bytes) share these operators:
 
 | Operation | Example | Result |
 |---|---|---|
@@ -31,7 +31,7 @@ p o thon pto
 
 ## Indexing past the end
 
-Indexing raises `IndexError`, but slicing just trims.
+Indexing past the end raises `IndexError`. Slicing past the end just stops at the end.
 
 ```python
 items = [1, 2, 3]
@@ -48,7 +48,7 @@ IndexError: list index out of range
 
 ## Unpacking with `*` and `**`
 
-In a call or a literal, `*` spreads an iterable into separate items and `**` spreads a dict into keyword arguments or pairs.
+In a call or a literal, `*` spreads an iterable into separate items. `**` spreads a dict into keyword arguments or key-value pairs.
 
 ```python
 nums = [1, 2, 3]
@@ -66,7 +66,7 @@ print({**base, "y": 2})
 
 ## Gotcha: repeating lists of lists
 
-`*` repeats **references**, so a grid made with `[[0] * 3] * 3` has three copies of one row.
+`*` repeats **references**, so a grid made with `[[0] * 3] * 3` has three references to one row.
 
 ```python
 grid = [[0] * 3] * 3

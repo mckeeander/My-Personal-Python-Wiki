@@ -58,7 +58,7 @@ Counter({'fig': 6, 'apple': 4, 'kiwi': 1})
 
 ## Without Counter
 
-The same count by hand, to see what it saves you:
+Here's the same count done by hand, to show what Counter saves you:
 
 ```python
 counts = {}

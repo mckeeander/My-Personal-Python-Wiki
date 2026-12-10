@@ -6,7 +6,7 @@ related: [tuple, dataclass]
 order: 10
 status: draft
 ---
-`namedtuple` makes a new tuple type whose items can be reached by name as well as by position. Code like `point.x` reads much better than `point[0]`.
+`namedtuple` makes a new tuple type whose items you can get by name as well as by position. `point.x` is easier to read than `point[0]`.
 
 ```python
 from collections import namedtuple
@@ -25,7 +25,7 @@ Point(x=3, y=4)
 7
 ```
 
-It's still a real tuple: immutable, unpackable, hashable, and as light as a normal tuple.
+It's still a real tuple: immutable, unpackable, hashable, and as small as a normal tuple.
 
 ## Useful methods
 
@@ -45,7 +45,7 @@ Player(name='Ana', level=8)
 ('name', 'level')
 ```
 
-`_replace` returns a *new* tuple; the original can't change.
+`_replace` returns a *new* tuple. The original can't change.
 
 ## The typed version
 
@@ -65,4 +65,4 @@ print(Point(1.5))
 Point(x=1.5, y=0.0)
 ```
 
-If you need to change fields after creation, use a [[dataclass]] instead.
+When you need to change fields after creating the object, use a [[dataclass]] instead.

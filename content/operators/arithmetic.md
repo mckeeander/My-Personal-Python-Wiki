@@ -33,7 +33,7 @@ Mixing an int and a float gives a float.
 
 ## `//` and `%` go together
 
-`a // b` is how many whole times `b` fits; `a % b` is what's left. They always satisfy `(a // b) * b + (a % b) == a`, and both round **down**, even for negatives.
+`a // b` is how many whole times `b` fits into `a`. `a % b` is what's left over. Together they always give `(a // b) * b + (a % b) == a`. Both round **down**, even for negative numbers.
 
 ```python
 print(17 // 5, 17 % 5)
@@ -47,7 +47,7 @@ print(int(-17 / 5))
 -3
 ```
 
-`//` rounds towards negative infinity; `int()` cuts towards zero. [[divmod()]] gives both at once.
+`//` rounds towards negative infinity. `int()` cuts towards zero. [[divmod()]] gives both results at once.
 
 ## Uses of `%`
 
@@ -63,11 +63,11 @@ True
 4
 ```
 
-Even/odd checks, wrapping around a clock, and getting the last digit.
+Checking even or odd, wrapping around a clock, and getting the last digit:
 
 ## On other types
 
-Some operators also work on non-numbers.
+Some operators also work on things that aren't numbers:
 
 ```python
 print("ab" + "cd", "ha" * 3)
@@ -97,4 +97,4 @@ ZeroDivisionError: division by zero
 
 ## Under the hood
 
-Each operator calls a dunder method: `a + b` is `a.__add__(b)`, `a * b` is `a.__mul__(b)`, and so on, which is how your own classes can support them. `@` (matrix multiplication, `__matmul__`) exists too, but no built-in type uses it; NumPy does.
+Each operator calls a dunder method: `a + b` calls `a.__add__(b)`, `a * b` calls `a.__mul__(b)`, and so on. This is how your own classes can support operators. `@` (matrix multiplication, `__matmul__`) exists too. No built-in type uses it, but NumPy does.

@@ -1,6 +1,6 @@
 ---
 title: Logical operators
-summary: and, or and not combine conditions; and/or short-circuit and return one of their operands.
+summary: and, or and not combine conditions. and/or stop early and return one of their operands.
 aliases: [logical, boolean operators, short-circuit]
 related: [and, or, not, bool, Operator precedence]
 order: 3
@@ -49,7 +49,7 @@ Only `not` always returns `True`/`False`.
 
 ## Short-circuiting
 
-Python stops as soon as the answer is known, so the right side may never run. That makes guards safe.
+Python stops as soon as it knows the answer, so the right side might never run. This makes guards safe:
 
 ```python
 def loud(value):
@@ -69,6 +69,6 @@ True
 
 ## Precedence
 
-`not` binds tightest, then `and`, then `or`: `a or b and not c` means `a or (b and (not c))`. Add brackets when mixing them; it costs nothing and saves the reader from remembering.
+`not` is applied first, then `and`, then `or`. So `a or b and not c` means `a or (b and (not c))`. When you mix them, add brackets so the reader doesn't have to remember the order.
 
 For many conditions at once, see [[all()]] and [[any()]].

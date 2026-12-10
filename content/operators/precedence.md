@@ -6,7 +6,7 @@ related: [Arithmetic operators, Logical operators, Comparison operators]
 order: 8
 status: draft
 ---
-When an expression mixes operators, Python applies the higher ones first, just like in maths (multiplication before addition). Operators on the same row go left to right, except `**`, which goes right to left.
+When an expression has several operators, Python applies the higher ones first, like in maths (multiplication before addition). Operators on the same row go left to right, except `**`, which goes right to left.
 
 | Highest to lowest | Operators |
 |---|---|
@@ -56,4 +56,4 @@ True
 
 ## The practical rule
 
-You don't need to memorise this table. When in doubt, **add brackets**: they make the order obvious and cost nothing.
+You don't need to memorise this table. When you're not sure, **add brackets**. They make the order clear and cost nothing.

@@ -7,7 +7,7 @@ related: [tuple, len(), for, IndexError]
 order: 01
 status: draft
 ---
-A list holds items in order. You can add, remove and replace items after it's made, which makes it mutable. Items can be any type, mixed freely.
+A list holds items in order. You can add, remove and replace items after it's made, so it's mutable. Items can be any type, and you can mix types.
 
 ```python
 nums = [3, 1, 2]
@@ -64,7 +64,7 @@ Appending a list adds it as a single item. To add each item, use `extend()`.
 
 ### list.extend()
 
-Adds every item from an iterable to the end. Same as `items += other`.
+Adds every item from an iterable to the end. It's the same as `items += other`.
 
 ```python
 nums = [1, 2]
@@ -79,7 +79,7 @@ print(nums)
 
 ### list.insert()
 
-`insert(i, x)` puts `x` before position `i`. Inserting near the front is slow on long lists, since everything after has to shift; see [[deque]].
+`insert(i, x)` puts `x` before position `i`. On long lists, inserting near the front is slow because everything after it has to shift. See [[deque]].
 
 ```python
 letters = ["a", "c"]
@@ -114,7 +114,7 @@ Popping from an empty list raises `IndexError`.
 
 ### list.remove()
 
-`remove(x)` deletes the **first** item equal to `x`. Raises `ValueError` if there isn't one.
+`remove(x)` deletes the **first** item equal to `x`. It raises `ValueError` if there isn't one.
 
 ```python
 pets = ["cat", "dog", "cat"]
@@ -132,7 +132,7 @@ ValueError: list.remove(x): x not in list
 
 ### list.clear()
 
-Removes every item, leaving the same list object empty. Other names pointing at it see the change.
+Removes every item, leaving the same list object empty. Other names that refer to it see the change.
 
 ```python
 a = [1, 2, 3]
@@ -147,7 +147,7 @@ print(a, b)
 
 ### list.index()
 
-`index(x, start=0, end=len)` returns the position of the first `x`. Raises `ValueError` if it's missing, so check with `in` first if unsure.
+`index(x, start=0, end=len)` returns the position of the first `x`. It raises `ValueError` if `x` is missing, so check with `in` first if you're not sure.
 
 ```python
 colors = ["red", "green", "blue", "green"]
@@ -172,7 +172,7 @@ print([1, 2, 2, 3, 2].count(2))
 
 ### list.sort()
 
-`sort(key=None, reverse=False)` sorts the list in place and returns `None`. Takes the same `key` and `reverse` as [[sorted()]].
+`sort(key=None, reverse=False)` sorts the list in place and returns `None`. It takes the same `key` and `reverse` as [[sorted()]].
 
 ```python
 words = ["banana", "Fig", "apple"]
@@ -189,7 +189,7 @@ print(words)
 
 ### list.reverse()
 
-Reverses the list in place and returns `None`. Use `items[::-1]` or [[reversed()]] if you want a reversed copy.
+Reverses the list in place and returns `None`. For a reversed copy, use `items[::-1]` or [[reversed()]].
 
 ```python
 nums = [1, 2, 3]
@@ -203,7 +203,7 @@ print(nums)
 
 ### list.copy()
 
-Returns a shallow copy, the same as `items[:]` or `list(items)`.
+Returns a shallow copy. It's the same as `items[:]` or `list(items)`.
 
 ```python
 a = [1, [2, 3]]
@@ -217,11 +217,11 @@ print(a, b)
 [1, [2, 3, 99]] [1, [2, 3, 99], 4]
 ```
 
-The inner list is shared: that's what *shallow* means.
+The inner list is shared. That's what *shallow* means.
 
 ## Gotcha: methods that change the list return None
 
-`sort()`, `append()` and friends change the list itself and return `None`. Assigning their result is a very common bug. Use [[sorted()]] when you want a new sorted list.
+`sort()`, `append()` and the other changing methods change the list itself and return `None`. Assigning their result is a very common bug. When you want a new sorted list, use [[sorted()]].
 
 ```python
 nums = [3, 1, 2]
@@ -237,7 +237,7 @@ None
 
 ## Gotcha: two names, one list
 
-Assigning a list to another name doesn't copy it. Both names point at the same list.
+Assigning a list to another name doesn't copy it. Both names refer to the same list.
 
 ```python
 a = [1, 2]

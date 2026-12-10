@@ -5,7 +5,7 @@ related: [set, frozenset(), tuple, hashable]
 order: 05
 status: draft
 ---
-A `frozenset` is to [[set]] what [[tuple]] is to [[list]]: the same idea, but unchangeable. There's no literal syntax, so you make one with [[frozenset()]].
+A `frozenset` is to [[set]] what [[tuple]] is to [[list]]: the same idea, but it can't change. There's no literal syntax, so you make one with [[frozenset()]].
 
 ```python
 primary = frozenset({"red", "green", "blue"})
@@ -20,7 +20,7 @@ True
 frozenset
 ```
 
-Set operations still work; they return new frozensets.
+Set operations still work. They return new frozensets.
 
 ## When to use one
 
@@ -39,7 +39,7 @@ print(routes[frozenset({"B", "A"})])
 
 ## Methods
 
-A frozenset has the 8 set methods that don't change anything; each returns a new frozenset or a boolean. The ones that modify (`add`, `remove`, `update`...) don't exist.
+A frozenset has the 8 set methods that don't change anything. Each returns a new frozenset or a boolean. The methods that modify a set (`add`, `remove`, `update`...) don't exist.
 
 | Method | Same as | Details |
 |---|---|---|

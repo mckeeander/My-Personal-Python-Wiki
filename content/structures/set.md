@@ -6,7 +6,7 @@ related: [set(), frozenset, dict, hashable]
 order: 04
 status: draft
 ---
-A set holds each value at most once, in no particular order. It's built for two jobs: removing duplicates, and fast "is this in here?" checks.
+A set holds each value at most once, in no particular order. It's used for two jobs: removing duplicates, and quickly checking whether something is in it.
 
 ```python
 tags = {"python", "wiki", "python"}
@@ -23,7 +23,7 @@ True
 ['learning', 'python']
 ```
 
-Sets have no indexes (`tags[0]` fails), because they have no order.
+Sets have no order, so they have no indexes (`tags[0]` fails).
 
 ## Set operations
 
@@ -43,15 +43,15 @@ print({"fig"} <= mine)
 True
 ```
 
-`&` both, `|` either, `-` only the left, `^` only one, `<=` "is a subset of".
+`&` is in both, `|` is in either, `-` is only in the left, `^` is in only one, and `<=` means "is a subset of".
 
 ## Methods
 
-Sets have 17 methods. Every operator has a method twin; the methods also accept any iterable (not just sets) and several arguments at once. The examples use numbers because small integers print in a predictable order.
+Sets have 17 methods. Every operator has a matching method. The methods also accept any iterable (not just sets) and several arguments at once. The examples use numbers because small integers print in a predictable order.
 
 ### set.add()
 
-Adds one item (does nothing if it's already there).
+Adds one item. Does nothing if it's already there.
 
 ```python
 s = {1, 2}
@@ -66,7 +66,7 @@ print(s)
 
 ### set.update()
 
-Adds every item from one or more iterables. Same as `|=`.
+Adds every item from one or more iterables. It's the same as `|=`.
 
 ```python
 s = {1}
@@ -80,7 +80,7 @@ print(s)
 
 ### set.remove()
 
-Removes an item; raises `KeyError` if it's missing.
+Removes an item. Raises `KeyError` if it's missing.
 
 ```python
 s = {1, 2}
@@ -98,7 +98,7 @@ KeyError: 9
 
 ### set.discard()
 
-Removes an item if it's there; never raises.
+Removes an item if it's there. Never raises.
 
 ```python
 s = {1, 2}
@@ -113,7 +113,7 @@ print(s)
 
 ### set.pop()
 
-Removes and returns an **arbitrary** item (you can't choose which). Raises `KeyError` on an empty set.
+Removes and returns an **arbitrary** item (you can't choose which). It raises `KeyError` on an empty set.
 
 ```python
 s = {42}
@@ -281,7 +281,7 @@ True False
 
 ## Removing duplicates while keeping order
 
-A set loses the order. To dedupe a list and keep the first-seen order, use a dict's keys.
+A set doesn't keep order. To remove duplicates from a list and keep the order items first appeared in, use a dict's keys.
 
 ```python
 names = ["Ben", "Ana", "Ben", "Cal", "Ana"]
@@ -295,5 +295,5 @@ print(list(dict.fromkeys(names)))
 ## Gotchas
 
 - `{}` is an empty **dict**. An empty set is `set()`.
-- Items must be hashable: no lists or dicts inside a set.
-- `remove(x)` raises `KeyError` if `x` is missing; `discard(x)` doesn't.
+- Items must be hashable, so a set can't hold lists or dicts.
+- `remove(x)` raises `KeyError` if `x` is missing. `discard(x)` doesn't.

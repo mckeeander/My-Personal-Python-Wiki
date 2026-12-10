@@ -1,6 +1,6 @@
 ---
 title: Identity and membership operators
-summary: is / is not check for the same object; in / not in check whether a container holds a value.
+summary: is / is not check for the same object. in / not in check whether a container holds a value.
 aliases: [identity operators, membership operators, "is not", "not in"]
 related: [is, in, id(), Comparison operators]
 order: 6
@@ -44,6 +44,6 @@ True True False
 
 ## Your own classes
 
-`in` calls `__contains__`; if that's missing, Python falls back to looping with `__iter__`. `is` can't be customised: identity is always identity.
+`in` calls `__contains__`. If that's missing, Python loops over the object with `__iter__` instead. `is` can't be customised: identity is always identity.
 
 See [[is]] and [[in]] for more examples and gotchas.

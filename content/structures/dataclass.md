@@ -7,7 +7,7 @@ related: [class, namedtuple, dict]
 order: 11
 status: draft
 ---
-Writing a class just to hold a few values means typing a lot of boilerplate. `@dataclass` reads the type-annotated fields and writes `__init__`, `__repr__` and `__eq__` for you.
+A class that only holds a few values still needs a lot of boilerplate. `@dataclass` reads the fields you annotate with types and writes `__init__`, `__repr__` and `__eq__` for you.
 
 ```python
 from dataclasses import dataclass
@@ -35,7 +35,7 @@ True
 
 ## Mutable defaults need a factory
 
-A default like `tags: list = []` would be shared between every instance, so dataclasses refuse it. Use `field(default_factory=list)`.
+A default like `tags: list = []` would be shared by every instance, so dataclasses don't allow it. Use `field(default_factory=list)` instead.
 
 ```python
 from dataclasses import dataclass, field
@@ -56,7 +56,7 @@ print(a.songs, b.songs)
 
 ## Frozen and ordered
 
-`frozen=True` makes instances immutable (and hashable); `order=True` adds `<`, `>` and friends, comparing fields in order.
+`frozen=True` makes instances immutable (and hashable). `order=True` adds `<`, `>` and the other comparisons, comparing the fields in order.
 
 ```python
 from dataclasses import dataclass

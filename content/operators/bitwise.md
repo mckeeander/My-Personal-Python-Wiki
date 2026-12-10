@@ -1,12 +1,12 @@
 ---
 title: Bitwise operators
-summary: & | ^ ~ << >> work on the binary digits of integers; & | ^ also combine sets.
+summary: & | ^ ~ << >> work on the binary digits of integers. & | ^ also combine sets.
 aliases: [bitwise, "&", "|", "^", "~", "<<", ">>", bit shift]
 related: [int, bin(), set, Operator precedence]
 order: 5
 status: draft
 ---
-These operators treat integers as rows of binary digits (bits) and work on each bit.
+These operators treat an integer as a row of binary digits (bits) and work on each bit.
 
 | Operator | Name | Bit is 1 when |
 |---|---|---|
@@ -30,7 +30,7 @@ print(~5, 1 << 4, 100 >> 2)
 
 ## Flags
 
-A classic use: storing several yes/no options in one number.
+A common use is storing several yes/no options in one number:
 
 ```python
 READ, WRITE, EXEC = 4, 2, 1
@@ -45,7 +45,7 @@ True False
 7
 ```
 
-The `enum.Flag` class gives the same thing with names.
+`enum.Flag` does the same thing with names.
 
 ## The same symbols on sets and dicts
 
@@ -63,4 +63,4 @@ print({"a": 1} | {"b": 2})
 
 ## Gotcha: `&` is not `and`
 
-`&` and `|` bind more tightly than comparisons, so `x > 1 & y > 1` doesn't mean what it looks like. For conditions, use `and`/`or` (pandas is the exception, where you write `(a > 1) & (b > 1)` with brackets).
+`&` and `|` are applied before comparisons, so `x > 1 & y > 1` doesn't mean what it looks like. For conditions, use `and`/`or`. pandas is the exception: there you write `(a > 1) & (b > 1)`, with brackets.
