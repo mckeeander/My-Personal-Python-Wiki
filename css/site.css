@@ -295,6 +295,31 @@ h1 code { font-weight: 700; letter-spacing: -.5px; }
 .entry-row .e-title { font-weight: 600; color: var(--str); }
 .entry-row .e-summary { display: block; font-family: var(--sans); font-size: 13.5px; line-height: 1.5; color: var(--muted); margin-top: 2px; }
 .empty-state { padding: 28px; text-align: center; color: var(--muted); }
+
+/* ------------------------------------------------------------ progress page */
+.legend-more { margin-left: auto; font-size: 12px; }
+.up-next .e-chapter { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; letter-spacing: .3px; }
+.up-next.started { border-color: rgba(45, 212, 191, .45); }
+.up-next.started .e-chapter { color: var(--accent2); }
+.up-next .e-go { flex: none; color: var(--accent); font-size: 18px; }
+.prog-table { padding: 6px 0; }
+.prog-row {
+  display: grid; grid-template-columns: minmax(0, 11em) 1fr 4.5em 3em; align-items: center; gap: 14px;
+  padding: 9px 16px; color: var(--text); font-size: 13px;
+}
+.prog-row + .prog-row { border-top: 1px solid var(--line-soft); }
+.prog-row .p-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.prog-row .bar { margin: 0; }
+.prog-row .p-num { text-align: right; color: var(--muted); }
+.prog-row .p-num b { color: var(--text); font-weight: 600; }
+.prog-row .p-pct { text-align: right; color: var(--accent2); }
+@media (hover: hover) { .prog-row:hover { background: rgba(45, 212, 191, .05); text-decoration: none; } }
+@media (hover: none) { .prog-row:active { background: rgba(45, 212, 191, .08); } }
+.muted-note { color: var(--muted); font-size: 13px; margin: 0; }
+@media (max-width: 560px) {
+  .prog-row { grid-template-columns: minmax(0, 1fr) 4em 2.8em; row-gap: 6px; }
+  .prog-row .p-bar { grid-column: 1 / -1; grid-row: 2; }
+}
 .empty-state code { color: var(--accent); }
 
 .az { display: flex; flex-wrap: wrap; gap: 4px; margin: 16px 0 18px; }

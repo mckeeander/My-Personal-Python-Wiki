@@ -111,6 +111,7 @@ function route() {
   const [section, slug, anchor] = parts;
   if (!section) drawHome();
   else if (section === "notes") drawNotes();
+  else if (section === "progress") drawProgress();
   else if (!slug && section === "glossary") drawGlossary();
   else if (!slug && bySection.has(section)) drawSection(section);
   else if (slug && byId.has(`${section}/${slug}`)) {
@@ -149,13 +150,72 @@ function drawHome() {
         <div><b>${all.mastered}</b><span>mastered</span></div>
       </div>
       ${progressBar(all, target)}
-      <div class="legend"><span><i style="background:rgba(251,191,36,.7)"></i>written</span><span><i style="background:var(--accent2)"></i>reviewed</span><span><i style="background:var(--good)"></i>mastered</span></div>
+      <div class="legend"><span><i style="background:rgba(251,191,36,.7)"></i>written</span><span><i style="background:var(--accent2)"></i>reviewed</span><span><i style="background:var(--good)"></i>mastered</span>
+        <a class="legend-more" href="#/progress">what to review next →</a></div>
     </section>
     <div class="section-head"><h2>Chapters</h2><span class="kbd-hint">press <kbd>/</kbd> to search</span></div>
     <div class="cards">${cards}</div>
     ${wanted ? `<div class="section-head"><h2>Wanted</h2><span>linked from entries, not written yet</span></div>
     <div class="wanted">${wanted}</div>` : ""}
   `);
+}
+
+/* ------------------------------------------------------------ progress */
+// What to review next, and where each chapter stands. "Up next" is the first page still in draft in
+// each chapter, in the chapter's own reading order (the glossary goes A to Z). Chapters you've
+// started come first, so the list leads with where you left off.
+function drawProgress() {
+  const all = counts(DATA.entries);
+  const done = (e) => e.status !== "draft";
+  const chapters = DATA.sections.map((s) => {
+    let list = bySection.get(s.id);
+    if (s.id === "glossary") list = [...list].sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: "base" }));
+    if (s.id === "keywords") list = [...list].sort((a, b) => /^\w/.test(b.title) - /^\w/.test(a.title) || /^_/.test(a.title) - /^_/.test(b.title));
+    if (s.id === "errors") list = treeOrder(list);   // parents before children: BaseException, Exception, ...
+    return { s, list, c: counts(list), next: list.find((e) => !done(e)) };
+  });
+  const started = (ch) => ch.c.reviewed + ch.c.mastered > 0;
+  const queue = [...chapters.filter(started), ...chapters.filter((ch) => !started(ch))].filter((ch) => ch.next);
+  const upNext = queue.map(({ s, c, next }) => `
+    <a class="entry-row panel up-next${started({ c }) ? " started" : ""}" href="#/${next.id}">
+      <span class="e-main"><span class="e-chapter">${esc(s.title)}${started({ c }) ? ` · ${c.reviewed + c.mastered} of ${c.total} reviewed` : ""}</span>
+        <span class="e-title">${esc(next.title)}</span><span class="e-summary">${esc(next.summary)}</span></span>
+      <span class="e-go" aria-hidden="true">→</span>
+    </a>`).join("");
+  const rows = chapters.map(({ s, c }) => {
+    const pct = c.total ? Math.round(((c.reviewed + c.mastered) / c.total) * 100) : 0;
+    return `<a class="prog-row" href="#/${s.id}">
+      <span class="p-name">${esc(s.title)}</span>
+      <span class="p-bar">${progressBar(c, c.total)}</span>
+      <span class="p-num"><b>${c.reviewed + c.mastered}</b>/${c.total}</span>
+      <span class="p-pct">${pct}%</span>
+    </a>`;
+  }).join("");
+  const chipsFor = (status) => DATA.entries.filter((e) => e.status === status)
+    .map((e) => `<a class="chip" href="#/${e.id}">${esc(e.title)}</a>`).join("");
+  const reviewed = chipsFor("reviewed"), mastered = chipsFor("mastered");
+  render(`
+    ${crumbs(`<a href="#/">home</a>`, "progress")}
+    <h1>Progress</h1>
+    <p class="lead">${all.reviewed + all.mastered} of ${all.total} pages reviewed, ${all.mastered} mastered.</p>
+    <div class="section-head"><h2>Up next</h2><span>the next draft in each chapter</span></div>
+    <div class="entry-list">${upNext || `<div class="empty-state panel">Everything's reviewed. Time to master some.</div>`}</div>
+    <div class="section-head"><h2>By chapter</h2><span>reviewed or mastered, of written</span></div>
+    <div class="prog-table panel">${rows}</div>
+    <div class="section-head"><h2>Reviewed</h2><span>${all.reviewed}</span></div>
+    ${reviewed ? `<div class="chips">${reviewed}</div>` : `<p class="muted-note">None yet.</p>`}
+    <div class="section-head"><h2>Mastered</h2><span>${all.mastered}</span></div>
+    ${mastered ? `<div class="chips">${mastered}</div>` : `<p class="muted-note">None yet. Mark a page mastered once you could write it from memory.</p>`}
+  `, "Progress");
+}
+
+// Error entries in family-tree order: each class, then its children, depth first.
+function treeOrder(entries) {
+  const { kids } = errorFamily(entries);
+  const out = [];
+  const walk = (name) => (kids.get(name) || []).forEach((e) => { out.push(e); walk(e.title); });
+  walk("");
+  return out;
 }
 
 /* ------------------------------------------------------------ section */

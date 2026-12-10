@@ -89,7 +89,7 @@ print(list(zip(names, ages)))
 | **2. Built-ins** ✅ | All 71 built-in functions, 117 type methods (each searchable), 8 operator pages | done |
 | **3. Errors & concepts** ✅ | All 68 public exceptions and warnings + family tree, 30 flow & concept pages, 11 dunder pages (61 methods and attributes with their own anchors, plus tables of the rest) | done |
 | **4. Practical stdlib** ✅ | 15 module pages (`collections`, `itertools`, `functools`, `pathlib`, `re`, `json`, `datetime`, `math`, `random`, `os`, `sys`, `typing`, `dataclasses`, `enum`, `csv`) with 116 functions and classes, each searchable | done |
-| **5. Extras** | ✅ Pyodide runner (run and edit every example in the browser) · progress page · quizzes or flashcards from glossary data | as wanted |
+| **5. Extras** | ✅ Pyodide runner (run and edit every example in the browser) · ✅ progress page (what to review next in each chapter) · quizzes or flashcards from glossary data | as wanted |
 
 ## 4. How to get the most learning out of it
 
