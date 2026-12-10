@@ -1,12 +1,12 @@
 ---
 title: Scope
-summary: Where a name can be seen: local, enclosing, global and built-in (LEGB), plus global and nonlocal.
+summary: Scope refers to where a name can be seen: local, enclosing, global and built-in (LEGB), plus global and nonlocal.
 order: 05
 aliases: [LEGB, variable scope]
 related: [scope, namespace, global, nonlocal, UnboundLocalError, Closures]
-status: draft
+status: reviewed
 ---
-A name created inside a function only exists inside that function. That's a feature: functions can use names like `total` or `i` without clashing with the rest of your program.
+A name created inside a function only exists inside that function. This is intended: functions can use names like `total` or `i` without clashing with the rest of your program.
 
 ```python
 def make_total():
@@ -26,7 +26,7 @@ NameError: name 'total' is not defined
 
 ## LEGB: how Python finds a name
 
-When you use a name, Python looks in four places, in order, and uses the first match:
+When you use a name, Python looks for where it was assigned in these four places, in order, and uses the first one it finds:
 
 1. **L**ocal: inside the current function.
 2. **E**nclosing: inside any function that contains this one.
@@ -73,16 +73,46 @@ Traceback (most recent call last):
 UnboundLocalError: cannot access local variable 'count' where it is not associated with a value
 ```
 
+When the function only reads the name and never assigns to it, Python finds the global one and it works:
+
+```python
+count = 5
+
+def show():
+    print(count)
+
+show()
+```
+
+```output
+5
+```
+
 ## `global` and `nonlocal`
 
-[[global]] and [[nonlocal]] tell Python an assignment means the outer variable:
+[[global]] and [[nonlocal]] tell Python an assignment refers to the outer variable.
+
+`global count` makes `count += 1` change the module's `count`. Calling `bump()` twice adds 1 twice:
 
 ```python
 count = 0
+
 def bump():
     global count
     count += 1
 
+bump()
+bump()
+print(count)
+```
+
+```output
+2
+```
+
+`nonlocal n` does the same for a variable in the enclosing function. Here `counter()` gives back its inner `step` function, and each call to `step` adds 1 to the same `n`:
+
+```python
 def counter():
     n = 0
     def step():
@@ -91,14 +121,16 @@ def counter():
         return n
     return step
 
-bump(); bump()
 tick = counter()
-tick(); tick()
-print(count, tick())
+print(tick())
+print(tick())
+print(tick())
 ```
 
 ```output
-2 3
+1
+2
+3
 ```
 
 Use them sparingly. Usually it's clearer to pass values in and `return` them out.
