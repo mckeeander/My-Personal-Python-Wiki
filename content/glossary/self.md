@@ -4,7 +4,7 @@ summary: The conventional name for a method's first parameter: the instance the 
 related: [method, class, instance]
 status: draft
 ---
-When you call `obj.method()`, Python passes `obj` as the method's first argument. By convention that parameter is named **self**. It's how a method reaches the object's own data.
+When you call `obj.method()`, Python passes `obj` as the method's first argument. By convention, that parameter is called **self**. It's how a method gets to the object's own data.
 
 ```python
 class Account:

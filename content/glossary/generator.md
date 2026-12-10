@@ -5,7 +5,7 @@ aliases: [generators, generator expression, generator function]
 related: [yield, iterator, lazy, comprehension]
 status: draft
 ---
-A **generator** produces values one at a time, only when asked, instead of building them all up front. You make one with a function that uses [[yield]], or with a generator expression in round brackets.
+A **generator** makes values one at a time, only when asked, instead of building them all at the start. You make one with a function that uses [[yield]], or with a generator expression in round brackets.
 
 ```python
 def squares(n):
@@ -22,4 +22,4 @@ print(next(gen), list(gen))
 A ['B', 'C']
 ```
 
-Generators are iterators, so they can only be used once. Their big advantage is memory: `sum(x * x for x in range(10**8))` never holds a hundred million numbers at once.
+Generators are iterators, so you can only use them once. Their main advantage is memory: `sum(x * x for x in range(10**8))` never holds a hundred million numbers at once.

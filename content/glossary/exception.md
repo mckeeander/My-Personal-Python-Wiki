@@ -5,7 +5,7 @@ aliases: [exceptions, error, errors]
 related: [try, except, raise, traceback]
 status: draft
 ---
-When something goes wrong, Python **raises** an exception: an object describing the problem. It stops the current code and travels back up through the function calls until a `try`/`except` catches it. If nothing does, the program ends and prints a traceback.
+When something goes wrong, Python **raises** an exception: an object that describes the problem. It stops the current code and goes back up through the function calls until a `try`/`except` catches it. If nothing does, the program ends and prints a traceback.
 
 ```python
 try:

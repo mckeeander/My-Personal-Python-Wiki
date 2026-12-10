@@ -1,6 +1,6 @@
 ---
 title: shallow copy
-summary: A new container holding the same items as the original; nested objects are shared, not copied.
+summary: A new container holding the same items as the original. Nested objects are shared, not copied.
 aliases: [deep copy, copy]
 related: [list, dict, mutable, identity]
 status: draft

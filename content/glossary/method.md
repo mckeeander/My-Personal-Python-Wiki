@@ -5,7 +5,7 @@ aliases: [methods]
 related: [function, attribute, class, self]
 status: draft
 ---
-A **method** is a function defined inside a class. When you call it on an object, Python passes that object in automatically as the first argument (`self`).
+A **method** is a function defined inside a class. When you call it on an object, Python passes that object in as the first argument (`self`).
 
 ```python
 text = "hello"
@@ -18,6 +18,6 @@ HELLO
 HELLO
 ```
 
-Both lines do the same thing: `text.upper()` is shorthand for `str.upper(text)`. That's why methods written in a class have `self` as their first parameter.
+Both lines do the same thing: `text.upper()` is short for `str.upper(text)`. That's why methods written in a class have `self` as their first parameter.
 
-Some methods change the object in place and return `None` (like `list.sort()`); others return a new value and leave the original alone (like `str.upper()`).
+Some methods change the object in place and return `None` (like `list.sort()`). Others return a new value and leave the original alone (like `str.upper()`).

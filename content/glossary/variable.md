@@ -22,6 +22,6 @@ print(b)
 [1, 2, 3]
 ```
 
-`b = a` stuck a second label on the same list, so changing it through `b` shows up through `a`. Reassigning `a` later just moved the `a` label; the list still has the `b` label.
+`b = a` put a second label on the same list, so changing it through `b` shows up through `a`. Reassigning `a` later only moved the `a` label. The list still has the `b` label.
 
 Variables have no fixed type: the same name can refer to an int now and a string later. Names are case-sensitive, can't start with a digit, and by convention use `snake_case`.

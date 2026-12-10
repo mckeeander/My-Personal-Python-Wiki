@@ -1,6 +1,6 @@
 ---
 title: module
-summary: A file of Python code that can be imported; its names become attributes of the module.
+summary: A file of Python code that can be imported. Its names become attributes of the module.
 aliases: [modules]
 related: [package, import, namespace]
 status: draft
@@ -34,4 +34,4 @@ if __name__ == "__main__":
 running as a script
 ```
 
-That block runs when the file is executed, but not when it's imported by another file.
+That block runs when you run the file directly, but not when another file imports it.

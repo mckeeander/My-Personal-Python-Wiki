@@ -5,7 +5,7 @@ aliases: [dunder method, dunder methods, magic method, magic methods, special me
 related: [method, class, len(), repr()]
 status: draft
 ---
-**Dunder** methods have two underscores on each side, like `__init__`. You rarely call them directly; Python calls them when you use its syntax and built-ins.
+**Dunder** methods have two underscores on each side, like `__init__`. You rarely call them yourself. Python calls them when you use its syntax and built-ins.
 
 | You write | Python calls |
 |---|---|
@@ -31,4 +31,4 @@ print(len(Playlist(["a", "b", "c"])))
 3
 ```
 
-Defining dunders is how your own classes plug into Python's syntax.
+Your own classes define dunders to work with Python's syntax.

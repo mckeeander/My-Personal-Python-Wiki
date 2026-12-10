@@ -5,7 +5,7 @@ aliases: [sentinel value]
 related: [None, object(), iter()]
 status: draft
 ---
-A **sentinel** is a value used as a signal rather than as data. `None` is the most common one: "no value was given". When `None` *could* be real data, people make a unique sentinel with `object()`.
+A **sentinel** is a value used as a signal instead of as data. `None` is the most common one: "no value was given". When `None` *could* be real data, people make a unique sentinel with `object()`.
 
 ```python
 _MISSING = object()

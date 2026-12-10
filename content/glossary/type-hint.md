@@ -20,6 +20,6 @@ abab
 {'text': <class 'str'>, 'times': <class 'int'>, 'return': <class 'str'>}
 ```
 
-Python itself **ignores** hints at runtime: `repeat(3, 2)` would run and return `6`. Their value is in tools: editors use them for autocomplete and warnings, and checkers like mypy catch type mistakes before you run the code.
+Python **ignores** hints when the code runs: `repeat(3, 2)` would run and return `6`. They're useful for tools: editors use them for autocomplete and warnings, and checkers like mypy catch type mistakes before you run the code.
 
 Common forms: `list[int]`, `dict[str, float]`, `int | None`, `tuple[int, ...]`. Dataclasses use hints to know their fields.

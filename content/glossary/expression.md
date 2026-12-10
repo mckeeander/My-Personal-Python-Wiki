@@ -19,4 +19,4 @@ print("big" if 10 > 5 else "small")
 big
 ```
 
-`2 + 3`, `len("hello") * 2` and the conditional are all expressions. Anywhere Python expects a value, you can put an expression. The contrast is a [[statement]], which does something but isn't a value (like `if`, `for` or `import`).
+`2 + 3`, `len("hello") * 2` and the conditional are all expressions. Anywhere Python expects a value, you can put an expression. A [[statement]] is different: it does something but isn't a value (like `if`, `for` or `import`).

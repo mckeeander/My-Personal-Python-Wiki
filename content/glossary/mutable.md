@@ -5,7 +5,7 @@ aliases: [mutability, immutable]
 related: [list, hashable]
 status: draft
 ---
-A **mutable** object can be changed after it's created without making a new object. An **immutable** one can't: any "change" builds a new object instead.
+A **mutable** object can be changed after it's created without making a new object. An **immutable** one can't. Any "change" builds a new object instead.
 
 | Mutable | Immutable |
 |---|---|
@@ -28,4 +28,4 @@ cat CAT
 
 `word.upper()` couldn't change `word`, so it returned a new string. `nums.append()` changed the list itself.
 
-Why it matters: if two names point at the same mutable object, a change through one name shows up through the other.
+This matters because when two names refer to the same mutable object, a change through one name shows up through the other.

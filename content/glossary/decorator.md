@@ -5,7 +5,7 @@ aliases: [decorators]
 related: [function, classmethod(), property(), staticmethod()]
 status: draft
 ---
-A **decorator** takes a function and returns a new function (usually one that adds behaviour around the original). The `@` syntax applies it.
+A **decorator** takes a function and returns a new function, usually one that adds behaviour around the original. The `@` syntax applies it.
 
 ```python
 def shout(func):
@@ -24,4 +24,4 @@ print(greet("ana"))
 HELLO ANA!
 ```
 
-`@shout` above `def greet` means exactly `greet = shout(greet)`. Built-in decorators you'll meet: `@property`, `@classmethod`, `@staticmethod`, `@dataclass` and `@functools.cache`.
+`@shout` above `def greet` means the same as `greet = shout(greet)`. Built-in decorators you'll see: `@property`, `@classmethod`, `@staticmethod`, `@dataclass` and `@functools.cache`.

@@ -18,4 +18,4 @@ CPython
 True
 ```
 
-**CPython**, written in C, is the reference implementation from python.org. Others exist, like PyPy (faster for long-running code) and Pyodide (Python compiled to run in a web browser).
+**CPython**, written in C, is the main version from python.org. There are others, like PyPy (faster for code that runs a long time) and Pyodide (Python compiled to run in a web browser).

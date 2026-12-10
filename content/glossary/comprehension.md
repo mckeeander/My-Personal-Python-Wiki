@@ -5,7 +5,7 @@ aliases: [comprehensions, list comprehension, list comprehensions]
 related: [for, generator, map(), filter()]
 status: draft
 ---
-A **comprehension** builds a new collection by looping over an iterable, optionally filtering, all inside brackets.
+A **comprehension** builds a new collection by looping over an iterable, with an optional filter, all inside brackets.
 
 ```python
 squares = [n * n for n in range(5)]
@@ -25,7 +25,7 @@ print(sorted(letters))
 ['a', 'b', 'n']
 ```
 
-It reads left to right like a sentence: "`n * n` **for** each `n` **in** `range(5)`". The same list built with a loop:
+It reads left to right like a sentence: "`n * n` **for** each `n` **in** `range(5)`". Here's the same list built with a loop:
 
 ```python
 squares = []
@@ -38,4 +38,4 @@ print(squares)
 [0, 1, 4, 9, 16]
 ```
 
-Round brackets give a *generator expression* instead, which is lazy. If a comprehension needs nested loops and several conditions, a normal loop is often easier to read.
+Round brackets give a *generator expression* instead, which is lazy. When a comprehension needs nested loops and several conditions, a normal loop is often easier to read.

@@ -5,7 +5,7 @@ aliases: [slice notation, slices]
 related: [sequence, index, slice(), list]
 status: draft
 ---
-**Slicing** pulls out a range of items from a sequence: `seq[start:stop:step]`. The stop position is **not** included, and any part can be left out.
+**Slicing** takes a range of items from a sequence: `seq[start:stop:step]`. The stop position is **not** included, and you can leave out any part.
 
 ```python
 s = "abcdefgh"
@@ -33,4 +33,4 @@ fgh
 | `[::-1]` | reversed |
 | `[:]` | a shallow copy of the whole thing |
 
-Slices never raise `IndexError`: positions past the end are just trimmed. On lists, assigning to a slice replaces that part: `items[1:3] = ["x"]`.
+Slices never raise `IndexError`. Positions past the end are just cut off. On lists, assigning to a slice replaces that part: `items[1:3] = ["x"]`.

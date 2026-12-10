@@ -5,7 +5,7 @@ aliases: [LBYL]
 related: [try, except, duck typing, hasattr()]
 status: draft
 ---
-**EAFP** is a Python coding style: just try the thing, and catch the exception if it goes wrong. The opposite style, **LBYL** ("Look Before You Leap"), checks first.
+**EAFP** is a Python coding style: try the thing, and catch the exception if it goes wrong. The opposite style, **LBYL** ("Look Before You Leap"), checks first.
 
 ```python
 config = {"theme": "green"}
@@ -29,4 +29,4 @@ print(font)
 mono
 ```
 
-Both work. EAFP is common in Python because it avoids checking twice, and it's safer when things can change between the check and the use (like a file being deleted). For simple dict lookups, `config.get("font", "mono")` beats both.
+Both work. EAFP is common in Python because it avoids checking twice. It's also safer when something can change between the check and the use (like a file being deleted). For simple dict lookups, `config.get("font", "mono")` is better than both.

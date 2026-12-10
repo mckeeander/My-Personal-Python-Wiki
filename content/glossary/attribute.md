@@ -5,7 +5,7 @@ aliases: [attributes]
 related: [method, object, getattr(), setattr()]
 status: draft
 ---
-An **attribute** is anything you reach with a dot after an object. Data attributes hold values; methods are attributes that happen to be functions.
+An **attribute** is anything you reach with a dot after an object. Data attributes hold values. Methods are attributes that are functions.
 
 ```python
 class Dog:
@@ -22,4 +22,4 @@ Rex
 <built-in method upper of str object at 0x...>
 ```
 
-`rex.name` is a data attribute. `"hello".upper` (no brackets) is a method attribute; add `()` to call it. Trying to use one that doesn't exist raises `AttributeError`.
+`rex.name` is a data attribute. `"hello".upper` (no brackets) is a method attribute. Add `()` to call it. Using one that doesn't exist raises `AttributeError`.

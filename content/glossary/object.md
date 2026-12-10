@@ -23,4 +23,4 @@ builtin_function_or_method
 type
 ```
 
-Variables don't hold objects; they're names that *refer* to objects. Two names can refer to the same object.
+Variables don't hold objects. They're names that *refer* to objects. Two names can refer to the same object.

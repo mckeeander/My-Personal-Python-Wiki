@@ -5,7 +5,7 @@ aliases: [hash]
 related: [mutable, dict, set]
 status: draft
 ---
-A **hashable** object has a hash (a number from `hash(obj)`) that never changes while it exists. Dicts and sets use that number to find items fast, so only hashable objects can be dict keys or set members.
+A **hashable** object has a hash (a number from `hash(obj)`) that never changes while it exists. Dicts and sets use that number to find items quickly, so only hashable objects can be dict keys or set members.
 
 Most immutable built-ins are hashable. Mutable containers aren't, because their contents (and so their hash) could change.
 

@@ -20,4 +20,4 @@ KeyError: 'kiwi'
 2. The lines above show **where**: line 4, inside `checkout`.
 3. Further up is the chain of calls that led there: `checkout` was called from line 8.
 
-The "most recent call last" means the deepest call is at the bottom, right above the error. In your own code the useful line is usually the lowest one that points at *your* file.
+"Most recent call last" means the deepest call is at the bottom, right above the error. In your own code, the useful line is usually the lowest one that points at *your* file.

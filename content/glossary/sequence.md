@@ -21,4 +21,4 @@ for seq in ["abc", [1, 2, 3], (1, 2, 3), range(1, 4)]:
 3 1 3 range(2, 4)
 ```
 
-Every sequence is iterable, but not every iterable is a sequence: sets and dicts have no positions, and generators have no length.
+Every sequence is iterable, but not every iterable is a sequence. Sets and dicts have no positions, and generators have no length.

@@ -25,7 +25,7 @@ A starred name collects "everything else" into a list.
 
 ## Spreading into calls and literals
 
-`*` spreads an iterable into separate arguments or items; `**` spreads a dict into keyword arguments or a new dict.
+`*` spreads an iterable into separate arguments or items. `**` spreads a dict into keyword arguments or a new dict.
 
 ```python
 nums = [3, 1, 2]

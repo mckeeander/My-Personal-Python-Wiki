@@ -5,7 +5,7 @@ aliases: [mappings]
 related: [dict, hashable, sequence]
 status: draft
 ---
-A **mapping** connects keys to values: give it a key, get back the value. `dict` is the built-in mapping; `defaultdict`, `Counter` and `OrderedDict` are mappings too.
+A **mapping** connects keys to values: give it a key, and you get back the value. `dict` is the built-in mapping. `defaultdict`, `Counter` and `OrderedDict` are mappings too.
 
 Mappings support `m[key]`, `key in m`, `len(m)`, and `.keys()`, `.values()`, `.items()`.
 
@@ -19,4 +19,4 @@ print(isinstance({}, Mapping), isinstance(Counter(), Mapping), isinstance([], Ma
 True True False
 ```
 
-Keys must be hashable. Compare with a sequence, which looks items up by integer position.
+Keys must be hashable. A sequence is different: it looks items up by integer position.

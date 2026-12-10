@@ -5,7 +5,7 @@ aliases: [built-ins, builtin, builtins]
 related: [namespace, scope]
 status: draft
 ---
-**Built-in** names are always available: functions like `print()` and `len()`, types like `int` and `dict`, constants like `True` and `None`, and exceptions like `ValueError`. They live in the `builtins` module, the last place Python looks when finding a name.
+**Built-in** names are always available: functions like `print()` and `len()`, types like `int` and `dict`, constants like `True` and `None`, and exceptions like `ValueError`. They're in the `builtins` module, which is the last place Python looks when it finds a name.
 
 ```python
 import builtins
@@ -19,7 +19,7 @@ True
 True
 ```
 
-Built-ins aren't keywords, so you *can* reuse their names, but you then lose access to the originals:
+Built-ins aren't keywords, so you *can* reuse their names. But then you can't use the originals:
 
 ```python
 list = [1, 2]
@@ -32,4 +32,4 @@ Traceback (most recent call last):
 TypeError: 'list' object is not callable
 ```
 
-Avoid naming variables `list`, `dict`, `str`, `id`, `sum`, `max` or `input`.
+Don't name variables `list`, `dict`, `str`, `id`, `sum`, `max` or `input`.

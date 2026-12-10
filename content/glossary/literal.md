@@ -5,7 +5,7 @@ aliases: [literals]
 related: [expression, int, str]
 status: draft
 ---
-A **literal** is a value spelled out in the source code itself, rather than computed.
+A **literal** is a value written out in the code itself, instead of worked out.
 
 | Kind | Literals |
 |---|---|

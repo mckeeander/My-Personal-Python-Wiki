@@ -24,4 +24,4 @@ quack
 beep
 ```
 
-The loop doesn't care that `Robot` isn't a duck; it only needs `.speak()`. Python's built-ins work this way too: `for` accepts anything iterable, and `len()` anything with `__len__`.
+The loop doesn't care that `Robot` isn't a duck. It only needs `.speak()`. Python's built-ins work this way too: `for` accepts anything iterable, and `len()` accepts anything with `__len__`.

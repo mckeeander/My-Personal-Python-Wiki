@@ -19,4 +19,4 @@ True False
 True True
 ```
 
-`==` compares values; `is` compares identity; `id(x)` shows the identity as a number. Identity matters with mutable objects: changing `c` changes `a`, because they're the same object.
+`==` compares values. `is` compares identity. `id(x)` shows the identity as a number. Identity matters with mutable objects: changing `c` changes `a`, because they're the same object.

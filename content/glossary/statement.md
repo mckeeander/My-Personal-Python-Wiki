@@ -7,9 +7,9 @@ status: draft
 ---
 A **statement** is one complete instruction for Python. Assignments (`x = 5`), `if`, `for`, `while`, `def`, `class`, `import`, `return` and `pass` are all statements.
 
-Statements *do* something; they don't have a value. That's why you can't write `print(x = 5)` or `y = (if x: 1)`.
+Statements *do* something. They don't have a value. That's why you can't write `print(x = 5)` or `y = (if x: 1)`.
 
-An expression on its own line is also a statement (an *expression statement*), like `print("hi")`: the call is an expression, and its result is thrown away.
+An expression on its own line is also a statement (an *expression statement*), like `print("hi")`. The call is an expression, and its result is thrown away.
 
 Since 3.8, the *walrus operator* `:=` lets you assign inside an expression:
 
