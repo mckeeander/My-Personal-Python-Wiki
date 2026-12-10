@@ -21,4 +21,4 @@ ConnectionAbortedError True
 BrokenPipeError True
 ```
 
-Note that [[TimeoutError]] is *not* a `ConnectionError`; catch both if you want every network failure. Libraries like `requests` wrap these in their own exception types.
+[[TimeoutError]] is *not* a `ConnectionError`, so catch both if you want every network failure. Libraries like `requests` wrap these in their own exception types.

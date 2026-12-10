@@ -5,7 +5,7 @@ parent: Exception
 related: [next(), iterator, generator, StopAsyncIteration]
 status: draft
 ---
-Every iterator signals "I'm finished" by raising `StopIteration`. A `for` loop catches it for you, which is why you rarely see it, except when calling [[next()]] by hand.
+Every iterator signals that it's finished by raising `StopIteration`. A `for` loop catches it for you, so you rarely see it unless you call [[next()]] by hand.
 
 ```python
 it = iter(["only"])
@@ -26,7 +26,7 @@ Giving `next()` a default avoids the exception.
 
 ## Inside generators
 
-A generator's `return value` raises `StopIteration` with that value. But if a `StopIteration` *escapes* from inside a generator's body (say, from a `next()` call), Python turns it into a `RuntimeError`, so the bug isn't hidden as a quiet early stop. The full traceback shows the original `StopIteration` first, then "The above exception was the direct cause of the following exception", then the `RuntimeError` (shortened below).
+A generator's `return value` raises `StopIteration` with that value. But when a `StopIteration` *escapes* from inside a generator's body (for example, from a `next()` call), Python turns it into a `RuntimeError`. This stops the bug from hiding as a quiet early stop. The full traceback shows the original `StopIteration` first, then "The above exception was the direct cause of the following exception", then the `RuntimeError` (shortened below).
 
 ```python
 def first_two(items):

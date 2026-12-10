@@ -5,7 +5,7 @@ parent: BaseException
 related: [SystemExit, BaseException, try]
 status: draft
 ---
-Pressing Ctrl+C sends an interrupt, which Python turns into a `KeyboardInterrupt` exception wherever the program happens to be. Normally it ends the program with a traceback.
+Pressing Ctrl+C sends an interrupt. Python turns it into a `KeyboardInterrupt` exception wherever the program is at that moment. Normally it ends the program with a traceback.
 
 ```python
 try:
@@ -18,7 +18,7 @@ except KeyboardInterrupt:
 stopped by user, saving progress...
 ```
 
-(Here it's raised by hand, since nobody can press Ctrl+C during the check.)
+(Here it's raised by hand, because nobody can press Ctrl+C during the check.)
 
 ## Catching it on purpose
 
@@ -34,4 +34,4 @@ except KeyboardInterrupt:
 
 ## Gotcha: bare `except` traps Ctrl+C
 
-`except:` with no type catches `KeyboardInterrupt` too, making a loop impossible to stop. Use `except Exception:`.
+`except:` with no type catches `KeyboardInterrupt` too, so the loop can't be stopped. Use `except Exception:`.

@@ -5,7 +5,7 @@ parent: Warning
 related: [DeprecationWarning, Warning]
 status: draft
 ---
-A softer, earlier step than [[DeprecationWarning]]: "this will be deprecated eventually". It's ignored by default, so you only see it with `-W default` or in test runners.
+It's an earlier, softer step than [[DeprecationWarning]]: "this will be deprecated eventually". It's ignored by default, so you only see it with `-W default` or in test runners.
 
 ```python
 import warnings

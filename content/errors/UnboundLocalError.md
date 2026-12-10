@@ -5,7 +5,7 @@ parent: NameError
 related: [scope, global, nonlocal, NameError]
 status: draft
 ---
-If a function **assigns** to a name anywhere, that name is local for the whole function. Reading it before the assignment raises `UnboundLocalError`, even if a global with the same name exists.
+When a function **assigns** to a name anywhere, that name is local for the whole function. Reading it before the assignment raises `UnboundLocalError`, even if a global with the same name exists.
 
 ```python
 count = 0
@@ -27,7 +27,7 @@ UnboundLocalError: cannot access local variable 'count' where it is not associat
 ## How to fix it
 
 - Best: pass the value in and return the result: `def add_one(count): return count + 1`.
-- If you truly mean the module's variable, declare `global count`.
+- If you really mean the module's variable, declare `global count`.
 - For a variable in an enclosing function, declare `nonlocal count`.
 
 It also happens when a variable is only assigned inside an `if` branch that didn't run.

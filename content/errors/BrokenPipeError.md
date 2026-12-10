@@ -5,7 +5,7 @@ parent: ConnectionError
 related: [ConnectionResetError, print()]
 status: draft
 ---
-You were sending data, but the receiver had already gone. A classic case is piping a script's output into `head`: once `head` has printed its lines it exits, and the script's next `print` hits a closed pipe.
+You were sending data, but the receiver had already gone. A common case is piping a script's output into `head`. Once `head` has printed its lines it exits, and the script's next `print` hits a closed pipe.
 
 ```text
 $ python3 big_report.py | head -3
@@ -22,4 +22,4 @@ print(type(OSError(errno.EPIPE, "Broken pipe")).__name__)
 BrokenPipeError
 ```
 
-For command-line tools, catching it and exiting quietly is normal.
+For command-line tools, it's normal to catch it and exit quietly.

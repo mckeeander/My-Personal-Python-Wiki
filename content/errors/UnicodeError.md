@@ -5,7 +5,7 @@ parent: ValueError
 related: [UnicodeDecodeError, UnicodeEncodeError, str, bytes]
 status: draft
 ---
-Text (`str`) is made of characters; files and networks deal in bytes. An **encoding** like UTF-8 converts between them. When a conversion fails, you get a `UnicodeError` subclass:
+Text (`str`) is made of characters. Files and networks use bytes. An **encoding** like UTF-8 converts between them. When a conversion fails, you get a `UnicodeError` subclass:
 
 - [[UnicodeEncodeError]]: str → bytes failed (a character the encoding can't represent).
 - [[UnicodeDecodeError]]: bytes → str failed (bytes that aren't valid in the encoding).
@@ -24,4 +24,4 @@ UnicodeEncodeError
 UnicodeTranslateError
 ```
 
-The best prevention: always say `encoding="utf-8"` when opening text files.
+The best way to avoid them: always write `encoding="utf-8"` when opening text files.

@@ -26,4 +26,4 @@ ModuleNotFoundError: No module named 'pandass'
 | the install name differs from the import name | e.g. `pip install pillow`, then `import PIL` |
 | your own file isn't on the path | run from the project folder, or fix the package layout |
 
-Using `python -m pip` instead of plain `pip` guarantees you install into the Python you're actually running.
+Using `python -m pip` instead of plain `pip` makes sure you install into the Python you're running.

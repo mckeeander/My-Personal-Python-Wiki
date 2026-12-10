@@ -17,7 +17,7 @@ Traceback (most recent call last):
 UnicodeEncodeError: 'ascii' codec can't encode character '\xe9' in position 3: ordinal not in range(128)
 ```
 
-ASCII only has 128 characters, and `é` isn't one of them. UTF-8 can encode every character, so use it unless something forces otherwise.
+ASCII only has 128 characters, and `é` isn't one of them. UTF-8 can encode every character, so use it unless something requires a different encoding.
 
 ## The `errors=` option
 
@@ -31,4 +31,4 @@ b'caf?'
 b'caf'
 ```
 
-Replacing or dropping characters loses information, so prefer fixing the encoding.
+Replacing or dropping characters loses information, so fix the encoding when you can.

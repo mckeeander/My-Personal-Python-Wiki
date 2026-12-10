@@ -5,7 +5,7 @@ parent: ArithmeticError
 related: [ArithmeticError, float, OverflowError]
 status: draft
 ---
-In current Python, normal float operations don't raise `FloatingPointError`; impossible results become `inf` or `nan`, or raise [[OverflowError]] or [[ZeroDivisionError]].
+In current Python, normal float operations don't raise `FloatingPointError`. Impossible results become `inf` or `nan`, or raise [[OverflowError]] or [[ZeroDivisionError]].
 
 ```python
 print(1e308 * 10)
@@ -19,4 +19,4 @@ nan
 True
 ```
 
-You may meet it in NumPy, if you ask NumPy to raise on floating-point problems with `numpy.seterr(all="raise")`.
+You might see it in NumPy if you tell NumPy to raise on floating-point problems with `numpy.seterr(all="raise")`.

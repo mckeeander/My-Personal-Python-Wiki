@@ -1,11 +1,11 @@
 ---
 title: NameError
-summary: Raised when you use a name that hasn't been defined (yet), often a typo.
+summary: Raised when you use a name that hasn't been defined (yet). Often a typo.
 parent: Exception
 related: [scope, UnboundLocalError, variable]
 status: draft
 ---
-Python couldn't find the name anywhere in the current scope, the module, or the built-ins.
+Python couldn't find the name in the current scope, the module, or the built-ins.
 
 ```python
 total = 10

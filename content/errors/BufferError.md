@@ -1,11 +1,11 @@
 ---
 title: BufferError
-summary: Raised when a buffer operation is impossible, e.g. resizing a bytearray while a memoryview is open.
+summary: Raised when a buffer operation isn't possible, like resizing a bytearray while a memoryview is open.
 parent: Exception
 related: [memoryview(), bytearray()]
 status: draft
 ---
-A [[memoryview()]] shares memory with the object it looks at. While it exists, Python won't let that object change size, since the view would point at memory that moved.
+A [[memoryview()]] shares memory with the object it looks at. While the view exists, Python won't let that object change size, because the view would point at memory that moved.
 
 ```python
 data = bytearray(b"abc")

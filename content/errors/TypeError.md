@@ -5,7 +5,7 @@ parent: Exception
 related: [ValueError, type(), isinstance(), duck typing]
 status: draft
 ---
-`TypeError` means "this kind of value can't do that". It's probably the error you'll see most while learning.
+`TypeError` means this kind of value can't do that. It's probably the error you'll see most while learning.
 
 ```python
 age = 30
@@ -18,7 +18,7 @@ Traceback (most recent call last):
 TypeError: can only concatenate str (not "int") to str
 ```
 
-Fix it by converting: `"Age: " + str(age)`, or better, `f"Age: {age}"`.
+To fix it, convert the value: `"Age: " + str(age)`, or better, `f"Age: {age}"`.
 
 ## Common versions
 
@@ -50,8 +50,8 @@ add() missing 1 required positional argument: 'b'
 'str' object is not callable
 ```
 
-- **not subscriptable** on `NoneType` usually means a function returned `None` (e.g. you used the result of `list.sort()`).
-- **not callable** often means you named a variable `str` or `list`, hiding the built-in.
+- **not subscriptable** on `NoneType` usually means a function returned `None` (for example, you used the result of `list.sort()`).
+- **not callable** often means you named a variable `str` or `list`, which hides the built-in.
 
 ## `TypeError` vs `ValueError`
 

@@ -18,6 +18,6 @@ Traceback (most recent call last):
 AssertionError: balance went negative: -5
 ```
 
-It means "something the programmer was sure of turned out false": a bug, not bad input. Test frameworks like pytest report failing tests as `AssertionError`s.
+It means something the programmer was sure of turned out to be false. That's a bug, not bad input. Test frameworks like pytest report failing tests as `AssertionError`s.
 
-Asserts disappear when Python runs with `-O`, so never use them to validate user input; raise a [[ValueError]] instead. See [[assert]].
+Asserts are removed when Python runs with `-O`, so never use them to check user input. Raise a [[ValueError]] instead. See [[assert]].

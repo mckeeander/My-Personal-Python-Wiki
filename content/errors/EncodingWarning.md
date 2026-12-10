@@ -1,14 +1,14 @@
 ---
 title: EncodingWarning
-summary: Warns when open() and similar are used without an explicit encoding. Opt-in.
+summary: Warns when open() and similar functions are used without an explicit encoding. Off by default.
 since: 3.10
 parent: Warning
 related: [open(), UnicodeDecodeError, Warning]
 status: draft
 ---
-Without `encoding=`, `open()` uses the computer's default encoding, which is UTF-8 on Mac and Linux but often something else on Windows. A file that reads fine on one machine can break with [[UnicodeDecodeError]] on another.
+Without `encoding=`, `open()` uses the computer's default encoding. That's UTF-8 on Mac and Linux, but often something else on Windows. So a file that reads fine on one machine can fail with [[UnicodeDecodeError]] on another.
 
-`EncodingWarning` points out every such call, but only if you ask for it with `-X warn_default_encoding`:
+`EncodingWarning` points out every one of these calls, but only when you turn it on with `-X warn_default_encoding`:
 
 ```text
 $ python3 -X warn_default_encoding script.py
@@ -27,4 +27,4 @@ print("EncodingWarning" in result.stderr)
 True
 ```
 
-The habit to build: always write `open(path, encoding="utf-8")` for text files.
+Get into the habit of always writing `open(path, encoding="utf-8")` for text files.

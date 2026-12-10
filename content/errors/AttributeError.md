@@ -18,11 +18,11 @@ Traceback (most recent call last):
 AttributeError: 'list' object has no attribute 'apend'. Did you mean: 'append'?
 ```
 
-The "Did you mean" hint (3.10+) appears when there's a close spelling. It can't help with a different name entirely: `items.push(4)` (the JavaScript habit) just says `'list' object has no attribute 'push'`.
+The "Did you mean" hint (3.10+) appears when there's a name with a similar spelling. It can't help when the name is completely different: `items.push(4)` (a JavaScript habit) only says `'list' object has no attribute 'push'`.
 
 ## The NoneType version
 
-The most common form: a variable is `None` when you expected an object, often because a function returned nothing or a method like `sort()` returns `None`.
+The most common form is a variable that's `None` when you expected an object. Often a function returned nothing, or you used the result of a method like `sort()`, which returns `None`.
 
 ```python
 names = ["b", "a"].sort()

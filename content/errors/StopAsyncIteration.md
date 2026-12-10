@@ -6,7 +6,7 @@ parent: Exception
 related: [StopIteration, anext(), async]
 status: draft
 ---
-`async for` loops stop when the async iterator raises `StopAsyncIteration`; [[anext()]] raises it when you call it on a finished iterator without a default.
+`async for` loops stop when the async iterator raises `StopAsyncIteration`. [[anext()]] raises it when you call it on a finished iterator without a default.
 
 ```python
 import asyncio

@@ -1,11 +1,11 @@
 ---
 title: OverflowError
-summary: Raised when a number is too big to represent, typically a float result or a float conversion.
+summary: Raised when a number is too big to represent, usually a float result or a float conversion.
 parent: ArithmeticError
 related: [float, int, ArithmeticError]
 status: draft
 ---
-Python's integers never overflow: they just grow. Floats have a maximum (about `1.8e308`), and some operations that would go past it raise `OverflowError`.
+Python's integers never overflow. They just grow. Floats have a maximum (about `1.8e308`), and some operations that would go past it raise `OverflowError`.
 
 ```python
 print(2 ** 2000 > 0)
@@ -32,4 +32,4 @@ Traceback (most recent call last):
 OverflowError: int too large to convert to float
 ```
 
-Plain float arithmetic like `1e308 * 10` doesn't raise; it gives `inf`. The fix is usually to keep numbers as ints, use logarithms, or use the `decimal` module.
+Plain float arithmetic like `1e308 * 10` doesn't raise. It gives `inf`. The fix is usually to keep numbers as ints, use logarithms, or use the `decimal` module.

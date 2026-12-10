@@ -26,4 +26,4 @@ asyncio.run(main())
 gave up after 0.05s
 ```
 
-The fix depends on the cause: retry, raise the limit, or tell the user the service is slow or unreachable.
+The fix depends on the cause: try again, raise the limit, or tell the user the service is slow or can't be reached.

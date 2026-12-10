@@ -5,7 +5,7 @@ parent: OSError
 related: [OSError, open(), FileNotFoundError]
 status: draft
 ---
-You tried to read, write or run something your user account isn't allowed to, like a system file, or a file another program has locked (common on Windows when a file is open in Excel).
+You tried to read, write or run something your user account isn't allowed to. It might be a system file, or a file another program has locked (common on Windows when a file is open in Excel).
 
 ```python norun
 open("/etc/shadow")
@@ -28,4 +28,4 @@ PermissionError - [Errno 13] Permission denied: 'report.xlsx'
 
 - Close the file in other programs.
 - Write somewhere you own: your home folder, not the system or program folders.
-- Check the file's permissions; avoid reaching for `sudo` or "run as administrator" unless you understand why it's needed.
+- Check the file's permissions. Don't use `sudo` or "run as administrator" unless you understand why it's needed.

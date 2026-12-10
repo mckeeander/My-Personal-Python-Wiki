@@ -5,7 +5,7 @@ parent: UnicodeError
 related: [UnicodeEncodeError, bytes.decode(), open()]
 status: draft
 ---
-Most often you open a file with the wrong encoding, e.g. a file saved in Windows' cp1252 read as UTF-8, or a binary file (an image) read as text.
+Usually you've opened a file with the wrong encoding. For example, a file saved in Windows' cp1252 read as UTF-8, or a binary file (like an image) read as text.
 
 ```python
 data = "café".encode("cp1252")

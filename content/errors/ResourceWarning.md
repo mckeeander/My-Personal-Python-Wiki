@@ -5,7 +5,7 @@ parent: Warning
 related: [with, open(), Warning]
 status: draft
 ---
-When a file object is garbage-collected while still open, Python closes it for you, but emits a `ResourceWarning` because relying on that is sloppy. It's hidden by default; turn it on with `python -W default` or `-X dev`.
+When a file object is garbage-collected while it's still open, Python closes it for you. It also gives a `ResourceWarning`, because you shouldn't rely on that. The warning is hidden by default. Turn it on with `python -W default` or `-X dev`.
 
 ```python
 import gc, warnings
@@ -21,7 +21,7 @@ print(caught[0].category.__name__)
 ResourceWarning
 ```
 
-The cure is a [[with]] block, which closes the file even if an error happens:
+The fix is a [[with]] block, which closes the file even if an error happens:
 
 ```python
 with open("log.txt", "w") as f:

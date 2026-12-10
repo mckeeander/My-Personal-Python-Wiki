@@ -5,7 +5,7 @@ signature: BaseException(*args)
 related: [Exception, KeyboardInterrupt, SystemExit, raise]
 status: draft
 ---
-Every exception in Python inherits from `BaseException`. Directly below it sit [[Exception]] (ordinary errors) and a few special signals that are **not** errors: [[KeyboardInterrupt]], [[SystemExit]] and [[GeneratorExit]].
+Every exception in Python inherits from `BaseException`. Right below it are [[Exception]] (ordinary errors) and a few special signals that are **not** errors: [[KeyboardInterrupt]], [[SystemExit]] and [[GeneratorExit]].
 
 ```python
 err = ValueError("bad value", 42)
@@ -24,7 +24,7 @@ Every exception keeps its constructor arguments in `.args`.
 
 ## Notes and tracebacks
 
-Since 3.11 you can attach extra notes to an exception; they're printed under its message.
+Since 3.11 you can attach extra notes to an exception. They're printed under its message.
 
 ```python
 try:
@@ -43,4 +43,4 @@ except ValueError as err:
 
 ## Why not catch `BaseException`?
 
-`except BaseException:` (or a bare `except:`) also swallows Ctrl+C and `sys.exit()`, so the program can't be stopped. Catch `Exception` unless you really mean "absolutely everything", and even then re-raise.
+`except BaseException:` (or a bare `except:`) also catches Ctrl+C and `sys.exit()`, so the program can't be stopped. Catch `Exception` unless you really mean everything, and even then, raise it again.

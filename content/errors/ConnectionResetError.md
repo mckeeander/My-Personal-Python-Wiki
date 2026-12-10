@@ -5,7 +5,7 @@ parent: ConnectionError
 related: [ConnectionError, BrokenPipeError]
 status: draft
 ---
-The connection was working, then the other end slammed it shut (a "reset"), maybe because the server crashed, restarted, or decided the client was misbehaving.
+The connection was working, then the other end suddenly closed it (a "reset"). Maybe the server crashed or restarted, or it decided the client was misbehaving.
 
 ```python
 import errno
@@ -17,4 +17,4 @@ print(type(err).__name__, "-", err)
 ConnectionResetError - [Errno 104] Connection reset by peer
 ```
 
-Network code typically handles it by reconnecting and retrying.
+Network code usually handles it by reconnecting and trying again.

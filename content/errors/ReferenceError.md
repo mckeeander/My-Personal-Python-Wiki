@@ -5,7 +5,7 @@ parent: Exception
 related: [identity, MemoryError]
 status: draft
 ---
-A *weak reference* points at an object without keeping it alive. A `weakref.proxy` acts like the object, until the object is gone; then using the proxy raises `ReferenceError`.
+A *weak reference* points at an object without keeping it alive. A `weakref.proxy` acts like the object until the object is gone. After that, using the proxy raises `ReferenceError`.
 
 ```python
 import weakref

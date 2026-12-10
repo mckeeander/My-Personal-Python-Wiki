@@ -5,7 +5,7 @@ parent: Warning
 related: [bytes, str, Warning]
 status: draft
 ---
-In Python 3, `b"hi" == "hi"` is simply `False`, which can hide a bug: you meant to compare text, but one side was bytes. Running with `-b` makes Python warn about it.
+In Python 3, `b"hi" == "hi"` is `False`. This can hide a bug: you meant to compare text, but one side was bytes. Running with `-b` makes Python warn about it.
 
 ```python
 print(b"hi" == "hi")

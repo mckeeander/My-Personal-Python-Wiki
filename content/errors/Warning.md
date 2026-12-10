@@ -5,7 +5,7 @@ parent: Exception
 related: [UserWarning, DeprecationWarning, Exception]
 status: draft
 ---
-A warning says "this works, but you should know something". By default Python prints it to stderr and carries on. Warnings are classes in the exception tree, so they can be filtered, recorded, or **turned into real errors**.
+A warning means the code works, but there's something you should know. By default, Python prints it to stderr and carries on. Warnings are classes in the exception tree, so they can be filtered, recorded, or **turned into real errors**.
 
 ```python
 import warnings
@@ -25,11 +25,11 @@ print(caught[0].category.__name__, "-", caught[0].message)
 DeprecationWarning - old_add() is deprecated, use +
 ```
 
-`stacklevel=2` blames the line that *called* `old_add`, which is the line the user needs to change.
+`stacklevel=2` points at the line that *called* `old_add`, which is the line the user needs to change.
 
 ## Warnings as errors
 
-The `"error"` filter raises warnings like exceptions. Useful in tests, so nothing gets ignored:
+The `"error"` filter raises warnings like exceptions. This is useful in tests, so nothing gets ignored:
 
 ```python
 import warnings

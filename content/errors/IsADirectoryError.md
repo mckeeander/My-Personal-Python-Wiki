@@ -17,4 +17,4 @@ Traceback (most recent call last):
 IsADirectoryError: [Errno 21] Is a directory: 'data'
 ```
 
-You probably meant a file *inside* the folder (`data/scores.csv`), or wanted to list it with `os.listdir()` or `Path("data").iterdir()`. On Windows the same mistake usually raises [[PermissionError]] instead.
+You probably meant a file *inside* the folder (`data/scores.csv`), or you wanted to list the folder with `os.listdir()` or `Path("data").iterdir()`. On Windows, the same mistake usually raises [[PermissionError]] instead.

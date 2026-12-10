@@ -5,7 +5,7 @@ parent: Exception
 related: [NotImplementedError, RecursionError, Exception]
 status: draft
 ---
-`RuntimeError` is the catch-all built-in error. Python raises it for assorted "you can't do that right now" situations. The most common one: changing a dict or set's size while looping over it.
+`RuntimeError` is the catch-all built-in error. Python raises it for various "you can't do that right now" situations. The most common one is changing a dict or set's size while looping over it.
 
 ```python
 scores = {"Ana": 9, "Ben": 4, "Cal": 7}
@@ -36,4 +36,4 @@ print({k: v for k, v in {"x": 1, "y": 9}.items() if v >= 5})
 {'y': 9}
 ```
 
-When raising errors in your own code, prefer a more specific type (or your own class) over `RuntimeError`.
+When you raise errors in your own code, use a more specific type (or your own class) instead of `RuntimeError`.

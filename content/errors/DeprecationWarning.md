@@ -5,7 +5,7 @@ parent: Warning
 related: [PendingDeprecationWarning, FutureWarning, Warning]
 status: draft
 ---
-"Deprecated" means "still works, but stop using it". By default these warnings are **only shown** for code in your main script (`__main__`) and in tests, not for code inside libraries, so end users aren't bothered.
+"Deprecated" means "still works, but stop using it". By default, these warnings are **only shown** for code in your main script (`__main__`) and in tests. They're hidden for code inside libraries, so end users don't see them.
 
 ```python
 import warnings

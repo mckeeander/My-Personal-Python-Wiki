@@ -5,7 +5,7 @@ parent: Exception
 related: [input(), open()]
 status: draft
 ---
-`input()` raises `EOFError` when there's no more input at all: the user pressed Ctrl+D (Ctrl+Z then Enter on Windows), or the program's input came from a file or pipe that ran out.
+`input()` raises `EOFError` when there's no more input at all. Either the user pressed Ctrl+D (Ctrl+Z then Enter on Windows), or the program's input came from a file or pipe that ran out.
 
 ```python
 import io, sys
@@ -21,7 +21,7 @@ Traceback (most recent call last):
 EOFError: EOF when reading a line
 ```
 
-(The example swaps `sys.stdin` for a one-line string so it can run unattended.)
+(The example replaces `sys.stdin` with a one-line string so it can run on its own.)
 
 ## Handling it
 
@@ -34,4 +34,4 @@ while True:
         break
 ```
 
-Reading files doesn't raise `EOFError`: `file.read()` just returns `""` at the end.
+Reading files doesn't raise `EOFError`. `file.read()` returns `""` at the end.

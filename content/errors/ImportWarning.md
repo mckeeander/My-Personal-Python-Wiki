@@ -5,7 +5,7 @@ parent: Warning
 related: [import, ModuleNotFoundError, Warning]
 status: draft
 ---
-Raised by the import machinery for things like a misconfigured import hook. It's ignored by default and almost only matters to people writing custom importers.
+The import system raises it for things like a badly set up import hook. It's ignored by default and almost only matters to people writing custom importers.
 
 ```python
 print(issubclass(ImportWarning, Warning))

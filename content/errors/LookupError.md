@@ -5,7 +5,7 @@ parent: Exception
 related: [IndexError, KeyError]
 status: draft
 ---
-You'll never see a plain `LookupError`; you'll see [[IndexError]] (bad position in a sequence) or [[KeyError]] (missing key in a mapping). Catch `LookupError` to handle both.
+You'll never see a plain `LookupError`. You'll see [[IndexError]] (bad position in a sequence) or [[KeyError]] (missing key in a mapping). Catch `LookupError` to handle both.
 
 ```python
 def safe_get(container, where):

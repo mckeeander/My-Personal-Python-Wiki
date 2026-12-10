@@ -1,6 +1,6 @@
 ---
 title: ExceptionGroup
-summary: Several ordinary exceptions raised together, e.g. by concurrent tasks; handled with except*.
+summary: Several ordinary exceptions raised together, for example by tasks running at the same time. Handled with except*.
 signature: ExceptionGroup(message, exceptions)
 since: 3.11
 parent: BaseExceptionGroup
@@ -9,7 +9,7 @@ status: draft
 ---
 When several things fail at once, for example tasks in an `asyncio.TaskGroup`, Python raises them together as one `ExceptionGroup`. It inherits from both [[BaseExceptionGroup]] and [[Exception]].
 
-`except*` (note the star) picks out the exceptions of one type from the group, and can be used several times.
+`except*` (with a star) picks out the exceptions of one type from the group. You can use it several times.
 
 ```python
 try:

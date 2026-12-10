@@ -17,4 +17,4 @@ Traceback (most recent call last):
 NotADirectoryError: [Errno 20] Not a directory: 'notes.txt'
 ```
 
-It also appears for paths like `notes.txt/extra`, where something that should be a folder is actually a file. Check with `os.path.isdir()` or `Path.is_dir()`.
+It also appears for paths like `notes.txt/extra`, where something that should be a folder is a file. Check with `os.path.isdir()` or `Path.is_dir()`.

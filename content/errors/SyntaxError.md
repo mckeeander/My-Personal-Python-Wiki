@@ -5,7 +5,7 @@ parent: Exception
 related: [IndentationError, TabError, keyword]
 status: draft
 ---
-Python reads the whole file first. If the grammar is broken anywhere, it stops with `SyntaxError` and **no line runs**, not even the ones above the mistake.
+Python reads the whole file first. If the grammar is broken anywhere, it stops with `SyntaxError` and **no line runs**, not even the lines above the mistake.
 
 ```python
 print("this never prints")
@@ -20,7 +20,7 @@ if score > 10
 SyntaxError: expected ':'
 ```
 
-The caret `^` points to where Python noticed the problem. The real mistake is often just *before* it, or on the line above (an unclosed bracket shows up at the next line).
+The caret `^` points to where Python noticed the problem. The real mistake is often just *before* it, or on the line above. For example, an unclosed bracket shows up on the next line.
 
 ## Common causes
 
@@ -34,7 +34,7 @@ The caret `^` points to where Python noticed the problem. The real mistake is of
 
 ## Catching it
 
-Since the error happens while *reading* code, you can only catch it when compiling code from a string:
+The error happens while Python is *reading* code, so you can only catch it when compiling code from a string:
 
 ```python
 try:

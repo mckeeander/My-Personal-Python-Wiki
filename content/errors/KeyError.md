@@ -50,7 +50,7 @@ None
 0
 ```
 
-**3. Catch it** with [[try]] when a missing key is truly unusual:
+**3. Catch it** with [[try]] when a missing key is unusual:
 
 ```python
 ages = {"Ana": 31}
@@ -66,6 +66,6 @@ missing key: 'Cal'
 
 ## Common causes
 
-- A typo or different capitalisation: `"cal"` is not `"Cal"`.
+- A typo or different capitalisation: `"cal"` isn't `"Cal"`.
 - The key is a different type: `1` and `"1"` are different keys.
-- Reading a key before it was ever added.
+- Reading a key before it was added.

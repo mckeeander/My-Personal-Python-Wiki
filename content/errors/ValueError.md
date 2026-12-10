@@ -1,6 +1,6 @@
 ---
 title: ValueError
-summary: Raised when a value is the right type but an unacceptable value, like int("abc").
+summary: Raised when a value is the right type but not an acceptable value, like int("abc").
 parent: Exception
 related: [TypeError, int(), str.index()]
 status: draft
@@ -17,7 +17,7 @@ Traceback (most recent call last):
 ValueError: invalid literal for int() with base 10: 'forty-two'
 ```
 
-A string *is* the right type for `int()`; this particular string just can't be converted.
+A string *is* the right type for `int()`. This particular string just can't be converted.
 
 ## Other common ones
 

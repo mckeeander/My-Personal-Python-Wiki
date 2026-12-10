@@ -5,7 +5,7 @@ parent: RuntimeError
 related: [NotImplemented, class, RuntimeError]
 status: draft
 ---
-A base class can define a method that only exists to be overridden. Raising `NotImplementedError` in it makes forgetting to override it a loud error.
+A base class can define a method that only exists to be overridden. When the method raises `NotImplementedError`, forgetting to override it becomes a clear error.
 
 ```python
 class Shape:
@@ -33,6 +33,6 @@ Traceback (most recent call last):
 NotImplementedError: subclasses must define area()
 ```
 
-The `abc` module's `@abstractmethod` is the stricter version: it stops you even *creating* a `Circle` until `area` exists.
+The `abc` module's `@abstractmethod` is stricter: it stops you from even *creating* a `Circle` until `area` exists.
 
-Don't mix it up with [[NotImplemented]], the value operator methods **return**.
+Don't confuse it with [[NotImplemented]], the value that operator methods **return**.

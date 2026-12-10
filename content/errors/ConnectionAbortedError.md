@@ -5,7 +5,7 @@ parent: ConnectionError
 related: [ConnectionError, ConnectionResetError]
 status: draft
 ---
-Similar to [[ConnectionResetError]], but the connection was cancelled, often by your own operating system or a firewall, rather than reset by the peer. It's far more common on Windows.
+It's similar to [[ConnectionResetError]], but here the connection was cancelled instead of reset by the other side. Often your own operating system or a firewall cancelled it. It's much more common on Windows.
 
 ```python
 import errno

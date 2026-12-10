@@ -5,7 +5,7 @@ parent: Warning
 related: [async, Warning]
 status: draft
 ---
-The most common one for learners: calling an `async def` function without `await` creates a coroutine that never runs.
+The one learners see most: calling an `async def` function without `await` creates a coroutine that never runs.
 
 ```python
 import gc, warnings

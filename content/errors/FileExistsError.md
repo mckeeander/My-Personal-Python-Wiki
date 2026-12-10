@@ -21,7 +21,7 @@ It also comes from `open(path, "x")`, the "create, but never overwrite" mode.
 
 ## How to fix it
 
-Most folder-making functions have an option to accept an existing folder:
+Most functions that make folders have an option to accept a folder that already exists:
 
 ```python
 import os

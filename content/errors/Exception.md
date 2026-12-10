@@ -6,7 +6,7 @@ parent: BaseException
 related: [BaseException, try, except, raise]
 status: draft
 ---
-Nearly every error you'll meet inherits from `Exception`. That makes `except Exception` the widest *reasonable* catch: it handles all errors but lets Ctrl+C and `sys.exit()` through.
+Almost every error you'll see inherits from `Exception`. That makes `except Exception` the widest *reasonable* catch: it handles all errors but lets Ctrl+C and `sys.exit()` through.
 
 ```python
 for bad in ["int('x')", "[][0]", "{}['k']", "1/0"]:
@@ -45,4 +45,4 @@ need 25 more | 25
 
 ## Gotcha: catching everything hides bugs
 
-`except Exception:` around a big block catches typos and logic errors too. Use it at the very top of a program (to log and keep running), and catch specific types everywhere else.
+`except Exception:` around a big block catches typos and logic errors too. Use it at the very top of a program (to log the error and keep running). Catch specific types everywhere else.

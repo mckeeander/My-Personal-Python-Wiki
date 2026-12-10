@@ -5,7 +5,7 @@ parent: Warning
 related: [Warning, DeprecationWarning]
 status: draft
 ---
-Libraries and your own code use `UserWarning` for general "heads up" messages.
+Libraries and your own code use `UserWarning` for general warnings.
 
 ```python
 import warnings
@@ -20,7 +20,7 @@ print(w.category.__name__, "-", w.message)
 UserWarning - no data file found, using defaults
 ```
 
-Run normally, it prints to stderr like this, and the program continues:
+When you run it normally, it prints to stderr like this, and the program keeps going:
 
 ```text
 script.py:2: UserWarning: no data file found, using defaults

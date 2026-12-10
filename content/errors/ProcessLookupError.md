@@ -16,4 +16,4 @@ Traceback (most recent call last):
 ProcessLookupError: [Errno 3] No such process
 ```
 
-Signal `0` doesn't do anything to a process; it's a common way to ask "does this process exist?". Usually the process has already finished by the time you look for it.
+Signal `0` doesn't do anything to a process. It's a common way to check whether a process exists. Usually the process has already finished by the time you look for it.

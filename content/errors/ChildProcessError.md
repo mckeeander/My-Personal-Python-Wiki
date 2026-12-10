@@ -1,6 +1,6 @@
 ---
 title: ChildProcessError
-summary: Raised when an operation on a child process fails, e.g. waiting when there are no children.
+summary: Raised when an operation on a child process fails, like waiting when there are no children.
 parent: OSError
 related: [ProcessLookupError, OSError]
 status: draft
@@ -16,4 +16,4 @@ Traceback (most recent call last):
 ChildProcessError: [Errno 10] No child processes
 ```
 
-`os.waitpid(-1, 0)` waits for *any* child process, and this program started none. In everyday code you'd use the `subprocess` module, which manages child processes for you.
+`os.waitpid(-1, 0)` waits for *any* child process, but this program started none. In everyday code you'd use the `subprocess` module, which manages child processes for you.

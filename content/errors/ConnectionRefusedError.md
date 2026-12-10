@@ -19,4 +19,4 @@ Traceback (most recent call last):
 ConnectionRefusedError: [Errno 111] Connection refused
 ```
 
-Usual causes: the server isn't started, it's on a different port, or it's only listening on a different address. If nothing answers at all, you get a [[TimeoutError]] instead.
+Usually the server isn't started, it's on a different port, or it's only listening on a different address. If nothing answers at all, you get a [[TimeoutError]] instead.

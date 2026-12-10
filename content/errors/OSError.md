@@ -7,7 +7,7 @@ parent: Exception
 related: [FileNotFoundError, PermissionError, open()]
 status: draft
 ---
-Anything that goes wrong talking to the operating system raises an `OSError` subclass. The exception carries the system's error number (`errno`), its description (`strerror`) and, for file problems, the `filename`.
+When anything goes wrong talking to the operating system, Python raises an `OSError` subclass. The exception carries the system's error number (`errno`), its description (`strerror`) and, for file problems, the `filename`.
 
 ```python
 import errno
@@ -25,7 +25,7 @@ True No such file or directory no_such_file.txt
 
 ## Python picks the subclass for you
 
-Creating an `OSError` with an error number automatically gives the matching subclass. That's why you can catch specific problems like [[FileNotFoundError]] instead of checking numbers.
+When you create an `OSError` with an error number, you get the matching subclass. That's why you can catch specific problems like [[FileNotFoundError]] instead of checking numbers.
 
 ```python
 import errno

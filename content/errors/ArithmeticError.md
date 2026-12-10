@@ -5,7 +5,7 @@ parent: Exception
 related: [ZeroDivisionError, OverflowError, FloatingPointError]
 status: draft
 ---
-You won't see `ArithmeticError` itself; you'll see one of its three children. Catching it catches all of them at once.
+You won't see `ArithmeticError` itself. You'll see one of its three children. Catching it catches all of them at once.
 
 ```python nobrowser
 for expr in ["1 / 0", "10.0 ** 400"]:

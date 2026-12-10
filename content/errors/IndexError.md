@@ -37,4 +37,4 @@ empty
 []
 ```
 
-Slicing never raises `IndexError`, so `items[:1]` safely gives "the first item, if any" as a list. Looping directly (`for item in items`) avoids indexes entirely.
+Slicing never raises `IndexError`, so `items[:1]` gives "the first item, if there is one" as a list. Looping directly (`for item in items`) avoids indexes completely.

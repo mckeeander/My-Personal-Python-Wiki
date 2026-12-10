@@ -18,7 +18,7 @@ FileNotFoundError: [Errno 2] No such file or directory: 'settings.json'
 
 ## The usual cause: the working directory
 
-A relative path like `"settings.json"` is looked up in the folder you **ran Python from**, not the folder the script lives in. Build paths from the script's own location instead:
+Python looks for a relative path like `"settings.json"` in the folder you **ran Python from**, not the folder the script is in. Build paths from the script's own location instead:
 
 ```python norun
 from pathlib import Path

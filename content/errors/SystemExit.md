@@ -1,11 +1,11 @@
 ---
 title: SystemExit
-summary: Raised by sys.exit() to end the program; its argument becomes the exit code.
+summary: Raised by sys.exit() to end the program. Its argument becomes the exit code.
 parent: BaseException
 related: [KeyboardInterrupt, BaseException, finally]
 status: draft
 ---
-`sys.exit()` doesn't stop Python instantly: it raises `SystemExit`. That means `finally` blocks and `with` clean-ups still run on the way out.
+`sys.exit()` doesn't stop Python instantly. It raises `SystemExit`, so `finally` blocks and `with` clean-ups still run on the way out.
 
 ```python
 import sys

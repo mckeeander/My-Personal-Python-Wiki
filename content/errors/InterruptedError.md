@@ -1,11 +1,11 @@
 ---
 title: InterruptedError
-summary: Raised when a system call is interrupted by a signal. Python retries automatically, so it's rare.
+summary: Raised when a signal interrupts a system call. Python retries for you, so it's rare.
 parent: OSError
 related: [OSError, KeyboardInterrupt]
 status: draft
 ---
-A signal arriving in the middle of a slow system call (like reading from a pipe) used to cut it short with `InterruptedError`. Since Python 3.5, most calls are simply retried, so you'll almost never see it.
+When a signal arrived in the middle of a slow system call (like reading from a pipe), the call used to stop with `InterruptedError`. Since Python 3.5, most calls are retried, so you'll almost never see it.
 
 ```python
 import errno
