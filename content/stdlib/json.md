@@ -7,9 +7,9 @@ related: [dict, list, Files, csv, pathlib]
 order: 06
 status: draft
 ---
-**JSON** is a text format for data. It looks almost like Python dicts and lists, which is why it's so easy to use from Python. Web APIs send it, many config files are written in it, and it's a simple way to save data to a file.
+**JSON** is a text format for data. It looks almost like Python dicts and lists, so it's easy to use from Python. Web APIs send it, many config files are written in it, and it's a simple way to save data to a file.
 
-The module has four main functions. The ones ending in **s** work with **s**trings; the others work with files.
+The module has four main functions. The ones ending in **s** work with **s**trings. The others work with files.
 
 | Python | JSON |
 |---|---|
@@ -22,7 +22,7 @@ The module has four main functions. The ones ending in **s** work with **s**trin
 
 ### json.dumps()
 
-Turns a Python value into a JSON string. `indent` makes it readable; `sort_keys` puts the keys in order.
+Turns a Python value into a JSON string. `indent` makes it readable. `sort_keys` puts the keys in order.
 
 ```python
 import json
@@ -113,7 +113,7 @@ print(json.loads(json.dumps({1: (2, 3)})))
 
 ## Things JSON can't hold
 
-Sets, dates and your own objects have no JSON form, so `dumps` refuses them. Convert them first, for example a set to a sorted list.
+Sets, dates and your own objects have no JSON form, so `dumps` won't accept them. Convert them first, for example a set to a sorted list.
 
 ```python
 import json

@@ -10,7 +10,7 @@ The [[dataclass]] page covers the basics: `@dataclass` reads your class's type h
 
 ### dataclasses.dataclass
 
-The decorator itself. Each annotated class attribute becomes a field; give one a value and that's its default.
+The decorator itself. Each class attribute with a type hint becomes a field. When you give one a value, that's its default.
 
 ```python
 from dataclasses import dataclass
@@ -32,7 +32,7 @@ Options go in brackets: `@dataclass(frozen=True, order=True)`. Both are shown fu
 
 ### dataclasses.field()
 
-Fine-tunes one field. Its most important use is giving a **mutable** default, like an empty list. A plain `= []` would be shared by every object, so dataclasses refuse it:
+Adjusts one field. It's mainly used for a **mutable** default, like an empty list. A plain `= []` would be shared by every object, so dataclasses don't allow it:
 
 ```python
 from dataclasses import dataclass
@@ -70,7 +70,7 @@ Cart(items=['milk']) Cart(items=[])
 
 ### dataclasses.asdict()
 
-Turns a dataclass object into a dict, including any dataclasses nested inside it. Handy right before [[json]].
+Turns a dataclass object into a dict, including any dataclasses nested inside it. It's useful right before [[json]].
 
 ```python
 from dataclasses import asdict, dataclass
@@ -108,7 +108,7 @@ print(astuple(Point(3, 4)))
 
 ### dataclasses.replace()
 
-Makes a copy with some fields changed. It's the way to "change" a frozen dataclass.
+Makes a copy with some fields changed. This is how you "change" a frozen dataclass.
 
 ```python
 from dataclasses import dataclass, replace
@@ -190,7 +190,7 @@ print(sorted([Version(1, 10), Version(1, 2), Version(0, 9)]))
 
 ## `__post_init__`
 
-The generated `__init__` calls `__post_init__` at the end, if you write one. Use it to check or work out values.
+The generated `__init__` calls `__post_init__` at the end, if you write one. Use it to check values or work out new ones.
 
 ```python
 from dataclasses import dataclass, field

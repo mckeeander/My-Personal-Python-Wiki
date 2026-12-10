@@ -9,7 +9,7 @@ status: draft
 ---
 A **CSV** file ("comma-separated values") is a table saved as plain text: one row per line, with commas between the columns. Spreadsheets can open and save it, so it's a common way to move data around.
 
-Why not just `line.split(",")`? Because a value can itself contain a comma or a quote, and then CSV wraps it in quotes. The `csv` module handles those rules for you.
+Why not use `line.split(",")`? A value can contain a comma or a quote, and then CSV wraps it in quotes. The `csv` module handles those rules for you.
 
 > **Always open CSV files with `newline=""`.** The module handles line endings itself. Without it, you can get blank lines between rows on Windows.
 
@@ -76,7 +76,7 @@ Paris,"has, a comma"
 Rome,"say ""ciao"""
 ```
 
-Inside quotes, a quote mark is written twice: that's the CSV rule, not a bug.
+Inside quotes, a quote mark is written twice. That's the CSV rule, not a bug.
 
 ### csv.DictWriter
 

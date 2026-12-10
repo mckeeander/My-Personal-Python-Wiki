@@ -6,7 +6,7 @@ related: [os, Modules, Virtual environments, print()]
 order: 11
 status: draft
 ---
-`sys` is about **Python itself** while your program runs: how it was started, which version it is, where it looks for modules, and how to stop. ([[os]] is about the operating system around it.)
+`sys` is about **Python itself** while your program runs: how it was started, which version it is, where it looks for modules, and how to stop it. ([[os]] is about the operating system around it.)
 
 ### sys.argv
 
@@ -28,11 +28,11 @@ Running `python greet.py Ana` prints:
 hello Ana
 ```
 
-For anything beyond one or two arguments, the `argparse` module builds proper options and `--help` for you.
+For more than one or two arguments, use the `argparse` module. It builds proper options and `--help` for you.
 
 ### sys.exit()
 
-Stops the program. `sys.exit()` or `sys.exit(0)` means "finished fine"; any other number means something went wrong. A string is printed to the error output and counts as a failure.
+Stops the program. `sys.exit()` or `sys.exit(0)` means it finished fine. Any other number means something went wrong. A string is printed to the error output and counts as a failure.
 
 ```python
 import sys
@@ -69,7 +69,7 @@ True
 
 ### sys.path
 
-The list of folders Python searches, in order, when you `import` something. The first match wins, which is why naming your own file `random.py` hides the real [[random]] module.
+The list of folders Python searches, in order, when you `import` something. The first match wins. That's why naming your own file `random.py` hides the real [[random]] module.
 
 ```python
 import sys
@@ -83,7 +83,7 @@ list True
 
 ### sys.stderr
 
-The **error output**. It shows up in the terminal like normal output but is a separate stream, so error messages still appear when normal output is sent to a file. `sys.stdout` is the normal output that [[print()]] uses; `sys.stdin` is the input.
+The **error output**. It shows in the terminal like normal output, but it's a separate stream, so error messages still appear when normal output is sent to a file. `sys.stdout` is the normal output that [[print()]] uses. `sys.stdin` is the input.
 
 ```python
 import sys
@@ -96,7 +96,7 @@ print("warning: using defaults", file=sys.stderr)
 result: 42
 ```
 
-The warning isn't in the output above: it went to the error stream.
+The warning isn't in the output above, because it went to the error stream.
 
 ### sys.getrecursionlimit()
 
@@ -114,7 +114,7 @@ print(sys.getrecursionlimit())
 
 ### sys.getsizeof()
 
-Roughly how many bytes an object takes in memory. Exact numbers vary between Python versions and computers, so compare rather than memorise them.
+Roughly how many bytes an object takes in memory. The exact numbers vary between Python versions and computers, so compare them instead of memorising them.
 
 ```python
 import sys
@@ -144,4 +144,4 @@ print(sys.platform in {"linux", "darwin", "win32"})
 True
 ```
 
-Press **run** on this one and you'll get `False`: the Python running in your browser reports `"emscripten"`, the platform for code compiled to WebAssembly.
+If you press **run** on this one, you'll get `False`. The Python running in your browser reports `"emscripten"`, the platform for code compiled to WebAssembly.

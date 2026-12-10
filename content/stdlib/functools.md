@@ -10,7 +10,7 @@ status: draft
 
 ### functools.cache()
 
-Remembers each result, so calling the function again with the same arguments returns the saved answer instead of working it out again. New in Python 3.9.
+Remembers each result. When you call the function again with the same arguments, it returns the saved answer instead of working it out again. New in Python 3.9.
 
 ```python
 from functools import cache
@@ -34,9 +34,9 @@ The arguments must be [[hashable]], because they're used as dict keys behind the
 
 ### functools.lru_cache()
 
-The same as `cache`, but it can keep only the `maxsize` most recently used results so memory can't grow forever. `lru_cache(maxsize=None)` is exactly `cache`.
+The same as `cache`, but it can keep only the `maxsize` most recently used results, so memory can't grow forever. `lru_cache(maxsize=None)` is the same as `cache`.
 
-It turns a slow [[Recursion|recursive]] function into a fast one: without the cache, `fib(80)` would take billions of calls.
+It turns a slow [[Recursion|recursive]] function into a fast one. Without the cache, `fib(80)` would take billions of calls.
 
 ```python
 from functools import lru_cache
@@ -86,11 +86,11 @@ print(reduce(lambda total, n: total * n, [1, 2, 3, 4]))
 24
 ```
 
-Often a built-in says it more clearly: [[sum()]], [[max()]], `math.prod()` or `"".join()`. Reach for `reduce` when none of those fit.
+Often a built-in says it more clearly: [[sum()]], [[max()]], `math.prod()` or `"".join()`. Use `reduce` when none of those fit.
 
 ### functools.wraps()
 
-Use it inside every decorator you write. A decorator swaps your function for a `wrapper`, so without `@wraps` the function's name and docstring become the wrapper's.
+Use it inside every decorator you write. A decorator replaces your function with a `wrapper`, so without `@wraps`, the function's name and docstring become the wrapper's.
 
 ```python
 from functools import wraps
@@ -113,7 +113,7 @@ print(greet("ana"), greet.__name__, greet.__doc__)
 HELLO ANA greet Say hello.
 ```
 
-Remove the `@wraps(func)` line and `greet.__name__` prints `wrapper` instead, which makes error messages and debugging confusing.
+If you remove the `@wraps(func)` line, `greet.__name__` prints `wrapper` instead. That makes error messages and debugging confusing.
 
 ### functools.cached_property()
 
@@ -144,7 +144,7 @@ calculating
 
 ### functools.total_ordering()
 
-Write `__eq__` and one of `__lt__`, `__le__`, `__gt__` or `__ge__`; this class decorator fills in the other comparisons for you.
+Write `__eq__` and one of `__lt__`, `__le__`, `__gt__` or `__ge__`. This class decorator fills in the other comparisons for you.
 
 ```python
 from functools import total_ordering

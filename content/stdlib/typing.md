@@ -6,9 +6,9 @@ related: [Type hints, dataclasses, enum, collections]
 order: 12
 status: draft
 ---
-[[Type hints]] say what types a function expects and returns. Simple hints need nothing imported: `int`, `str`, `list[str]`, `dict[str, int]`, `int | None`. The `typing` module adds the pieces for describing everything else.
+[[Type hints]] say what types a function expects and returns. Simple hints don't need an import: `int`, `str`, `list[str]`, `dict[str, int]`, `int | None`. The `typing` module adds the pieces for describing everything else.
 
-> **Hints aren't checked when the code runs.** Python stores them and moves on. A separate tool, a **type checker** such as mypy or Pyright (built into most editors), reads them and warns you about mistakes before you run anything.
+> **Hints aren't checked when the code runs.** Python stores them and moves on. A separate tool called a **type checker**, such as mypy or Pyright (built into most editors), reads them and warns you about mistakes before you run anything.
 
 ```python
 from typing import Literal
@@ -27,7 +27,7 @@ mode is purple
 
 ### typing.Optional
 
-`Optional[X]` means "an `X` or `None`". Since Python 3.10 the shorter `X | None` means the same and is what most new code uses.
+`Optional[X]` means "an `X` or `None`". Since Python 3.10, the shorter `X | None` means the same thing, and most new code uses it.
 
 ```python
 def find(name: str, names: list[str]) -> int | None:
@@ -44,7 +44,7 @@ int | None
 
 ### typing.Union
 
-`Union[X, Y]` means "an `X` or a `Y`": the older spelling of `X | Y`.
+`Union[X, Y]` means "an `X` or a `Y`". It's the older way to write `X | Y`.
 
 ```python
 def double(value: int | str) -> int | str:
@@ -59,7 +59,7 @@ print(double(4), double("ab"))
 
 ### typing.Any
 
-Turns checking off for one value: anything goes, and anything can be done with it. Useful while you're sketching, but every `Any` is a spot the checker can't help you.
+Turns checking off for one value: it can be anything, and you can do anything with it. It's useful while you're sketching, but the checker can't help you anywhere you use `Any`.
 
 ```python
 from typing import Any
@@ -82,7 +82,7 @@ Only these exact values are allowed, as in the `set_mode` example at the top.
 
 ### typing.Callable
 
-A function (or anything you can call). `Callable[[int], str]` means "takes one `int`, returns a `str`". New code imports it from `collections.abc`; `typing.Callable` is the older home of the same thing.
+A function (or anything you can call). `Callable[[int], str]` means "takes one `int` and returns a `str`". New code imports it from `collections.abc`. `typing.Callable` is the older place for the same thing.
 
 ```python
 from collections.abc import Callable
@@ -99,7 +99,7 @@ print(apply(lambda n: n * 10, 4))
 
 ### typing.TypedDict
 
-Describes a dict with fixed keys, each with its own type. At runtime it's a plain dict; the checker makes sure the keys and value types are right.
+Describes a dict with fixed keys, each with its own type. When the code runs, it's a plain dict. The checker makes sure the keys and value types are right.
 
 ```python
 from typing import TypedDict
@@ -139,7 +139,7 @@ For records you'll change, a [[dataclass]] is usually a better fit.
 
 ### typing.Protocol
 
-Describes what an object must be able to **do**, not what class it is: [[duck typing]] that the checker understands. `Dog` below never mentions `Greeter`, yet it fits because it has a matching `greet` method.
+Describes what an object must be able to **do**, not what class it is. It's [[duck typing]] that the checker understands. `Dog` below never mentions `Greeter`, but it fits because it has a matching `greet` method.
 
 ```python
 from typing import Protocol
@@ -163,7 +163,7 @@ woof
 
 ### typing.TypeVar
 
-A placeholder type, so a hint can say "whatever type goes in comes back out". Since Python 3.12 you write the placeholder in square brackets after the function name instead.
+A placeholder type, so a hint can say "whatever type goes in comes back out". Since Python 3.12, you write the placeholder in square brackets after the function name instead.
 
 ```python
 def first[T](items: list[T]) -> T:
@@ -180,7 +180,7 @@ The checker now knows `first([3, 1, 2])` is an `int` and `first(["a", "b"])` is 
 
 ### typing.Final
 
-A name that shouldn't be reassigned: a constant. As with every hint, only the checker enforces it.
+A name that shouldn't be reassigned: a constant. Like every hint, only the checker enforces it.
 
 ```python
 from typing import Final
@@ -196,7 +196,7 @@ print(MAX_SIZE)
 
 ### typing.TYPE_CHECKING
 
-`False` when the program runs, but treated as `True` by type checkers. Imports needed only for hints go under `if TYPE_CHECKING:` so they cost nothing at runtime.
+It's `False` when the program runs, but type checkers treat it as `True`. Imports that are only needed for hints go under `if TYPE_CHECKING:`, so they cost nothing when the code runs.
 
 ```python
 from typing import TYPE_CHECKING

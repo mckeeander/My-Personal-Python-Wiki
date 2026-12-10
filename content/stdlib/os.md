@@ -8,7 +8,7 @@ status: draft
 ---
 `os` is how Python talks to the operating system: Windows, macOS or Linux. It reads **environment variables**, tells you which folder you're in, and makes, renames, deletes and walks through files and folders.
 
-For working with paths, [[pathlib]] is usually nicer: `Path("a") / "b"` instead of `os.path.join("a", "b")`. You'll still meet `os` all the time, though, especially for environment variables and in older code.
+For working with paths, [[pathlib]] is usually easier: `Path("a") / "b"` instead of `os.path.join("a", "b")`. You'll still see `os` a lot, though, especially for environment variables and in older code.
 
 ### os.getcwd()
 
@@ -28,7 +28,7 @@ print(os.getcwd())
 
 ### os.listdir()
 
-The names of everything directly inside a folder (the current one if you don't say). The order isn't fixed, so sort it if you need one.
+The names of everything directly inside a folder (the current folder if you don't give one). The order isn't fixed, so sort it if you need an order.
 
 ```python
 import os
@@ -64,7 +64,7 @@ Setting a variable this way only affects this program (and programs it starts), 
 
 ### os.getenv()
 
-A shortcut for `os.environ.get()`: returns `None`, or your default, if the variable isn't set.
+A shortcut for `os.environ.get()`. It returns `None`, or your default, if the variable isn't set.
 
 ```python
 import os
@@ -102,7 +102,7 @@ False
 
 ### os.makedirs()
 
-Makes a folder and any missing folders above it. `exist_ok=True` means "fine if it's already there". (`os.mkdir()` makes just one level.)
+Makes a folder and any missing folders above it. `exist_ok=True` means "fine if it's already there". (`os.mkdir()` only makes one level.)
 
 ```python
 import os
@@ -133,7 +133,7 @@ False True
 
 ### os.remove()
 
-Deletes a file. `os.rmdir()` deletes an empty folder; to delete a folder and everything in it, use `shutil.rmtree()`. Deleted files don't go to the bin.
+Deletes a file. `os.rmdir()` deletes an empty folder. To delete a folder and everything in it, use `shutil.rmtree()`. Deleted files don't go to the bin.
 
 ```python
 import os
@@ -149,7 +149,7 @@ False
 
 ### os.walk()
 
-Walks through a folder and every folder inside it. For each folder it gives `(folder, subfolders, files)`.
+Goes through a folder and every folder inside it. For each folder, it gives `(folder, subfolders, files)`.
 
 ```python
 import os
@@ -170,4 +170,4 @@ site/css ['style.css']
 site/js []
 ```
 
-Changing `subfolders` in place steers the walk: sorting it fixes the order, and removing a name skips that folder.
+Changing `subfolders` in place controls the walk: sorting it fixes the order, and removing a name skips that folder.

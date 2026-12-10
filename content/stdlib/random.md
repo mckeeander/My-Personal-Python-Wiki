@@ -6,9 +6,9 @@ related: [math, list, range]
 order: 09
 status: draft
 ---
-`random` makes numbers that *look* random. They come from a formula that starts from a **seed**: the same seed always gives the same sequence. That's why they're called pseudo-random.
+`random` makes numbers that *look* random. They come from a formula that starts from a **seed**, and the same seed always gives the same sequence. That's why they're called pseudo-random.
 
-Every example below calls `random.seed()` first so its output is the same each time it runs and the wiki can check it. In your own programs, leave the seed out and you'll get different results each run.
+Every example below calls `random.seed()` first, so its output is the same each time and the wiki can check it. In your own programs, leave the seed out and you'll get different results each run.
 
 > **Not for secrets:** don't use `random` for passwords, tokens or anything security-related. Its numbers can be predicted. Use the `secrets` module instead.
 
@@ -47,7 +47,7 @@ print(random.random())
 
 ### random.randint()
 
-A whole number between `a` and `b`, **including both ends**. (That's unlike [[range()]], which stops before the end.)
+A whole number between `a` and `b`, **including both ends**. This is different from [[range()]], which stops before the end.
 
 ```python
 import random
@@ -96,7 +96,7 @@ Picking from an empty list raises [[IndexError]].
 
 ### random.choices()
 
-Picks `k` items **with replacement**: the same item can come up more than once. `weights` makes some items more likely than others.
+Picks `k` items **with replacement**, so the same item can come up more than once. `weights` makes some items more likely than others.
 
 ```python
 import random
@@ -111,7 +111,7 @@ print(random.choices(["win", "lose"], weights=[1, 3], k=6))
 
 ### random.sample()
 
-Picks `k` **different** items, like drawing lottery balls: none can come up twice.
+Picks `k` **different** items, like drawing lottery balls. No item can come up twice.
 
 ```python
 import random

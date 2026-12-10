@@ -7,7 +7,7 @@ related: [Files, os, open(), with]
 order: 04
 status: draft
 ---
-`pathlib` treats a file path as an object instead of a string. That makes the common jobs short and readable, and it works on Windows, macOS and Linux without you thinking about `/` versus `\`.
+`pathlib` treats a file path as an object instead of a string. This makes common jobs short and readable. It works on Windows, macOS and Linux without you having to think about `/` versus `\`.
 
 It's the modern way to handle paths. Older code uses `os.path` for the same jobs (see [[os]]).
 
@@ -32,7 +32,7 @@ notes.txt notes .txt
 projects/wiki
 ```
 
-Making a `Path` doesn't touch the disk: the file doesn't have to exist.
+Making a `Path` doesn't touch the disk. The file doesn't have to exist.
 
 ### Path.write_text()
 
@@ -68,11 +68,11 @@ for line in Path("todo.txt").read_text().splitlines():
 - bread
 ```
 
-For very large files, loop over `open()` instead so the whole file isn't loaded at once (see [[Files]]).
+For very large files, loop over `open()` instead, so the whole file isn't loaded at once (see [[Files]]).
 
 ### Path.exists()
 
-Is there anything at this path? `is_file()` and `is_dir()` say what kind of thing it is.
+Checks whether there's anything at this path. `is_file()` and `is_dir()` tell you what kind of thing it is.
 
 ```python
 from pathlib import Path
@@ -104,7 +104,7 @@ True
 
 ### Path.glob()
 
-Finds paths that match a pattern. `*` matches any name; `**` searches every folder below as well.
+Finds paths that match a pattern. `*` matches any name. `**` also searches every folder below.
 
 ```python
 from pathlib import Path

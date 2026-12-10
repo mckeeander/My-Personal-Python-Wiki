@@ -7,7 +7,7 @@ related: [Classes, match, typing, dataclasses]
 order: 14
 status: draft
 ---
-An **enum** (enumeration) is a type with a fixed set of named values. Instead of passing the string `"draft"` around and hoping nobody types `"Draft"` or `"drafted"`, you write `Status.DRAFT`. A typo then fails straight away with an error, and your editor can autocomplete the choices.
+An **enum** (enumeration) is a type with a fixed set of named values. Instead of passing the string `"draft"` around and hoping nobody types `"Draft"` or `"drafted"`, you write `Status.DRAFT`. A typo then fails right away with an error, and your editor can autocomplete the choices.
 
 ### enum.Enum
 
@@ -32,7 +32,7 @@ Colour.GREEN Colour.BLUE
 ['RED', 'GREEN', 'BLUE']
 ```
 
-A member is not equal to its value. That's on purpose: it stops a plain number sneaking in where a colour was meant. Compare members with `is` or `==`.
+A member isn't equal to its value. This is on purpose: it stops a plain number from being used where a colour was meant. Compare members with `is` or `==`.
 
 ```python
 from enum import Enum
@@ -73,7 +73,7 @@ print(list(Status))
 
 ### enum.StrEnum
 
-Members that are also real strings, so they can be compared with and used as strings. With `auto()`, each value is the member's name in lower case. New in Python 3.11.
+Members that are also real strings, so you can compare them with strings and use them as strings. With `auto()`, each value is the member's name in lower case. New in Python 3.11.
 
 ```python
 from enum import StrEnum, auto
@@ -134,7 +134,7 @@ True False
 
 ## Enums and `match`
 
-Enums pair well with [[match]]: each `case` names a member.
+Enums work well with [[match]]: each `case` names a member.
 
 ```python
 from enum import Enum

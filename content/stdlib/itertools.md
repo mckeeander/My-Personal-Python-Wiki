@@ -6,15 +6,15 @@ related: [Iterators, Generators, zip(), enumerate(), functools, collections]
 order: 02
 status: draft
 ---
-`itertools` is a box of small tools that each take iterables and give back an [[iterator]]. They're **lazy**: nothing is worked out until you loop over the result. That's why the examples wrap them in `list()`, just to see what's inside.
+`itertools` is a set of small tools that each take iterables and give back an [[iterator]]. They're **lazy**: nothing is worked out until you loop over the result. That's why the examples wrap them in `list()`, to show what's inside.
 
-Why bother? The loops these replace are easy to get subtly wrong (off-by-one, forgetting the last group), and the tools work on any iterable, even endless ones.
+The loops these tools replace are easy to get slightly wrong (off-by-one, forgetting the last group). The tools also work on any iterable, even endless ones.
 
 ## Endless iterators
 
 ### itertools.count()
 
-Counts up forever from a start, by a step. Always pair it with something that stops, like `break`, [[zip()]] or `islice()`.
+Counts up forever from a start, by a step. Always use it with something that stops, like `break`, [[zip()]] or `islice()`.
 
 ```python
 from itertools import count
@@ -49,7 +49,7 @@ print([next(colours) for _ in range(5)])
 
 ### itertools.repeat()
 
-Gives the same value again and again: forever, or a set number of times.
+Gives the same value again and again, forever or a set number of times.
 
 ```python
 from itertools import repeat
@@ -65,7 +65,7 @@ print(list(repeat("hi", 3)))
 
 ### itertools.chain()
 
-Walks through several iterables one after another, as if they were one.
+Goes through several iterables one after another, as if they were one.
 
 ```python
 from itertools import chain
@@ -93,7 +93,7 @@ print(list(islice(count(), 2, 10, 3)))
 
 ### itertools.pairwise()
 
-Gives each item with the next one: `(a, b), (b, c), ...`. Handy for differences between neighbours. New in Python 3.10.
+Gives each item with the next one: `(a, b), (b, c), ...`. It's useful for differences between neighbours. New in Python 3.10.
 
 ```python
 from itertools import pairwise
@@ -170,7 +170,7 @@ b ['banana', 'blueberry']
 c ['cherry']
 ```
 
-> **Gotcha:** only items that are next to each other are grouped. If the same key appears again later it starts a new group, so sort by the key first.
+> **Gotcha:** only items that are next to each other are grouped. If the same key appears again later, it starts a new group, so sort by the key first.
 
 ```python
 from itertools import groupby

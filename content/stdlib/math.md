@@ -6,7 +6,7 @@ related: [float, int, Arithmetic operators, round(), abs(), pow(), random]
 order: 08
 status: draft
 ---
-`math` has the maths functions that aren't built in. A few common ones *are* built in and need no import: [[round()]], [[abs()]], [[pow()]], [[sum()]], [[min()]] and [[max()]].
+`math` has the maths functions that aren't built in. A few common ones *are* built in and don't need an import: [[round()]], [[abs()]], [[pow()]], [[sum()]], [[min()]] and [[max()]].
 
 Most `math` functions return a [[float]], even when the answer is a whole number.
 
@@ -24,7 +24,7 @@ print(math.sqrt(16), math.sqrt(2))
 4.0 1.4142135623730951
 ```
 
-There's no real square root of a negative number, so that's an error:
+A negative number has no real square root, so that's an error:
 
 ```python
 import math
@@ -54,7 +54,7 @@ print(math.floor(2.7), math.floor(-2.5))
 
 ### math.ceil()
 
-Rounds **up** (the "ceiling"). Useful for "how many boxes do I need?"
+Rounds **up** (the "ceiling"). It's useful for questions like "how many boxes do I need?"
 
 ```python
 import math
@@ -87,7 +87,7 @@ True
 
 ### math.isclose()
 
-Compares floats with a little tolerance. Floats can't store most decimals exactly, so `==` on calculated floats can surprise you (see [[float]]).
+Compares floats with a small tolerance. Floats can't store most decimals exactly, so `==` on calculated floats can give surprising results (see [[float]]).
 
 ```python
 import math
@@ -115,7 +115,7 @@ print(math.gcd(12, 18), math.lcm(4, 6))
 
 ### math.prod()
 
-Multiplies everything in an iterable together: what [[sum()]] is for adding.
+Multiplies everything in an iterable together. It's like [[sum()]], but for multiplying.
 
 ```python
 import math
@@ -185,4 +185,4 @@ print(round(math.sin(math.radians(30)), 10))
 0.5
 ```
 
-The first answer is a hair off 0.5 for the same reason as `0.1 + 0.2`: floats are close approximations.
+The first answer is slightly off 0.5 for the same reason as `0.1 + 0.2`: floats are close approximations.

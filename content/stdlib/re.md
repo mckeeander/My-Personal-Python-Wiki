@@ -7,9 +7,9 @@ related: [str, str.split(), str.replace(), String formatting]
 order: 05
 status: draft
 ---
-A **regular expression** (regex) is a small pattern language for describing text: "one or more digits", "a word that starts with a capital", "an email-ish thing". The `re` module searches strings for those patterns.
+A **regular expression** (regex) is a short pattern that describes text: "one or more digits", "a word that starts with a capital", "something like an email". The `re` module searches strings for those patterns.
 
-Use plain [[str]] methods (`in`, `.startswith()`, `.split()`, `.replace()`) when they're enough; they're easier to read. Reach for `re` when the text you're looking for varies.
+When plain [[str]] methods (`in`, `.startswith()`, `.split()`, `.replace()`) are enough, use them. They're easier to read. Use `re` when the text you're looking for varies.
 
 > **Write patterns as raw strings:** `r"\d+"`. In a normal string, Python itself would try to read the backslashes before `re` sees them.
 
@@ -30,7 +30,7 @@ Use plain [[str]] methods (`in`, `.startswith()`, `.split()`, `.replace()`) when
 
 ### re.search()
 
-Finds the **first** match anywhere in the string. It returns a match object, or [[None]] if there's no match, so check before using it.
+Finds the **first** match anywhere in the string. It returns a match object, or [[None]] if there's no match, so check the result before using it.
 
 ```python
 import re
@@ -113,7 +113,7 @@ Paris (15, 20)
 
 ### re.sub()
 
-Replaces every match. In the replacement, `\1`, `\2` stand for what each group matched.
+Replaces every match. In the replacement, `\1` and `\2` stand for what each group matched.
 
 ```python
 import re
@@ -129,7 +129,7 @@ too many spaces
 
 ### re.split()
 
-Splits wherever the pattern matches: like `str.split()`, but the separator can vary.
+Splits wherever the pattern matches. It's like `str.split()`, but the separator can vary.
 
 ```python
 import re
@@ -143,7 +143,7 @@ print(re.split(r"[,;]\s*", "a, b;c,  d"))
 
 ### re.compile()
 
-Turns a pattern into an object you can reuse. It reads well when the same pattern is used in several places.
+Turns a pattern into an object you can reuse. It's clearer when the same pattern is used in several places.
 
 ```python
 import re
@@ -175,7 +175,7 @@ ana example.com
 
 ## Greedy and lazy
 
-`*` and `+` grab as **much** as they can. Add `?` after them to grab as little as possible.
+`*` and `+` take as **much** as they can. Add `?` after them to take as little as possible.
 
 ```python
 import re

@@ -6,9 +6,9 @@ related: [Counter, defaultdict, deque, namedtuple, dict, itertools]
 order: 01
 status: draft
 ---
-Python's built-in containers ([[list]], [[dict]], [[tuple]], [[set]]) cover most needs. `collections` adds specialised ones for jobs they make clumsy: counting, grouping, queues and lightweight records.
+Python's built-in containers ([[list]], [[dict]], [[tuple]], [[set]]) cover most needs. `collections` adds containers for jobs the built-ins make awkward: counting, grouping, queues and small records.
 
-Four of them are used so often they have their own pages in [Data Structures](#/structures). This page gives a quick taste of each, plus the two that don't.
+Four of them are used so often that they have their own pages in [Data Structures](#/structures). This page shows each one briefly, plus the two that don't have pages.
 
 ## Which one do I want?
 
@@ -105,7 +105,7 @@ False True
 
 ### collections.ChainMap
 
-Looks a key up in several dicts, in order, without copying them into one. It suits layered settings: the user's choices first, then the defaults.
+Looks a key up in several dicts, in order, without copying them into one. It's good for layered settings: the user's choices first, then the defaults.
 
 ```python
 from collections import ChainMap
@@ -120,4 +120,4 @@ print(settings["size"], settings["theme"])
 16 dark
 ```
 
-Because nothing is copied, a change to `defaults` shows up in `settings` straight away.
+Nothing is copied, so a change to `defaults` shows up in `settings` right away.

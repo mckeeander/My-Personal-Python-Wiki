@@ -15,7 +15,7 @@ The `datetime` module has a few classes that work together:
 | `timedelta` | a length of time | `30 days` |
 | `timezone` | an offset from UTC | `UTC-05:00` |
 
-> **Naming trap:** the module and its most-used class are both called `datetime`. After `import datetime` you write `datetime.datetime(...)`; after `from datetime import datetime` you write `datetime(...)`. Most code uses the second form.
+> **Naming trap:** the module and its most-used class are both called `datetime`. After `import datetime`, you write `datetime.datetime(...)`. After `from datetime import datetime`, you write `datetime(...)`. Most code uses the second form.
 
 ### datetime.date
 
@@ -38,7 +38,7 @@ print(d.weekday())   # Monday is 0
 
 ### datetime.datetime
 
-A date and a time together. Leave out the time parts and they're 0.
+A date and a time together. If you leave out the time parts, they're 0.
 
 ```python
 from datetime import datetime
@@ -70,7 +70,7 @@ datetime True
 
 ### datetime.timedelta
 
-A length of time. Add one to a date to move it; subtract two dates to get one.
+A length of time. Add one to a date to move the date. Subtract two dates to get one.
 
 ```python
 from datetime import date, timedelta
@@ -131,7 +131,7 @@ print(t, t.month)
 2026-12-08 09:15:00 12
 ```
 
-If the text doesn't fit the layout you get a [[ValueError]].
+If the text doesn't fit the layout, you get a [[ValueError]].
 
 ### datetime.fromisoformat()
 
@@ -152,7 +152,7 @@ print(t.isoformat())
 
 ## Time zones
 
-A datetime with no time zone is "naive": Python doesn't know where in the world it is. Pass `tzinfo` to make it "aware", then `astimezone()` converts it.
+A datetime with no time zone is "naive": Python doesn't know where in the world it is. Pass `tzinfo` to make it "aware". Then `astimezone()` converts it.
 
 ```python
 from datetime import datetime, timedelta, timezone
@@ -167,4 +167,4 @@ print(t.astimezone(timezone(timedelta(hours=-5))))
 2026-12-08 07:00:00-05:00
 ```
 
-For real places (which change their clocks for daylight saving) use the `zoneinfo` module: `ZoneInfo("America/New_York")`.
+For real places (which change their clocks for daylight saving), use the `zoneinfo` module: `ZoneInfo("America/New_York")`.
