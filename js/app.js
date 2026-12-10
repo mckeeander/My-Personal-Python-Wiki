@@ -112,6 +112,7 @@ function route() {
   if (!section) drawHome();
   else if (section === "notes") drawNotes();
   else if (section === "progress") drawProgress();
+  else if (section === "cards") drawCards(parts.slice(1, 3).join("/"));
   else if (!slug && section === "glossary") drawGlossary();
   else if (!slug && bySection.has(section)) drawSection(section);
   else if (slug && byId.has(`${section}/${slug}`)) {
@@ -142,7 +143,6 @@ function drawHome() {
   const wanted = (DATA.wanted || []).slice(0, 40).map((w) =>
     `<span class="chip missing" title="linked from ${esc(w.from.join(", "))}">${esc(w.ref)}${w.from.length > 1 ? ` ×${w.from.length}` : ""}</span>`).join("");
 
-  const next = reviewQueue()[0];
   render(`
     <section class="hero">
       <div class="totals">
@@ -153,9 +153,7 @@ function drawHome() {
       ${progressBar(all, target)}
       <div class="legend"><span><i style="background:rgba(251,191,36,.7)"></i>written</span><span><i style="background:var(--accent2)"></i>reviewed</span><span><i style="background:var(--good)"></i>mastered</span></div>
     </section>
-    ${next ? `<div class="next-row"><a class="next-up" href="#/${next.e.id}"><span class="nu-label">Next to review:</span>
-      <span class="nu-title">${esc(next.e.title)}</span><span class="nu-chapter">${esc(next.s.title)}</span><span class="nu-go" aria-hidden="true">→</span></a>
-      <a class="next-all" href="#/progress">progress</a></div>` : ""}
+    <a class="next-up" href="#/progress">What to review next <span aria-hidden="true">→</span></a>
     <div class="section-head"><h2>Chapters</h2><span class="kbd-hint">press <kbd>/</kbd> to search</span></div>
     <div class="cards">${cards}</div>
     ${wanted ? `<div class="section-head"><h2>Wanted</h2><span>linked from entries, not written yet</span></div>
@@ -210,7 +208,7 @@ function drawProgress() {
     ${crumbs(`<a href="#/">home</a>`, "progress")}
     <h1>Progress</h1>
     <p class="lead">${all.reviewed + all.mastered} of ${all.total} pages reviewed, ${all.mastered} mastered.</p>
-    <div class="section-head"><h2>Up next</h2><span>the next draft in each chapter</span></div>
+    <div class="section-head"><h2>Up next</h2><a class="btn cards-start" href="#/cards">▤ review as cards</a></div>
     <div class="entry-list">${upNext || `<div class="empty-state panel">Everything's reviewed. Time to master some.</div>`}</div>
     <div class="section-head"><h2>By chapter</h2><span>reviewed or mastered, of written</span></div>
     <div class="prog-table panel">${rows}</div>
@@ -332,7 +330,8 @@ function drawEntry(e) {
 
   render(`
     <div class="crumb-row">${crumbs(`<a href="#/">home</a>`, `<a href="#/${s.id}">${esc(s.id)}</a>`, esc(e.slug))}
-      <button class="btn review-btn" type="button" aria-pressed="false">✎ review<span class="review-count"></span></button></div>
+      <span class="crumb-tools"><a class="btn cards-btn" href="#/cards/${e.id}">▤ cards</a>
+      <button class="btn review-btn" type="button" aria-pressed="false">✎ review<span class="review-count"></span></button></span></div>
     <header class="entry-head">
       <h1>${titleIsCode(e) ? `<code>${esc(e.title)}</code>` : esc(e.title)} ${pill(e.status)} ${e.since ? `<span class="pill since">Python ${esc(e.since)}+</span>` : ""}</h1>
       ${e.signature_html ? `<div class="signature"><code>${e.signature_html}</code></div>` : ""}
@@ -886,7 +885,8 @@ const Review = {
   },
 
   drawNotes() {
-    for (const el of document.querySelectorAll(".note-card, .note-editor")) el.remove();
+    // (.fc-note / .fc-editor belong to the flashcards page, which draws its own)
+    for (const el of document.querySelectorAll(".note-card:not(.fc-note), .note-editor:not(.fc-editor)")) el.remove();
     for (const el of document.querySelectorAll(".has-note")) el.classList.remove("has-note");
     if (!this.on) return;
     const notes = this.notesFor(this.entry.id);
@@ -1061,5 +1061,241 @@ function drawNotes() {
     Review.refreshCounts();
   }));
 }
+
+/* ------------------------------------------------------------ flashcards */
+// Review a page in small pieces. Each card is one part of the page: its summary, the text before the
+// first heading, then each ## or ### section. They're cut from the page as it is now, so once an edit
+// is applied the card shows it.
+//
+// ✓ marks a card checked (kept in this browser). The check remembers the card's text, so a card whose
+// text changes comes back unchecked. ✎ edit opens the section's own Markdown from the .md file; what
+// you write is saved as a review note ("replace this section with: ..."), exported with your other notes.
+// Same as tools/build.py's slugify(): "Global and nonlocal" -> "global-and-nonlocal".
+const slugify = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+const Cards = {
+  KEY: "pywiki-cards",
+  entry: null, cards: [], at: 0, mode: null,   // mode: null, "edit" or "note"
+
+  load() { try { return JSON.parse(localStorage.getItem(this.KEY)) || {}; } catch { return {}; } },
+  // A short fingerprint of a card's text, so a changed card counts as unchecked again.
+  hash(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); },
+  isChecked(card) { return this.load()[this.entry.id]?.[card.key] === card.hash; },
+  setChecked(card, on) {
+    const all = this.load();
+    const page = all[this.entry.id] || (all[this.entry.id] = {});
+    if (on) page[card.key] = card.hash; else delete page[card.key];
+    if (!Object.keys(page).length) delete all[this.entry.id];
+    localStorage.setItem(this.KEY, JSON.stringify(all));
+  },
+  checkedCount() { return this.cards.filter((c) => this.isChecked(c)).length; },
+
+  // Split a page's Markdown into [{ key, title, md }], skipping the front matter and never splitting
+  // inside a ``` code block. The first item is the text before any heading (it may be empty).
+  splitMarkdown(text) {
+    const body = text.replace(/^---\n[\s\S]*?\n---\n/, "");
+    const parts = [{ title: "", lines: [] }];
+    let inCode = false;
+    for (const line of body.split("\n")) {
+      if (/^```/.test(line)) inCode = !inCode;
+      const h = !inCode && line.match(/^#{2,3}\s+(.*)$/);
+      if (h) parts.push({ title: h[1].trim(), lines: [line] });
+      else parts.at(-1).lines.push(line);
+    }
+    return parts.map((p) => ({ title: p.title, md: p.lines.join("\n").trim() }));
+  },
+  // The same split on the built HTML: a new part at each <h2> or <h3>.
+  splitHtml(html) {
+    const box = document.createElement("div");
+    box.innerHTML = html;
+    const parts = [{ heading: null, nodes: [] }];
+    for (const node of [...box.children]) {
+      if (/^H[23]$/.test(node.tagName)) parts.push({ heading: node, nodes: [] });
+      else parts.at(-1).nodes.push(node);
+    }
+    return parts;
+  },
+
+  async open(e) {
+    this.entry = e; this.cards = []; this.mode = null;
+    render(`${crumbs(`<a href="#/">home</a>`, `<a href="#/${e.section}">${esc(e.section)}</a>`, `<a href="#/${e.id}">${esc(e.slug)}</a>`, "cards")}
+      <p class="loading"><span class="t-com"># cutting the page into cards...</span></p>`, `${e.title} cards`);
+    let mdParts = null;
+    try {
+      const res = await fetch(e.file, { cache: "no-cache" });
+      if (res.ok) mdParts = this.splitMarkdown(await res.text());
+    } catch { /* opened from disk: cards still work, editing falls back to notes */ }
+    if (this.entry !== e) return;   // moved on while loading
+    const htmlParts = this.splitHtml(e.html);
+    // The two splits should line up one to one. If they don't, keep the cards but turn off editing.
+    const matched = mdParts && mdParts.length === htmlParts.length;
+    const seen = new Map();
+    const keyFor = (title) => { const k = slugify(title) || "section"; const n = (seen.get(k) || 0) + 1; seen.set(k, n); return n > 1 ? `${k}-${n}` : k; };
+    this.cards.push({ key: "summary", label: "Summary", title: e.title, html: `<p class="fc-summary">${esc(e.summary)}</p>`, md: e.summary, summary: true });
+    htmlParts.forEach((part, i) => {
+      const md = matched ? mdParts[i].md : null;
+      if (!part.heading && !part.nodes.length) return;   // nothing before the first heading
+      this.cards.push({
+        key: part.heading ? keyFor(part.heading.textContent) : "intro",
+        label: part.heading ? (part.heading.tagName === "H3" ? "Entry" : "Section") : "Introduction",
+        title: part.heading ? part.heading.innerHTML : e.title,
+        html: part.nodes.map((n) => n.outerHTML).join(""),
+        md,
+      });
+    });
+    for (const c of this.cards) c.hash = this.hash(c.md ?? c.html);
+    const first = this.cards.findIndex((c) => !this.isChecked(c));
+    this.at = first === -1 ? this.cards.length : first;   // past the end = the "all checked" card
+    this.draw();
+  },
+
+  notesForCard(card) { return Review.notesFor(this.entry.id).filter((n) => n.card === card.key); },
+  // The quote stored with a note is the same text the page's review mode uses, so in review mode the
+  // note shows up under the matching heading on the page itself.
+  quoteFor(card) {
+    if (card.summary) return Review.describe(Object.assign(document.createElement("p"), { innerText: this.entry.summary }));
+    const h = document.createElement("div"); h.innerHTML = card.title;
+    return card.key === "intro" ? "the introduction" : `"${h.textContent.replace(/\s+/g, " ").trim().slice(0, 87)}"`;
+  },
+
+  draw() {
+    const e = this.entry, n = this.cards.length, done = this.checkedCount();
+    const dots = this.cards.map((c, i) => `<button class="fc-dot${this.isChecked(c) ? " checked" : ""}${i === this.at ? " here" : ""}" type="button" data-i="${i}" aria-label="card ${i + 1}"></button>`).join("");
+    const card = this.cards[this.at];
+    const head = `${crumbs(`<a href="#/">home</a>`, `<a href="#/${e.section}">${esc(e.section)}</a>`, `<a href="#/${e.id}">${esc(e.slug)}</a>`, "cards")}
+      <div class="fc-head"><h1>${titleIsCode(e) ? `<code>${esc(e.title)}</code>` : esc(e.title)}</h1>
+        <span class="fc-count">${card ? `card ${this.at + 1} of ${n} · ` : ""}${done} checked</span></div>
+      <div class="fc-dots">${dots}</div>`;
+    if (!card) { render(head + this.endCard(), `${e.title} cards`); this.wire(); return; }
+    const checked = this.isChecked(card);
+    const notes = this.notesForCard(card);
+    render(`${head}
+      <article class="flashcard panel${checked ? " checked" : ""}">
+        <div class="fc-label">${esc(card.label)}${checked ? `<span class="fc-ok">✓ checked</span>` : ""}</div>
+        ${card.summary || card.key === "intro" ? "" : `<h2 class="fc-title">${card.title}</h2>`}
+        <div class="prose fc-body">${card.html}</div>
+      </article>
+      ${notes.map((note) => `<div class="note-card fc-note${note.kind === "edit" ? " fc-rewrite" : ""}"><span class="note-label">${note.kind === "edit" ? "your rewrite (in your notes)" : "your note"}</span>
+        <p>${esc(note.kind === "edit" ? note.text.replace(/^Replace this (section|summary) with:\n/, "") : note.text)}</p>
+        <button class="btn note-edit" type="button" data-note="${esc(note.id)}">edit</button></div>`).join("")}
+      <div class="fc-editor-slot"></div>
+      <div class="fc-actions">
+        <button class="btn fc-prev" type="button" ${this.at === 0 ? "disabled" : ""} aria-label="previous card">←</button>
+        <button class="btn fc-edit" type="button" ${card.md == null ? "disabled title=\"couldn't load this page's Markdown\"" : ""}>✎ edit</button>
+        <button class="btn fc-notebtn" type="button">note</button>
+        <button class="btn fc-ok-btn" type="button">${checked ? "next →" : "✓ looks good"}</button>
+      </div>`, `${e.title} cards`);
+    // Example output stays hidden until tapped: guess what it prints first.
+    for (const out of document.querySelectorAll(".fc-body .output")) {
+      out.classList.add("veiled");
+      out.insertAdjacentHTML("beforeend", `<button class="fc-reveal" type="button">what does it print? <b>tap to show</b></button>`);
+    }
+    this.wire();
+  },
+
+  endCard() {
+    const e = this.entry, notes = Review.notesFor(e.id);
+    const asked = notes.some((x) => x.kind === "done");
+    const list = bySection.get(e.section);
+    const next = list.slice(list.indexOf(e) + 1).find((x) => x.status === "draft");
+    const all = this.checkedCount() === this.cards.length;
+    return `<article class="flashcard panel fc-end">
+      <div class="fc-label">${all ? "All checked" : "End of the deck"}</div>
+      <h2 class="fc-title">${all ? `Every card on ${esc(e.title)} is checked.` : `${this.checkedCount()} of ${this.cards.length} cards checked.`}</h2>
+      ${all && e.status === "draft" ? (asked
+        ? `<p class="fc-muted">You've asked for it to be marked reviewed in your notes.</p>`
+        : `<button class="btn fc-done" type="button">add a note: mark ${esc(e.title)} reviewed</button>`) : ""}
+      ${!all ? `<p class="fc-muted">Tap a dot above to go back to a card you skipped.</p>` : ""}
+      <div class="fc-end-links">
+        ${next ? `<a class="btn" href="#/cards/${next.id}">next page: ${esc(next.title)} →</a>` : ""}
+        <a class="btn" href="#/notes">your notes</a>
+      </div></article>`;
+  },
+
+  go(i) { this.at = Math.max(0, Math.min(i, this.cards.length)); this.mode = null; this.draw(); window.scrollTo(0, 0); },
+
+  saveNote(card, kind, text, existing) {
+    const all = Review.load();
+    const list = all[this.entry.id] || (all[this.entry.id] = []);
+    if (existing) {
+      const n = list.find((x) => x.id === existing.id);
+      if (n) { if (text) n.text = text; else list.splice(list.indexOf(n), 1); }
+    } else if (text) {
+      list.push({ id: Date.now().toString(36), idx: card ? -2 : -1, quote: card ? this.quoteFor(card) : "", text,
+        file: this.entry.file, title: this.entry.title, card: card?.key, kind });
+    }
+    Review.save(all);
+    Review.refreshCounts();
+  },
+
+  openEditor(kind, existing = null) {
+    const card = this.cards[this.at];
+    const slot = $(".fc-editor-slot");
+    const isEdit = kind === "edit";
+    const what = card.summary ? "summary" : "section";
+    const start = existing
+      ? (isEdit ? existing.text.replace(/^Replace this (section|summary) with:\n/, "") : existing.text)
+      : (isEdit ? card.md : "");
+    slot.innerHTML = `<div class="note-editor fc-editor${isEdit ? " fc-md" : ""}">
+      <span class="note-label">${isEdit ? `rewrite this ${what} (Markdown, as in the .md file)` : "note on this card"}</span>
+      <textarea rows="${isEdit ? Math.min(18, Math.max(5, start.split("\n").length + 1)) : 3}" spellcheck="${isEdit ? "false" : "true"}"
+        placeholder="${isEdit ? "" : "A change you want, or a question…"}"></textarea>
+      <div class="note-actions"><button class="btn note-save" type="button">save to notes</button>
+        <button class="btn note-cancel" type="button">cancel</button>
+        ${existing ? `<button class="btn note-delete" type="button">delete</button>` : ""}</div></div>`;
+    const box = slot.querySelector("textarea");
+    box.value = start;
+    $(".fc-actions").hidden = true;
+    slot.querySelector(".note-save").onclick = () => {
+      let text = box.value.trim();
+      if (isEdit && text === (card.md || "").trim()) { this.draw(); return; }   // nothing changed
+      if (isEdit && text) text = `Replace this ${what} with:\n${text}`;
+      this.saveNote(card, kind, text, existing);
+      this.draw();
+    };
+    slot.querySelector(".note-cancel").onclick = () => this.draw();
+    const del = slot.querySelector(".note-delete");
+    if (del) del.onclick = () => { this.saveNote(card, kind, "", existing); this.draw(); };
+    box.focus({ preventScroll: true });
+    slot.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  },
+
+  wire() {
+    const card = this.cards[this.at];
+    document.querySelectorAll(".fc-dot").forEach((d) => d.onclick = () => this.go(+d.dataset.i));
+    $(".fc-prev")?.addEventListener("click", () => this.go(this.at - 1));
+    $(".fc-ok-btn")?.addEventListener("click", () => {
+      if (!this.isChecked(card)) this.setChecked(card, true);
+      // on to the next card that isn't checked yet (or the end)
+      const next = this.cards.findIndex((c, i) => i > this.at && !this.isChecked(c));
+      this.go(next === -1 ? this.cards.length : next);
+    });
+    $(".fc-edit")?.addEventListener("click", () => this.openEditor("edit", this.notesForCard(card).find((n) => n.kind === "edit")));
+    $(".fc-notebtn")?.addEventListener("click", () => this.openEditor("note"));
+    document.querySelectorAll(".fc-note .note-edit").forEach((b) => b.onclick = () => {
+      const note = this.notesForCard(card).find((n) => n.id === b.dataset.note);
+      this.openEditor(note.kind === "edit" ? "edit" : "note", note);
+    });
+    document.querySelectorAll(".fc-reveal").forEach((b) => b.onclick = () => { b.closest(".output").classList.remove("veiled"); b.remove(); });
+    $(".fc-done")?.addEventListener("click", () => {
+      this.saveNote(null, "done", "Checked every card on this page: mark it reviewed.");
+      this.draw();
+    });
+  },
+};
+
+function drawCards(id) {
+  const e = id ? byId.get(id) : reviewQueue()[0]?.e;
+  if (!e) { drawNotFound(`cards/${id}`); return; }
+  if (!id) { location.replace(`#/cards/${e.id}`); return; }
+  Cards.open(e);
+}
+
+// Arrow keys: → is "looks good" (or next), ← goes back a card.
+document.addEventListener("keydown", (ev) => {
+  if (!Cards.entry || !location.hash.startsWith("#/cards/") || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (ev.key === "ArrowRight") $(".fc-ok-btn, .fc-end-links .btn")?.click();
+  else if (ev.key === "ArrowLeft" && Cards.at > 0) Cards.go(Cards.at - 1);
+});
 
 start();

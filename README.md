@@ -84,6 +84,12 @@ A heading like `### str.split()` (type, dot, name) becomes its own target: searc
 2. I rewrite each one in my own words, change the examples, break them on purpose, then mark it `reviewed`.
 3. `mastered` only when I could write the entry from memory.
 
+Tools for the review step, all in the site:
+
+- **Progress** (`#/progress`): the next page still in draft in each chapter, chapters I've started first.
+- **Flashcards** (`#/cards/<page>`, or **▤ cards** on any page): the page cut into cards (summary, intro, then each `##`/`###` section, split the same way as the `.md` file). Example output stays hidden until tapped. **✓ looks good** marks a card checked (saved in the browser, and undone if the card's text changes). **✎ edit** opens that section's Markdown to rewrite, and **note** adds a comment. Both are saved as review notes.
+- **Review notes** (**✎ review** on any page, then tap anything): notes are kept in the browser. The notes page copies them, all at once or one page at a time, to paste to Claude.
+
 ## Working locally
 
 ```bash

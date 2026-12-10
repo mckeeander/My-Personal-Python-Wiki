@@ -297,17 +297,8 @@ h1 code { font-weight: 700; letter-spacing: -.5px; }
 .empty-state { padding: 28px; text-align: center; color: var(--muted); }
 
 /* ------------------------------------------------------------ progress page */
-/* Under the home page's totals: a one-line shortcut to the next page to review. */
-.next-row { display: flex; align-items: baseline; gap: 12px; margin: 12px 2px 0; font-size: 13px; }
-.next-up { display: flex; align-items: baseline; gap: 8px; flex: 1; min-width: 0; color: var(--text); }
-.next-up .nu-label { flex: none; color: var(--muted); }
-.next-up .nu-title { flex: none; font-weight: 600; color: var(--accent); }
-.next-up .nu-chapter { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.next-up .nu-chapter::before { content: "· "; }
-.next-up .nu-go { flex: none; color: var(--accent); }
-@media (hover: hover) { .next-up:hover { text-decoration: none; } .next-up:hover .nu-title { text-decoration: underline; } }
-.next-all { flex: none; font-size: 12px; color: var(--muted); }
-@media (max-width: 560px) { .next-up .nu-chapter { display: none; } }
+/* Under the home page's totals: a link to the progress page. */
+.next-up { display: inline-block; margin: 12px 2px 0; font-size: 13px; color: var(--accent); }
 .up-next .e-chapter { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; letter-spacing: .3px; }
 .up-next.started { border-color: rgba(45, 212, 191, .45); }
 .up-next.started .e-chapter { color: var(--accent2); }
@@ -662,3 +653,56 @@ li > .note-card, li > .note-editor { margin: 6px 0 8px; }
 .notes-page li { margin-bottom: 8px; white-space: pre-wrap; }
 .note-on { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
 @media (max-width: 560px) { .review-bar { gap: 6px; padding-left: 12px; } .review-bar .btn { font-size: 11px; padding: 4px 8px; } }
+
+/* ------------------------------------------------------------ flashcards */
+.crumb-tools { display: flex; gap: 8px; flex: none; }
+.crumb-tools .btn { margin: 0; }
+.cards-btn { color: var(--accent2); border-color: rgba(45, 212, 191, .4); }
+.btn.cards-start { margin: 0; font-size: 12px; padding: 4px 12px; color: var(--accent2); border-color: rgba(45, 212, 191, .45); }
+.fc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 10px; }
+.fc-head h1 { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.fc-count { flex: none; font-size: 12px; color: var(--muted); }
+/* one dot per card: teal once checked, ringed for the card you're on; tap one to jump to it */
+.fc-dots { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 16px; }
+.fc-dot {
+  width: 22px; height: 8px; padding: 0; border-radius: 4px; border: 0;
+  background: rgba(2, 10, 7, .7); box-shadow: inset 0 0 0 1px var(--line);
+}
+.fc-dot.checked { background: var(--accent2); box-shadow: none; }
+.fc-dot.here { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--accent); }
+.flashcard { padding: 16px 18px 6px; margin-bottom: 12px; }
+.flashcard.checked { border-color: rgba(45, 212, 191, .45); }
+.fc-label { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.fc-ok { color: var(--accent2); letter-spacing: 0; text-transform: none; }
+.fc-title { font-size: 19px; margin: 0 0 12px; }
+.fc-title code { font-size: .95em; }
+.fc-summary { font-size: 17px; line-height: 1.6; margin: 4px 0 14px; }
+.fc-body > :last-child { margin-bottom: 12px; }
+.fc-body .edit-btn { display: none; }   /* the card's own ✎ edit is the one to use here */
+/* example output hidden until tapped */
+.fc-body .output { position: relative; }
+.fc-body .output.veiled pre { visibility: hidden; max-height: 3.2em; overflow: hidden; }
+.fc-reveal {
+  position: absolute; inset: 30px 0 0; width: 100%; border: 0; background: none;
+  font: inherit; font-size: 12px; color: var(--muted);
+}
+.fc-reveal b { color: var(--accent); font-weight: 600; }
+.fc-note { margin-top: 0; }
+.fc-rewrite p { font: 13px/1.55 var(--mono); overflow-wrap: anywhere; }
+.fc-editor.fc-md textarea { font: 14px/1.55 var(--mono); white-space: pre; overflow-x: auto; }
+@media (hover: none) { .fc-editor.fc-md textarea { font-size: 16px; } }
+.fc-actions {
+  position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 5;
+  display: grid; grid-template-columns: auto 1fr 1fr 1.6fr; gap: 6px; margin-top: 4px; padding: 6px;
+  background: rgba(10, 34, 25, .94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+}
+.fc-actions[hidden] { display: none; }
+.fc-actions .btn { margin: 0; padding: 9px 10px; font-size: 13px; white-space: nowrap; }
+.fc-actions .btn:disabled { opacity: .35; cursor: default; }
+.fc-actions .fc-ok-btn { color: #04120d; background: var(--accent2); border-color: var(--accent2); font-weight: 600; }
+.fc-end { padding-bottom: 16px; }
+.fc-muted { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.fc-done { margin: 0 0 12px; color: var(--accent2); border-color: rgba(45, 212, 191, .45); }
+.fc-end-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.fc-end-links .btn { margin: 0; }
