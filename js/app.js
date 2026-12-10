@@ -142,6 +142,7 @@ function drawHome() {
   const wanted = (DATA.wanted || []).slice(0, 40).map((w) =>
     `<span class="chip missing" title="linked from ${esc(w.from.join(", "))}">${esc(w.ref)}${w.from.length > 1 ? ` ×${w.from.length}` : ""}</span>`).join("");
 
+  const next = reviewQueue()[0];
   render(`
     <section class="hero">
       <div class="totals">
@@ -150,9 +151,11 @@ function drawHome() {
         <div><b>${all.mastered}</b><span>mastered</span></div>
       </div>
       ${progressBar(all, target)}
-      <div class="legend"><span><i style="background:rgba(251,191,36,.7)"></i>written</span><span><i style="background:var(--accent2)"></i>reviewed</span><span><i style="background:var(--good)"></i>mastered</span>
-        <a class="legend-more" href="#/progress">what to review next →</a></div>
+      <div class="legend"><span><i style="background:rgba(251,191,36,.7)"></i>written</span><span><i style="background:var(--accent2)"></i>reviewed</span><span><i style="background:var(--good)"></i>mastered</span></div>
     </section>
+    ${next ? `<div class="next-row"><a class="next-up" href="#/${next.e.id}"><span class="nu-label">Next to review:</span>
+      <span class="nu-title">${esc(next.e.title)}</span><span class="nu-chapter">${esc(next.s.title)}</span><span class="nu-go" aria-hidden="true">→</span></a>
+      <a class="next-all" href="#/progress">progress</a></div>` : ""}
     <div class="section-head"><h2>Chapters</h2><span class="kbd-hint">press <kbd>/</kbd> to search</span></div>
     <div class="cards">${cards}</div>
     ${wanted ? `<div class="section-head"><h2>Wanted</h2><span>linked from entries, not written yet</span></div>
@@ -164,19 +167,28 @@ function drawHome() {
 // What to review next, and where each chapter stands. "Up next" is the first page still in draft in
 // each chapter, in the chapter's own reading order (the glossary goes A to Z). Chapters you've
 // started come first, so the list leads with where you left off.
-function drawProgress() {
-  const all = counts(DATA.entries);
+function chapterProgress() {
   const done = (e) => e.status !== "draft";
-  const chapters = DATA.sections.map((s) => {
+  return DATA.sections.map((s) => {
     let list = bySection.get(s.id);
     if (s.id === "glossary") list = [...list].sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: "base" }));
     if (s.id === "keywords") list = [...list].sort((a, b) => /^\w/.test(b.title) - /^\w/.test(a.title) || /^_/.test(a.title) - /^_/.test(b.title));
     if (s.id === "errors") list = treeOrder(list);   // parents before children: BaseException, Exception, ...
     return { s, list, c: counts(list), next: list.find((e) => !done(e)) };
   });
-  const started = (ch) => ch.c.reviewed + ch.c.mastered > 0;
-  const queue = [...chapters.filter(started), ...chapters.filter((ch) => !started(ch))].filter((ch) => ch.next);
-  const upNext = queue.map(({ s, c, next }) => `
+}
+const started = (ch) => ch.c.reviewed + ch.c.mastered > 0;
+// The next draft in each chapter, chapters you've started first: [{ s, e, c }, ...]
+function reviewQueue() {
+  const chapters = chapterProgress();
+  return [...chapters.filter(started), ...chapters.filter((ch) => !started(ch))]
+    .filter((ch) => ch.next).map((ch) => ({ s: ch.s, e: ch.next, c: ch.c }));
+}
+
+function drawProgress() {
+  const all = counts(DATA.entries);
+  const chapters = chapterProgress();
+  const upNext = reviewQueue().map(({ s, c, e: next }) => `
     <a class="entry-row panel up-next${started({ c }) ? " started" : ""}" href="#/${next.id}">
       <span class="e-main"><span class="e-chapter">${esc(s.title)}${started({ c }) ? ` · ${c.reviewed + c.mastered} of ${c.total} reviewed` : ""}</span>
         <span class="e-title">${esc(next.title)}</span><span class="e-summary">${esc(next.summary)}</span></span>
