@@ -8,7 +8,7 @@ status: draft
 ---
 ### object.__bool__()
 
-Decides whether an object is [[truthy]], for `if obj:` and [[bool()]]. Without it, Python uses `__len__` (0 is false), and without that, every object is true.
+Decides whether an object is [[truthy]], for `if obj:` and [[bool()]]. Without it, Python uses `__len__` (0 is false). Without that, every object is true.
 
 ```python
 class Account:
@@ -49,11 +49,11 @@ print(int(p), float(p))
 
 ### object.__float__()
 
-Called by [[float()]]; see the example above. Return a real `float`, or Python raises [[TypeError]].
+Called by [[float()]]. See the example above. Return a real `float`, or Python raises [[TypeError]].
 
 ### object.__index__()
 
-Says "this object **is** a whole number", not just convertible to one. Python uses it wherever only an exact integer makes sense: list indexes, slices, [[range()]], [[bin()]] and [[hex()]]:
+Says the object **is** a whole number, not only that it can be converted to one. Python uses it wherever only an exact integer makes sense: list indexes, slices, [[range()]], [[bin()]] and [[hex()]]:
 
 ```python
 class Slot:
@@ -70,7 +70,7 @@ print(items[Slot(1)], list(range(Slot(3))), bin(Slot(5)))
 b [0, 1, 2] 0b101
 ```
 
-`float` has `__int__` but not `__index__`, which is why `items[1.0]` is an error even though `int(1.0)` works.
+`float` has `__int__` but not `__index__`. That's why `items[1.0]` is an error even though `int(1.0)` works.
 
 ### object.__round__()
 

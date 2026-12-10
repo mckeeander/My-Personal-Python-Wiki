@@ -10,7 +10,7 @@ Without these, printing your object shows something unhelpful like `<__main__.Po
 
 ### object.__repr__()
 
-The **developer's** view, shown by [[repr()]], in the REPL, in containers, and in debuggers. Aim for something that looks like the code to recreate the object:
+The **developer's** view, shown by [[repr()]], in the REPL, in containers and in debuggers. Try to make it look like the code that recreates the object:
 
 ```python
 class Point:
@@ -29,11 +29,11 @@ Point(1, 2)
 [Point(1, 2), Point(3, 4)]
 ```
 
-If you only write one of these methods, write `__repr__`: `str()` falls back to it.
+If you only write one of these methods, write `__repr__`, because `str()` falls back to it.
 
 ### object.__str__()
 
-The **user's** view, used by [[print()]], [[str()]] and f-strings. Make it readable rather than precise:
+The **user's** view, used by [[print()]], [[str()]] and f-strings. Make it readable instead of exact:
 
 ```python
 class Money:
@@ -56,7 +56,7 @@ Money(1999)
 [Money(1999)]
 ```
 
-Note the list shows the `repr` of its items, even when printed.
+The list shows the `repr` of its items, even when printed.
 
 ### object.__format__()
 
@@ -81,7 +81,7 @@ $19.99 $19 $20
 
 ### object.__bytes__()
 
-Called by `bytes(obj)`. Rarely needed; useful for objects with a natural binary form:
+Called by `bytes(obj)`. You'll rarely need it. It's useful for objects that have a natural binary form:
 
 ```python
 class Colour:

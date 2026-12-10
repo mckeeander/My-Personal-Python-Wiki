@@ -6,7 +6,7 @@ aliases: [descriptor, __get__, __set__, __set_name__, __init_subclass__, __class
 related: [property(), Encapsulation & properties, Classes, Inheritance]
 status: draft
 ---
-This is the most advanced dunder page. Skim it now and come back once [[Classes]] and [[Encapsulation & properties]] feel comfortable.
+This is the most advanced dunder page. Skim it now, and come back once [[Classes]] and [[Encapsulation & properties]] feel comfortable.
 
 ## Descriptors
 
@@ -22,7 +22,7 @@ Called when the attribute is assigned: `instance.attr = v` becomes `descriptor._
 
 ### object.__set_name__()
 
-Called once when the class is created, telling the descriptor the name it was given. Together they make reusable validation:
+Called once when the class is created. It tells the descriptor the name it was given. Together, these make reusable validation:
 
 ```python
 class Positive:
@@ -57,13 +57,13 @@ except ValueError as err:
 stock must be positive, got -1
 ```
 
-One `Positive` class guards any number of attributes. With `@property` you'd write a getter and setter for each one.
+One `Positive` class protects any number of attributes. With `@property`, you'd write a getter and setter for each one.
 
 ## Customising class creation
 
 ### object.__init_subclass__()
 
-A classmethod on a parent that runs every time a **subclass** is defined. Handy for registering plugins automatically:
+A classmethod on a parent that runs every time a **subclass** is defined. It's useful for registering plugins automatically:
 
 ```python
 class Plugin:
@@ -104,4 +104,4 @@ list[int] dict[str, float]
 Box of int
 ```
 
-In real code, inherit from `typing.Generic` (or use the 3.12 `class Box[T]:` syntax) rather than writing it yourself.
+In real code, inherit from `typing.Generic` (or use the 3.12 `class Box[T]:` syntax) instead of writing it yourself.

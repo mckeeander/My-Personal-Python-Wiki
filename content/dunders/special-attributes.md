@@ -1,12 +1,12 @@
 ---
 title: Special attributes
-summary: __dict__, __name__, __doc__, __class__, __module__, __mro__ and friends: the information Python stores on objects.
+summary: __dict__, __name__, __doc__, __class__, __module__, __mro__ and others: the information Python stores on objects.
 order: 11
 aliases: [__dict__, __name__, __doc__, __class__, __module__, __mro__, __file__, __all__]
 related: [dunder, Modules & imports, Inheritance, docstring, vars()]
 status: draft
 ---
-These aren't methods you write; they're attributes Python fills in for you. They're great for exploring objects in the REPL.
+These aren't methods you write. They're attributes Python fills in for you. They're useful for exploring objects in the REPL.
 
 ### object.__dict__
 
@@ -28,11 +28,11 @@ print("kind" in p.__dict__, "kind" in Pet.__dict__)
 False True
 ```
 
-`kind` lives on the class, not the instance. That's how class attributes are shared.
+`kind` is stored on the class, not the instance. That's how class attributes are shared.
 
 ### object.__class__
 
-The object's class; the same as [[type()]] for most objects:
+The object's class. It's the same as [[type()]] for most objects:
 
 ```python
 print((5).__class__, "hi".__class__.__name__, type([]) is [].__class__)
@@ -96,7 +96,7 @@ collections json
 
 ### object.__mro__
 
-A class's *method resolution order*: the classes Python searches, in order, to find an attribute. Also see `__bases__` (direct parents) and `__subclasses__()`:
+A class's *method resolution order*: the classes Python searches, in order, to find an attribute. See also `__bases__` (direct parents) and `__subclasses__()`:
 
 ```python
 print([c.__name__ for c in bool.__mro__])
@@ -127,7 +127,7 @@ price Shop.Item.price
 
 ### object.__file__
 
-For modules, the path of the file it was loaded from. Handy for finding where a library lives:
+For modules, the path of the file it was loaded from. It's useful for finding where a library is installed:
 
 ```python
 import json

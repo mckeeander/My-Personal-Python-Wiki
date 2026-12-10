@@ -1,6 +1,6 @@
 ---
 title: Comparison & hashing
-summary: __eq__, __lt__ and friends, plus __hash__: making objects comparable, sortable and usable as dict keys.
+summary: __eq__, __lt__ and the others, plus __hash__: making objects comparable, sortable and usable as dict keys.
 order: 03
 aliases: [__eq__, __lt__, __hash__, rich comparison]
 related: [Comparison operators, hashable, NotImplemented, sorted(), Sorting]
@@ -36,11 +36,11 @@ True
 False
 ```
 
-Returning [[NotImplemented]] for unknown types tells Python "I don't know how to compare with that"; Python then tries the other side and finally falls back to `False`. You get `!=` for free: Python inverts `__eq__`.
+Returning [[NotImplemented]] for unknown types tells Python you don't know how to compare with that. Python then tries the other side, and finally falls back to `False`. You get `!=` for free, because Python inverts `__eq__`.
 
 ### object.__ne__()
 
-The method behind `!=`. You almost never need to write it: by default it returns the opposite of `__eq__`.
+The method behind `!=`. You almost never need to write it, because by default it returns the opposite of `__eq__`.
 
 ### object.__lt__()
 
@@ -69,7 +69,7 @@ Behind `<=`. `__gt__` and `__ge__` work the same way for `>` and `>=`. Python tr
 
 ### object.__gt__()
 
-Behind `>`. Writing all four by hand is tedious; `functools.total_ordering` fills in the rest from `__eq__` plus one of them:
+Behind `>`. Writing all four by hand is tedious. `functools.total_ordering` fills in the rest when you write `__eq__` and one of them:
 
 ```python
 from functools import total_ordering
@@ -92,7 +92,7 @@ True True
 
 ### object.__hash__()
 
-[[hashable|Hashable]] objects can be set members and dict keys. The rule: **objects that are equal must have the same hash**. So when you define `__eq__`, Python sets `__hash__` to `None`, making the object unhashable, until you define a matching one:
+[[hashable|Hashable]] objects can be set members and dict keys. The rule is: **objects that are equal must have the same hash**. So when you define `__eq__`, Python sets `__hash__` to `None`, which makes the object unhashable until you define a matching one:
 
 ```python
 class Point:
@@ -111,4 +111,4 @@ print(len(visited))
 2
 ```
 
-Hash only things that never change. If a point moved after being put in a set, the set could no longer find it. `@dataclass(frozen=True)` writes a safe `__eq__` and `__hash__` for you.
+Only hash things that never change. If a point moved after being put in a set, the set couldn't find it any more. `@dataclass(frozen=True)` writes a safe `__eq__` and `__hash__` for you.

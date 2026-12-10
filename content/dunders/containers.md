@@ -1,6 +1,6 @@
 ---
 title: Container dunders
-summary: __len__, __getitem__, __contains__, __iter__ and friends: making objects behave like lists and dicts.
+summary: __len__, __getitem__, __contains__, __iter__ and others: making objects behave like lists and dicts.
 order: 05
 aliases: [__len__, __getitem__, __iter__, __contains__, sequence protocol]
 related: [len(), Iterators, sequence, mapping, in]
@@ -10,7 +10,7 @@ These let your objects work with `len()`, `[]`, `in` and `for`, like the built-i
 
 ### object.__len__()
 
-Called by [[len()]]. It must return a whole number ≥ 0. It also decides [[truthy|truthiness]] if there's no `__bool__`: a length of 0 is false.
+Called by [[len()]]. It must return a whole number ≥ 0. If there's no `__bool__`, it also decides [[truthy|truthiness]]: a length of 0 is false.
 
 ```python
 class Playlist:
@@ -28,7 +28,7 @@ print(len(Playlist("a", "b")), bool(Playlist()))
 
 ### object.__getitem__()
 
-Called by `obj[key]`. For sequences the key is an index (or a [[slice()]] object); for mappings it's any key:
+Called by `obj[key]`. For sequences, the key is an index (or a [[slice()]] object). For mappings, it's any key:
 
 ```python
 class Playlist:
@@ -50,7 +50,7 @@ verse
 outro
 ```
 
-Even without `__iter__`, a `for` loop works: Python calls `__getitem__` with 0, 1, 2… until it raises [[IndexError]].
+Even without `__iter__`, a `for` loop works. Python calls `__getitem__` with 0, 1, 2… until it raises [[IndexError]].
 
 ### object.__setitem__()
 
@@ -98,7 +98,7 @@ print(b.items)
 
 ### object.__contains__()
 
-Called by `x in obj`. Without it, Python falls back to looping through the object:
+Called by `x in obj`. Without it, Python loops through the object instead:
 
 ```python
 class Range:
@@ -135,11 +135,11 @@ print(list(Team("ana", "ben")))
 
 ### object.__next__()
 
-Defined on **iterators**, not containers: returns the next item or raises [[StopIteration]]. Called by [[next()]]. The [[Iterators]] page has a full example.
+Defined on **iterators**, not containers. It returns the next item or raises [[StopIteration]]. Called by [[next()]]. The [[Iterators]] page has a full example.
 
 ### object.__reversed__()
 
-Called by [[reversed()]]. Optional: without it, `reversed()` uses `__len__` and `__getitem__`.
+Called by [[reversed()]]. It's optional: without it, `reversed()` uses `__len__` and `__getitem__`.
 
 ```python
 class Countdown:
@@ -159,7 +159,7 @@ print(list(Countdown(3)), list(reversed(Countdown(3))))
 
 ### object.__missing__()
 
-Only for subclasses of `dict`: called when a key isn't found, instead of raising `KeyError`. It's how `defaultdict` and `Counter` work:
+Only for subclasses of `dict`. It's called when a key isn't found, instead of raising `KeyError`. This is how `defaultdict` and `Counter` work:
 
 ```python
 class ZeroDict(dict):
@@ -178,4 +178,4 @@ print(counts)
 
 ## Use the ABCs
 
-`collections.abc` has base classes that fill in extra methods for you. Subclass `Sequence` and write only `__getitem__` and `__len__`, and you get `in`, `index`, `count`, iteration and `reversed` for free.
+`collections.abc` has base classes that fill in extra methods for you. When you subclass `Sequence` and write only `__getitem__` and `__len__`, you get `in`, `index`, `count`, iteration and `reversed` for free.

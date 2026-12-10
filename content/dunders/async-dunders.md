@@ -44,11 +44,11 @@ tick 1
 tick 0
 ```
 
-An async generator (`async def` with `yield`) is the shortcut, just like normal generators.
+An async generator (`async def` with `yield`) is the shortcut, like with normal generators.
 
 ### object.__aenter__()
 
-The async `__enter__`, awaited at the start of `async with`. Useful when setup itself involves waiting, like opening a network connection.
+The async `__enter__`, awaited at the start of `async with`. Use it when the setup itself involves waiting, like opening a network connection.
 
 ### object.__aexit__()
 
@@ -83,7 +83,7 @@ disconnected
 
 ### object.__await__()
 
-Makes an object usable after `await`. It must return an iterator. You'll almost never write it: `async def` functions, tasks and futures already have it.
+Makes an object usable after `await`. It must return an iterator. You'll almost never write it, because `async def` functions, tasks and futures already have it.
 
 ```python
 import asyncio
@@ -100,4 +100,4 @@ coro.close()
 True True
 ```
 
-(`coro.close()` tidies up the coroutine we never awaited, avoiding a [[RuntimeWarning]].)
+(`coro.close()` cleans up the coroutine we never awaited, so there's no [[RuntimeWarning]].)

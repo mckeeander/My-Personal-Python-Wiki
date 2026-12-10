@@ -1,12 +1,12 @@
 ---
 title: Arithmetic dunders
-summary: __add__, __mul__ and friends, their reflected (__radd__) and in-place (__iadd__) versions, and unary operators.
+summary: __add__, __mul__ and the others, their reflected (__radd__) and in-place (__iadd__) versions, and unary operators.
 order: 04
 aliases: [operator overloading, __add__, __radd__, __iadd__]
 related: [Arithmetic operators, NotImplemented, Bitwise operators]
 status: draft
 ---
-Define these and your objects work with `+`, `*` and the rest. This is called *operator overloading*.
+When you define these, your objects work with `+`, `*` and the other operators. This is called *operator overloading*.
 
 | Operator | Normal | Reflected | In-place |
 |---|---|---|---|
@@ -22,7 +22,7 @@ Define these and your objects work with `+`, `*` and the rest. This is called *o
 
 ### object.__add__()
 
-`a + b` calls `a.__add__(b)`. Return a **new** object; don't change `self`:
+`a + b` calls `a.__add__(b)`. Return a **new** object. Don't change `self`:
 
 ```python
 class Vector:
@@ -68,7 +68,7 @@ Vector(3, 6)
 
 ### object.__radd__()
 
-The **reflected** methods handle the value being on the right. For `3 * v`, Python first tries `int.__mul__(3, v)`, which returns [[NotImplemented]], then tries `v.__rmul__(3)`. That's why the example above needs `__rmul__`.
+The **reflected** methods handle the case where your object is on the right. For `3 * v`, Python first tries `int.__mul__(3, v)`, which returns [[NotImplemented]]. Then it tries `v.__rmul__(3)`. That's why the example above needs `__rmul__`.
 
 `__radd__` also makes [[sum()]] work, because `sum` starts from `0 + first_item`:
 
@@ -93,7 +93,7 @@ print(total.cents)
 
 ### object.__iadd__()
 
-The **in-place** version, for `a += b`. If it's missing, Python falls back to `a = a + b`. Mutable objects define it to change themselves instead of building a new object, which is why `+=` on a list changes it everywhere:
+The **in-place** version, for `a += b`. If it's missing, Python uses `a = a + b` instead. Mutable objects define it to change themselves instead of building a new object. That's why `+=` on a list changes it everywhere:
 
 ```python
 a = [1, 2]
@@ -112,7 +112,7 @@ print(y)
 (1, 2)
 ```
 
-Lists have `__iadd__`; tuples don't, so `x` gets a new tuple and `y` is untouched.
+Lists have `__iadd__` and tuples don't, so `x` gets a new tuple and `y` doesn't change.
 
 ### object.__neg__()
 
@@ -136,4 +136,4 @@ print(-Vector(3, 4), abs(Vector(3, 4)))
 Vector(-3, -4) 5.0
 ```
 
-Only overload operators where the meaning is obvious. `+` for joining vectors or money makes sense; `+` meaning "save to database" would confuse everyone.
+Only overload operators when the meaning is obvious. `+` for adding vectors or money makes sense. `+` meaning "save to database" would confuse everyone.

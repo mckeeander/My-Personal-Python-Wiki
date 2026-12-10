@@ -1,6 +1,6 @@
 ---
 title: Callables & context managers
-summary: __call__ makes objects callable like functions; __enter__ and __exit__ make them work with "with".
+summary: __call__ makes objects callable like functions. __enter__ and __exit__ make them work with "with".
 order: 06
 aliases: [__call__, __enter__, __exit__]
 related: [Context managers, callable(), with, Closures]
@@ -8,7 +8,7 @@ status: draft
 ---
 ### object.__call__()
 
-Makes instances callable with `()`, like functions. It's useful for "functions with memory", where a [[Closures|closure]] would get messy:
+Makes instances callable with `()`, like functions. It's useful for "functions with memory" when a [[Closures|closure]] would get messy:
 
 ```python
 class Counter:
@@ -27,7 +27,7 @@ print(click.count, callable(click))
 7 True
 ```
 
-Classes themselves are callable for this reason: `Counter()` calls the class's type, which runs `__new__` and `__init__`.
+Classes are callable for the same reason: `Counter()` calls the class's type, which runs `__new__` and `__init__`.
 
 ### object.__enter__()
 
@@ -60,7 +60,7 @@ with Indenter() as out:
 
 ### object.__exit__()
 
-Runs when the `with` block ends, **even if it raised an error**. It receives three values describing the error (or three `None`s if there wasn't one). Returning `True` swallows the error:
+Runs when the `with` block ends, **even if it raised an error**. It receives three values describing the error (or three `None`s if there wasn't one). Returning `True` hides the error:
 
 ```python
 class Ignore:

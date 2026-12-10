@@ -6,11 +6,11 @@ aliases: [__getattr__, __setattr__, __slots__, __getattribute__]
 related: [getattr(), setattr(), attribute, AttributeError, Encapsulation & properties]
 status: draft
 ---
-Every `obj.name` goes through these methods. Overriding them is powerful but easy to get wrong, so reach for `@property` first (see [[Encapsulation & properties]]).
+Every `obj.name` goes through these methods. Overriding them is powerful but easy to get wrong, so try `@property` first (see [[Encapsulation & properties]]).
 
 ### object.__getattr__()
 
-Called only when normal lookup **fails**, just before Python would raise [[AttributeError]]. A safe hook for fallbacks and wrappers:
+Called only when normal lookup **fails**, just before Python would raise [[AttributeError]]. It's a safe place for fallbacks and wrappers:
 
 ```python
 class Config:
@@ -36,7 +36,7 @@ Raising `AttributeError` (not `KeyError`) keeps [[getattr()]] defaults and [[has
 
 ### object.__getattribute__()
 
-Called for **every** attribute access, even ones that exist. Rarely needed, and dangerous: using `self.anything` inside it calls it again, forever. Use `super().__getattribute__(name)` to do the real lookup:
+Called for **every** attribute access, even ones that exist. You'll rarely need it, and it's risky: using `self.anything` inside it calls it again, forever. Use `super().__getattribute__(name)` to do the real lookup:
 
 ```python
 class Logged:
@@ -58,7 +58,7 @@ reading x
 
 ### object.__setattr__()
 
-Called for every `obj.name = value`, including those inside `__init__`. Again, call `super()` to actually store the value:
+Called for every `obj.name = value`, including the ones inside `__init__`. Again, call `super()` to store the value:
 
 ```python
 class Locked:
@@ -82,7 +82,7 @@ can't set 'colour': object is locked
 
 ### object.__delattr__()
 
-Called by `del obj.name`. Works like `__setattr__`; call `super().__delattr__(name)` to do the deletion.
+Called by `del obj.name`. It works like `__setattr__`. Call `super().__delattr__(name)` to do the deletion.
 
 ### object.__dir__()
 
@@ -104,7 +104,7 @@ print(dir(Config({"volume": 7, "theme": "green"})))
 
 ### object.__slots__
 
-Not a method but a class attribute: a fixed list of allowed attribute names. Objects then store attributes more compactly (no `__dict__`), and typos raise errors:
+This isn't a method. It's a class attribute: a fixed list of allowed attribute names. Objects then store attributes in less memory (no `__dict__`), and typos raise errors:
 
 ```python
 class Point:

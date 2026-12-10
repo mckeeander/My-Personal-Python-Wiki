@@ -6,7 +6,7 @@ aliases: [__init__, __new__, __del__, constructor]
 related: [Classes, self, dunder, Inheritance]
 status: draft
 ---
-Calling a class, as in `Dog("Rex")`, runs two steps: `__new__` **creates** the empty object, then `__init__` **fills it in**. You'll write `__init__` constantly and the other two rarely.
+Calling a class, as in `Dog("Rex")`, runs two steps: `__new__` **creates** the empty object, then `__init__` **fills it in**. You'll write `__init__` all the time and the other two rarely.
 
 ### object.__init__()
 
@@ -31,7 +31,7 @@ Creating the list **inside** `__init__` gives every player their own inventory. 
 
 ### object.__new__()
 
-Actually creates the object, before `__init__` runs. It receives the **class** (`cls`) and must return the new instance. You only need it when subclassing immutable types like `int`, `str` or `tuple`, whose value can't be changed later in `__init__`:
+Creates the object, before `__init__` runs. It receives the **class** (`cls`) and must return the new instance. You only need it when subclassing immutable types like `int`, `str` or `tuple`, whose value can't be changed later in `__init__`:
 
 ```python
 class Celsius(float):
@@ -50,7 +50,7 @@ print(t, t + 1, isinstance(t, float))
 
 ### object.__del__()
 
-Called when an object is about to be destroyed by the garbage collector. **When** that happens isn't guaranteed, so don't rely on it for important clean-up; use a [[Context managers|context manager]] instead.
+Called when the garbage collector is about to destroy an object. **When** that happens isn't guaranteed, so don't rely on it for important clean-up. Use a [[Context managers|context manager]] instead.
 
 ```python
 class Temp:
@@ -67,4 +67,4 @@ cleaning up
 after del
 ```
 
-Here it ran straight away because `t` was the only reference. `del t` removes the **name**; the object is destroyed only when no names point to it.
+Here it ran right away because `t` was the only reference. `del t` removes the **name**. The object is only destroyed when no names refer to it.
