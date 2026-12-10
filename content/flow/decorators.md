@@ -1,12 +1,12 @@
 ---
 title: Decorators
-summary: Functions that wrap other functions to add behaviour, applied with the @ syntax.
+summary: A function that wraps another function to add behaviour, applied with the @ syntax.
 order: 07
 aliases: [decorator, "@"]
 related: [decorator, Closures, Higher-order functions, Functions]
 status: draft
 ---
-A decorator takes a function and returns a new function, usually one that does something extra before or after calling the original. They're built from two ideas you already know: functions are values, and [[Closures]].
+A decorator takes a function and returns a new function. The new function usually does something extra before or after it calls the original. Decorators are built from two ideas: functions are values, and [[Closures]].
 
 ```python
 def loud(func):
@@ -30,13 +30,13 @@ done
 5
 ```
 
-`@loud` above `def add` is just a shortcut for `add = loud(add)`. After it, the name `add` refers to `wrapper`.
+`@loud` above `def add` is a shortcut for `add = loud(add)`. After that line, the name `add` refers to `wrapper`.
 
-`wrapper` takes `*args, **kwargs` so it can accept whatever arguments the original function takes and pass them straight on; see [[*args and **kwargs]].
+`wrapper` takes `*args, **kwargs` so it accepts whatever arguments the original function takes and passes them on. See [[*args and **kwargs]].
 
 ## Keep the original's name with `functools.wraps`
 
-Without help, the decorated function forgets its name and [[docstring]]:
+Without help, the decorated function loses its name and [[docstring]]:
 
 ```python
 import functools
@@ -59,11 +59,11 @@ print(add.__name__, "-", add.__doc__)
 add - Add two numbers.
 ```
 
-Always use `@functools.wraps` in your decorators.
+Use `@functools.wraps` in every decorator you write.
 
 ## Decorators with arguments
 
-To pass settings (`@repeat(3)`), add one more layer: a function that **returns** a decorator.
+To give a decorator settings (`@repeat(3)`), add one more layer: a function that **returns** a decorator.
 
 ```python
 import functools
@@ -92,7 +92,7 @@ hip hip!
 
 ## Built-in decorators you'll meet
 
-| Decorator | Does |
+| Decorator | What it does |
 |---|---|
 | `@property` | makes a method read like an attribute |
 | `@classmethod`, `@staticmethod` | methods that take the class, or nothing, instead of `self` |

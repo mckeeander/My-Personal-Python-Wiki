@@ -1,12 +1,12 @@
 ---
 title: Custom exceptions
-summary: Defining your own exception classes so callers can catch your errors specifically.
+summary: Define your own exception classes so callers can catch your errors by name.
 order: 14
 aliases: [custom exception, user-defined exception]
 related: [Exception handling, Exception, class, raise]
 status: draft
 ---
-Built-in errors describe Python's problems. Your program has its own: an account with too little money, a level that doesn't exist. A custom exception class gives that problem a **name** callers can catch.
+Built-in errors describe Python's problems. Your program has its own problems: an account without enough money, a level that doesn't exist. A custom exception class gives that problem a **name** that callers can catch.
 
 ```python
 class InsufficientFunds(Exception):
@@ -27,11 +27,11 @@ except InsufficientFunds as err:
 declined: need 30 more
 ```
 
-Always inherit from [[Exception]] (or a subclass of it), never from `BaseException`. Name it with an `Error` suffix if it's an error, unlike this example.
+Inherit from [[Exception]] (or one of its subclasses), never from `BaseException`. If it's an error, end the name with `Error`. This example doesn't, because running low on money isn't a bug.
 
 ## A family of errors
 
-Give your project one base class, and make specific errors subclasses. Callers can then catch one problem or all of them:
+Give your project one base class, and make each specific error a subclass of it. Callers can then catch one problem, or all of them:
 
 ```python
 class ShopError(Exception):
@@ -62,7 +62,7 @@ True
 
 ## Carrying extra data
 
-Exceptions are classes, so they can hold useful attributes:
+Exceptions are classes, so they can hold extra attributes:
 
 ```python
 class OutOfStock(Exception):

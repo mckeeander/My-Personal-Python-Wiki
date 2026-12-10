@@ -1,16 +1,16 @@
 ---
 title: Abstract classes & protocols
-summary: Defining what methods a class must have, with abc.ABC or typing.Protocol.
+summary: Set which methods a class must have, with abc.ABC or typing.Protocol.
 order: 20
 aliases: [ABC, abstract base class, abstractmethod, protocol, interface]
 related: [Inheritance, NotImplementedError, duck typing, Type hints]
 status: draft
 ---
-Sometimes a base class only describes **what** subclasses must be able to do, without doing it itself. Python has two tools for this.
+Sometimes a base class only describes **what** its subclasses must be able to do, without doing it itself. Python has two tools for this.
 
 ## `abc.ABC`: enforced by inheritance
 
-Mark methods with `@abstractmethod`. Python then refuses to create an object of any class that hasn't written them all:
+Mark the required methods with `@abstractmethod`. Python then won't create an object from any class that hasn't written all of them:
 
 ```python
 from abc import ABC, abstractmethod
@@ -42,11 +42,11 @@ Traceback (most recent call last):
 TypeError: Can't instantiate abstract class Blob without an implementation for abstract method 'area'
 ```
 
-That's stricter than raising [[NotImplementedError]], which only fails when the method is *called*.
+This is stricter than raising [[NotImplementedError]], which only fails when the method is *called*.
 
 ## Duck typing
 
-Python generally doesn't care what class something is, only whether it has the right methods: "if it walks like a duck and quacks like a duck…" ([[duck typing]]). `len()` works on anything with `__len__`; it doesn't require inheriting from anything.
+Python usually doesn't care what class something is. It only cares whether it has the right methods: "if it walks like a duck and quacks like a duck…" ([[duck typing]]). `len()` works on anything that has `__len__`. It doesn't need to inherit from anything.
 
 ```python
 class Playlist:
@@ -64,7 +64,7 @@ print(len(Playlist(["a", "b"])))
 
 ## `typing.Protocol`: duck typing with type hints
 
-A `Protocol` describes the required methods for **type checkers**, without anyone needing to inherit from it:
+A `Protocol` lists the required methods for **type checkers**. Classes don't need to inherit from it:
 
 ```python
 from typing import Protocol
@@ -86,4 +86,4 @@ announce(Robot())
 beep
 ```
 
-`Robot` never mentions `Speaker`, yet a type checker like mypy accepts it because it has a matching `speak`. Use **ABCs** when you own the class family and want enforcement at runtime; use **Protocols** to describe "anything with these methods".
+`Robot` never mentions `Speaker`, but a type checker like mypy accepts it because it has a matching `speak`. Use **ABCs** when you own the classes and want the rule checked while the program runs. Use **Protocols** to describe "anything with these methods".

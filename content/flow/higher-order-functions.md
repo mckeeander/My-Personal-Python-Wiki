@@ -24,11 +24,11 @@ print(apply_twice(str.upper, "hi"))
 HI
 ```
 
-Note `add_three` without `()`: you pass the function itself, not the result of calling it.
+`add_three` is passed without `()`. This passes the function itself, not the result of calling it.
 
 ## `lambda`: tiny unnamed functions
 
-[[lambda]] writes a one-expression function inline. It's handy when you need a small function only once:
+[[lambda]] writes a one-line function in place. Use it when you need a small function only once:
 
 ```python
 words = ["banana", "Kiwi", "apple"]
@@ -45,7 +45,7 @@ print(max(words, key=len))
 banana
 ```
 
-`key=str.lower` and `key=len` pass existing functions; the lambda builds one on the spot (and here does the same as `len`). If a lambda gets complicated, use `def` and give it a name.
+`key=str.lower` and `key=len` pass functions that already exist. The lambda makes one on the spot (here it does the same as `len`). If a lambda gets complicated, use `def` and give it a name.
 
 ## `map()` and `filter()`
 
@@ -62,7 +62,7 @@ print([n * 10 for n in nums if n % 2])
 [10, 30, 50]
 ```
 
-Both return lazy iterators, so wrap them in `list()` to see the results. A comprehension (last line) usually reads better than `map`+`filter`+`lambda`.
+Both return lazy iterators, so wrap them in `list()` to see the results. A comprehension (last line) usually reads better than `map` plus `filter` plus `lambda`.
 
 ## functools helpers
 
@@ -84,10 +84,10 @@ print(square(7))
 49
 ```
 
-- **`reduce`** combines items pairwise into one result. A loop is often clearer; use `sum`, `max`, `math.prod` where they fit.
-- **`partial`** pre-fills some arguments, making a new function.
-- The **`operator`** module has functions for every operator (`operator.add`, `operator.itemgetter`), which saves writing lambdas.
+- **`reduce`** combines the items two at a time into one result. A loop is often clearer. Use `sum`, `max` or `math.prod` when they fit.
+- **`partial`** fills in some arguments ahead of time and gives back a new function.
+- The **`operator`** module has a function for every operator (`operator.add`, `operator.itemgetter`), so you don't have to write lambdas for them.
 
 ## Returning functions
 
-A function can build and return another function; that's how [[Closures]] and [[Decorators]] work.
+A function can build another function and return it. This is how [[Closures]] and [[Decorators]] work.

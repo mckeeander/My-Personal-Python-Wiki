@@ -1,16 +1,16 @@
 ---
 title: Recursion
-summary: Functions that call themselves to solve a problem by breaking it into smaller copies.
+summary: A function that calls itself, solving a problem by breaking it into smaller copies of the same problem.
 order: 08
 aliases: [recursive function]
 related: [Functions, RecursionError, def]
 status: draft
 ---
-A recursive function solves a problem by solving a **smaller version of the same problem**, until it reaches a case simple enough to answer directly.
+A recursive function solves a problem by solving a **smaller version of the same problem**. It keeps going until the problem is simple enough to answer directly.
 
-Every recursive function needs two parts:
+Every recursive function has two parts:
 
-1. A **base case** that returns without recursing.
+1. A **base case** that returns without calling itself.
 2. A **recursive case** that calls itself on something smaller.
 
 ```python
@@ -30,7 +30,7 @@ print(factorial(5))
 
 ## Where recursion shines: nested data
 
-Recursion is natural for things that contain smaller versions of themselves, like folders in folders or lists in lists:
+Recursion fits things that contain smaller versions of themselves, like folders inside folders or lists inside lists:
 
 ```python
 def total(items):
@@ -49,12 +49,12 @@ print(total([1, [2, 3], [4, [5, [6]]]]))
 21
 ```
 
-Doing that with plain loops is much harder, because you don't know how deep the nesting goes.
+This is much harder with plain loops, because you don't know how deep the nesting goes.
 
 ## The limits
 
-- Without a base case (or if the input never shrinks), it recurses until [[RecursionError]], about 1000 levels deep.
-- Some recursive solutions repeat work massively. Naive Fibonacci recomputes the same values again and again; `@functools.cache` fixes that:
+- Without a base case (or if the input never gets smaller), it keeps calling itself until [[RecursionError]], at about 1000 levels deep.
+- Some recursive solutions repeat a lot of work. A simple Fibonacci function works out the same values over and over. `@functools.cache` fixes that:
 
 ```python
 import functools
@@ -70,4 +70,4 @@ print(fib(80))
 23416728348467685
 ```
 
-For simple counting problems, a loop is usually clearer and faster in Python. Reach for recursion when the *data* is recursive.
+For simple counting, a loop is usually clearer and faster in Python. Use recursion when the *data* is recursive.

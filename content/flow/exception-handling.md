@@ -1,6 +1,6 @@
 ---
 title: Exception handling
-summary: Catching and dealing with errors using try, except, else, finally and raise.
+summary: Catch and handle errors with try, except, else, finally and raise.
 order: 13
 aliases: [try except, error handling, exceptions]
 related: [try, except, finally, raise, exception, EAFP, Custom exceptions]
@@ -54,7 +54,7 @@ None
 - **try**: the code that might fail. Keep it short, so you don't catch errors you didn't expect.
 - **except**: runs if a matching error happens.
 - **else**: runs if **no** error happened.
-- **finally**: always runs, even after `return`. Used for clean-up.
+- **finally**: always runs, even after `return`. Use it for clean-up.
 
 ## Catching the right thing
 
@@ -74,9 +74,9 @@ for key in ["a", "b"]:
 missing: 'b' KeyError
 ```
 
-`as err` gives you the exception object, for its message and details.
+`as err` gives you the exception object, so you can read its message and details.
 
-Avoid a bare `except:` or `except Exception:` that silently passes. It hides bugs, including typos.
+Don't use a bare `except:` or `except Exception:` that does nothing with the error. It hides bugs, typos included.
 
 ## Several errors
 
@@ -96,7 +96,7 @@ bad value: TypeError
 
 ## Raising
 
-Use [[raise]] to signal a problem yourself. A bare `raise` inside `except` re-raises the current error after you've logged it; `raise ... from err` links a new error to its cause.
+Use [[raise]] to report a problem yourself. Inside `except`, a bare `raise` raises the current error again, for example after you've logged it. `raise ... from err` links a new error to the one that caused it.
 
 ```python
 def parse_age(text):
@@ -122,4 +122,4 @@ age can't be negative
 
 ## EAFP
 
-Python style often prefers trying and catching ("easier to ask forgiveness than permission", [[EAFP]]) over checking first, because checking can be out of date by the time you act, as with a file that's deleted in between.
+Python style often prefers trying and catching ([[EAFP]], "easier to ask forgiveness than permission") over checking first. A check can be out of date by the time you act on it, for example when a file is deleted in between.

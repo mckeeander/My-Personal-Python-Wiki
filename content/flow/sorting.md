@@ -24,12 +24,12 @@ print(scores.sort())
 None
 ```
 
-- [[sorted()]] **returns a new list** and works on any iterable (tuples, sets, dict keys, strings).
-- [[list.sort()]] **changes the list in place** and returns `None`. Writing `scores = scores.sort()` loses your list!
+- [[sorted()]] **returns a new list**. It works on any iterable (tuples, sets, dict keys, strings).
+- [[list.sort()]] **changes the list in place** and returns `None`. If you write `scores = scores.sort()`, you lose your list.
 
 ## key: sort by something computed
 
-`key` is a function applied to each item; items are sorted by its results:
+`key` is a function that runs on each item. The items are sorted by its results:
 
 ```python
 words = ["pear", "Fig", "banana", "apple"]
@@ -44,7 +44,7 @@ print(sorted(words, key=len, reverse=True))
 ['banana', 'apple', 'pear', 'Fig']
 ```
 
-Without `key=str.lower`, capital letters sort before all lowercase ones.
+Without `key=str.lower`, capital letters sort before all lowercase letters.
 
 ## Sorting records
 
@@ -66,13 +66,13 @@ print([p["name"] for p in by_age_then_name_desc])
 ['Ana', 'Cal', 'Ben']
 ```
 
-Returning a **tuple** from `key` sorts by the first item, then the second for ties. Negating a number flips just that field's direction.
+When `key` returns a **tuple**, items are sorted by the first value, then by the second value for ties. Putting a minus sign on a number reverses the order for that field only.
 
-`operator.itemgetter("age")` and `operator.attrgetter("age")` are faster alternatives to those lambdas.
+`operator.itemgetter("age")` and `operator.attrgetter("age")` do the same as those lambdas, a little faster.
 
 ## Sorting is stable
 
-Items that compare equal keep their original order. That means you can sort in several passes, least important field first:
+Items that compare equal keep their original order. So you can sort in several passes, starting with the least important field:
 
 ```python
 pets = [("rex", "dog"), ("tom", "cat"), ("ace", "dog"), ("kit", "cat")]
@@ -87,7 +87,7 @@ print(pets)
 
 ## Sorting a dict
 
-Dicts keep insertion order, so build a new one from sorted items:
+Dicts keep the order items were added in, so build a new dict from the sorted items:
 
 ```python
 stock = {"pears": 3, "apples": 10, "figs": 1}

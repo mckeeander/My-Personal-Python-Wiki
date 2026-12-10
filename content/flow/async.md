@@ -1,12 +1,12 @@
 ---
 title: Async & await
-summary: Running many waiting tasks at once with async def, await and asyncio.
+summary: Run many waiting tasks at once with async def, await and asyncio.
 order: 26
 aliases: [asyncio, coroutines, async await, concurrency]
 related: [async, await, TimeoutError, RuntimeWarning, Generators]
 status: draft
 ---
-Most slow programs are slow because they're **waiting**: for a website, a file, a database. Async code lets one program start many waits at once, instead of finishing each one before starting the next.
+Most slow programs are slow because they're **waiting**: for a website, a file or a database. Async code lets one program start many waits at once, instead of finishing each one before it starts the next.
 
 ```python
 import asyncio, time
@@ -38,13 +38,13 @@ about 0.2s, not 0.6s
 
 ## The three pieces
 
-- **`async def`** defines a *coroutine function*. Calling it doesn't run it; it makes a coroutine object.
-- **`await`** runs a coroutine and pauses *this* function until it's done, letting other tasks run meanwhile. It's only allowed inside `async def`.
-- **`asyncio.run(main())`** starts the event loop that schedules everything. Call it once, at the top of your program.
+- **`async def`** defines a *coroutine function*. Calling it doesn't run it. It makes a coroutine object.
+- **`await`** runs a coroutine and pauses *this* function until it's done. Other tasks run in the meantime. You can only use it inside `async def`.
+- **`asyncio.run(main())`** starts the event loop, which schedules everything. Call it once, at the top level of your program.
 
 ## The classic mistake
 
-Forgetting `await` doesn't run the code at all. You get a coroutine object and a [[RuntimeWarning]]:
+If you forget `await`, the code doesn't run at all. You get a coroutine object and a [[RuntimeWarning]]:
 
 ```python
 import asyncio
@@ -66,7 +66,7 @@ hello
 
 ## Tasks and timeouts
 
-`asyncio.create_task` starts a coroutine running in the background; `asyncio.timeout` gives up after a limit:
+`asyncio.create_task` starts a coroutine running in the background. `asyncio.timeout` gives up after a time limit:
 
 ```python
 import asyncio
@@ -93,4 +93,4 @@ background ok
 
 ## When to use it
 
-Async helps with **lots of waiting** (web scrapers, chat bots, servers). It doesn't speed up number-crunching; a CPU-heavy loop blocks every other task. And `time.sleep()` or a normal `requests.get()` inside async code blocks everything too: use async versions (`asyncio.sleep`, `httpx`, `aiohttp`).
+Async helps when there's **a lot of waiting** (web scrapers, chat bots, servers). It doesn't speed up heavy calculations: a loop that keeps the CPU busy blocks every other task. `time.sleep()` or a normal `requests.get()` inside async code also blocks everything. Use the async versions instead (`asyncio.sleep`, `httpx`, `aiohttp`).

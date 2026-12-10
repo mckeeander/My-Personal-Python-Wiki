@@ -1,12 +1,12 @@
 ---
 title: Inheritance
-summary: Making a class that reuses and extends another, with super() and method overriding.
+summary: Make a class that reuses and extends another class, with super() and overriding.
 order: 18
 aliases: [subclass, super, overriding, MRO]
 related: [Classes, super(), isinstance(), issubclass(), Abstract classes & protocols]
 status: draft
 ---
-A **subclass** starts with everything its **parent** class has, and can add to it or change it. Use inheritance when the new class really is a more specific kind of the old one: a `Cat` *is an* `Animal`.
+A **subclass** starts with everything its **parent** class has. It can add to it or change it. Use inheritance when the new class is a more specific kind of the old one: a `Cat` *is an* `Animal`.
 
 ```python
 class Animal:
@@ -35,11 +35,11 @@ Rex says woof
 Generic says ...
 ```
 
-`intro` is written once in `Animal`, but each subclass **overrides** `speak`. Python looks for a method on the object's own class first, then its parent, and so on.
+`intro` is written once, in `Animal`, but each subclass **overrides** `speak`. Python looks for a method on the object's own class first, then on its parent, and so on up.
 
 ## `super()`
 
-[[super()]] calls the parent's version of a method. You almost always need it in `__init__`, so the parent sets up its part:
+[[super()]] calls the parent's version of a method. You almost always need it in `__init__`, so the parent can set up its part:
 
 ```python
 class Animal:
@@ -59,7 +59,7 @@ print(d.name, d.breed)
 Rex collie
 ```
 
-Forget `super().__init__(name)` and `d.name` won't exist.
+If you leave out `super().__init__(name)`, `d.name` won't exist.
 
 ## Checking the family
 
@@ -79,11 +79,11 @@ True False
 ['Dog', 'Animal', 'object']
 ```
 
-Every class ultimately inherits from `object`. The `__mro__` ("method resolution order") is the list Python searches when looking up a method.
+Every class inherits from `object` in the end. `__mro__` ("method resolution order") is the list of classes Python searches, in order, when it looks up a method.
 
 ## Multiple inheritance and mixins
 
-A class can have several parents. A common, safe use is a small **mixin** that adds one ability:
+A class can have more than one parent. A common, safe use is a small **mixin** that adds one ability:
 
 ```python
 class JsonMixin:
@@ -104,4 +104,4 @@ print(User("ana").to_json())
 
 ## Composition is often better
 
-If the relationship is "**has a**" rather than "**is a**", store the other object as an attribute instead. A `Car` has an `Engine`; it isn't one. Deep inheritance trees are hard to follow, so prefer composition unless the "is a" is clear.
+When the relationship is "**has a**" rather than "**is a**", store the other object as an attribute instead. A `Car` has an `Engine`; it isn't one. Deep inheritance trees are hard to follow, so use composition unless the "is a" is clear.

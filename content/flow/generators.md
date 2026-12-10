@@ -1,12 +1,12 @@
 ---
 title: Generators
-summary: Functions that yield values one at a time, pausing in between. The easy way to make iterators.
+summary: A function that yields values one at a time, pausing in between. The easy way to make an iterator.
 order: 12
 aliases: [generator function, generator expression]
 related: [generator, yield, Iterators, lazy, Comprehensions]
 status: draft
 ---
-A function containing [[yield]] is a *generator function*. Calling it doesn't run the body; it returns a generator, a kind of [[iterator]]. Each `next()` runs the body until the next `yield`, hands out that value, and **pauses** there.
+A function that contains [[yield]] is a *generator function*. Calling it doesn't run the body. It returns a generator, which is a kind of [[iterator]]. Each `next()` runs the body up to the next `yield`, hands out that value, and **pauses** there.
 
 ```python
 def countdown(n):
@@ -30,12 +30,12 @@ starting
 finished
 ```
 
-Notice "starting" only prints when the loop asks for the first value.
+"starting" only prints when the loop asks for the first value.
 
 ## Why use them
 
-- **Memory**: they produce one item at a time, so a generator over a million lines uses as little memory as one over ten.
-- **Pipelines**: you can chain steps, and data flows through one item at a time.
+- **Memory**: a generator makes one item at a time, so one that reads a million lines uses as little memory as one that reads ten.
+- **Pipelines**: you can chain steps together, and the data moves through them one item at a time.
 
 ```python
 def read_numbers(lines):
@@ -57,7 +57,7 @@ print(list(only_big(read_numbers(lines))))
 
 ## Generator expressions
 
-Like a list comprehension, but with parentheses, and lazy:
+A generator expression looks like a list comprehension with parentheses. It makes items only when asked:
 
 ```python
 import sys
@@ -72,7 +72,7 @@ True
 14
 ```
 
-When passing one to a function, you can drop the extra parentheses, as with `sum(...)`.
+When a generator expression is the only argument to a function, you can leave out its own parentheses, as in `sum(...)`.
 
 ## `yield from`
 
@@ -95,7 +95,7 @@ print(list(flatten([1, [2, [3, 4]], 5])))
 
 ## Endless generators
 
-Because they're lazy, generators can go on forever. Just take what you need:
+Since generators only make items when asked, they can go on forever. Take only what you need:
 
 ```python
 def naturals():

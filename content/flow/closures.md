@@ -1,12 +1,12 @@
 ---
 title: Closures
-summary: Inner functions that remember variables from the function that created them.
+summary: An inner function that remembers variables from the function that made it.
 order: 06
 aliases: [closure]
 related: [Scope, nonlocal, Decorators, Functions]
 status: draft
 ---
-A function defined inside another can use the outer function's variables. If the inner function is **returned**, it keeps those variables alive, even after the outer function has finished. That inner function plus its remembered variables is a *closure*.
+A function defined inside another function can use the outer function's variables. When the outer function **returns** the inner one, those variables stay alive after the outer function has finished. The inner function together with its remembered variables is called a *closure*.
 
 ```python
 def make_multiplier(factor):
@@ -23,7 +23,7 @@ print(double(5), triple(5))
 10 15
 ```
 
-`double` and `triple` are the same code, but each remembers a different `factor`. That's why closures are useful: they're a lightweight way to make customised functions.
+`double` and `triple` run the same code, but each one remembers a different `factor`. This is what closures are for: making several versions of a function without writing each one out.
 
 ## Changing remembered state
 
@@ -48,7 +48,7 @@ print(c(), c(), c())
 
 ## The late-binding gotcha
 
-Closures remember the **variable**, not its value at the time. Functions created in a loop all see the loop variable's final value:
+A closure remembers the **variable**, not the value it had at the time. Functions made in a loop all see the loop variable's last value:
 
 ```python
 funcs = [lambda: i for i in range(3)]
@@ -63,7 +63,7 @@ print([f() for f in fixed])
 [0, 1, 2]
 ```
 
-The fix uses a default argument, which **is** evaluated at creation time.
+The fix is a default argument. Default values are worked out when the function is made, so each function keeps its own `i`.
 
 ## Peeking inside
 

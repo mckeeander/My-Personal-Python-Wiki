@@ -1,6 +1,6 @@
 ---
 title: Iterators
-summary: How for loops really work: iterables, iter(), next() and StopIteration.
+summary: How for loops work: iterables, iter(), next() and StopIteration.
 order: 11
 aliases: [iteration protocol, iterable]
 related: [iterator, iterable, iter(), next(), StopIteration, Generators]
@@ -9,9 +9,9 @@ status: draft
 Two words that sound alike:
 
 - An **[[iterable]]** is anything you can loop over: lists, strings, dicts, files, ranges. It can give you an iterator.
-- An **[[iterator]]** is the object that actually hands out items, one at a time, and remembers where it is.
+- An **[[iterator]]** is the object that hands out the items one at a time and remembers where it is.
 
-A `for` loop is really this:
+Under the hood, a `for` loop does this:
 
 ```python
 colours = ["red", "green"]
@@ -30,11 +30,11 @@ green
 no more
 ```
 
-`for colour in colours:` calls [[iter()]] once, then [[next()]] until [[StopIteration]], and hides all that from you.
+`for colour in colours:` calls [[iter()]] once, then calls [[next()]] until [[StopIteration]]. The loop hides all of this from you.
 
 ## Iterators get used up
 
-A list can be looped over many times, because each loop gets a fresh iterator. An iterator itself only goes forward once:
+You can loop over a list many times, because each loop gets a new iterator. An iterator only goes forward, once:
 
 ```python
 nums = map(str, [1, 2, 3])
@@ -51,7 +51,7 @@ print(list(nums))
 
 ## Laziness
 
-Iterators make items **on demand**, so they can represent huge or even endless sequences without using memory:
+Iterators make each item **when it's asked for**. So they can stand for huge or even endless sequences without using up memory:
 
 ```python
 import itertools
@@ -67,7 +67,7 @@ print(list(itertools.islice(evens, 3)))
 
 ## Making your own
 
-A class becomes an iterator by defining `__iter__` (return itself) and `__next__` (return the next item or raise `StopIteration`):
+A class becomes an iterator when it defines `__iter__` (return itself) and `__next__` (return the next item, or raise `StopIteration`):
 
 ```python
 class Countdown:
@@ -88,4 +88,4 @@ print(list(Countdown(3)))
 [3, 2, 1]
 ```
 
-That's a lot of ceremony. A [[Generators|generator]] does the same in four lines, which is why you'll rarely write `__next__` yourself.
+That's a lot of code. A [[Generators|generator]] does the same in four lines, so you'll rarely write `__next__` yourself.

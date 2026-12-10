@@ -1,12 +1,12 @@
 ---
 title: String formatting
-summary: Putting values into text with f-strings and format specs: padding, decimals, thousands and more.
+summary: Put values into text with f-strings and format specs: padding, decimals, thousands and more.
 order: 16
 aliases: [f-strings, format spec, formatting]
 related: [f-string, str.format(), format(), str]
 status: draft
 ---
-An [[f-string]] is a string with an `f` before the quote. Anything in `{}` is evaluated as Python and inserted:
+An [[f-string]] is a string with an `f` before the quote. Anything inside `{}` is run as Python and put into the text:
 
 ```python
 name, score = "Ana", 9.456
@@ -44,7 +44,7 @@ ff 11111111
 
 ## Alignment and width
 
-`<` left, `>` right, `^` centre, then a width. A character before the arrow fills the space:
+`<` is left, `>` is right and `^` is centre, followed by a width. A character before the arrow fills the empty space:
 
 ```python
 for item, cost in [("tea", 2.5), ("cake", 12)]:
@@ -60,7 +60,7 @@ cake    |  12.00
 
 ## Debugging with `=`
 
-Adding `=` prints the expression and its value, which is great for quick checks:
+Add `=` to print the expression and its value. This is useful for quick checks:
 
 ```python
 x, items = 7, [1, 2]
@@ -75,7 +75,7 @@ x * 2 = 14
 
 ## `!r` for `repr()`
 
-`!r` shows the [[repr()]], with quotes, so you can see blank spaces and types:
+`!r` shows the [[repr()]], with quotes, so you can see spaces and types:
 
 ```python
 word = "hi "
@@ -100,4 +100,4 @@ Ana is 31
 Ana is 31
 ```
 
-`str.format()` is still handy when the template is stored separately from the values.
+`str.format()` is still useful when the template is stored apart from the values.

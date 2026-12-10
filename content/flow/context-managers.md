@@ -1,12 +1,12 @@
 ---
 title: Context managers
-summary: The with statement, which sets something up and guarantees it's cleaned up afterwards.
+summary: The with statement sets something up and makes sure it's cleaned up afterwards.
 order: 15
 aliases: [with statement, contextmanager]
 related: [with, open(), Files, Exception handling]
 status: draft
 ---
-Some things must be undone after use: files closed, locks released, settings restored. Forgetting, or an error happening halfway, leaves a mess. The [[with]] statement handles it for you.
+Some things have to be undone after use: files closed, locks released, settings put back. If you forget, or an error happens halfway through, you're left with a mess. The [[with]] statement handles this for you.
 
 ```python
 with open("notes.txt", "w", encoding="utf-8") as f:
@@ -18,7 +18,7 @@ print(f.closed)
 True
 ```
 
-The file is closed when the block ends, **even if an error happens inside it**. It's the same as a `try`/`finally`, but shorter and impossible to forget.
+The file is closed when the block ends, **even if an error happens inside it**. It does the same as a `try`/`finally`, but it's shorter and you can't forget it.
 
 ## Several at once
 
@@ -34,7 +34,7 @@ AB
 
 ## Writing your own the easy way
 
-`contextlib.contextmanager` turns a generator into a context manager. Code before `yield` is setup; code after it is clean-up:
+`contextlib.contextmanager` turns a generator into a context manager. Code before `yield` is the setup. Code after it is the clean-up:
 
 ```python
 from contextlib import contextmanager
@@ -59,7 +59,7 @@ sum: fast
 4999950000
 ```
 
-Putting `yield` in `try`/`finally` makes the clean-up run even if the block raises.
+Put `yield` inside `try`/`finally` so the clean-up runs even if the block raises an error.
 
 ## The class way
 
@@ -86,7 +86,7 @@ text
 </p>
 ```
 
-If `__exit__` returns `True`, it swallows the exception. Returning `False` (or nothing) lets it continue.
+If `__exit__` returns `True`, the exception is swallowed. If it returns `False` (or nothing), the exception carries on.
 
 ## Handy ones from the standard library
 

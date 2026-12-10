@@ -1,19 +1,19 @@
 ---
 title: Encapsulation & properties
-summary: Hiding an object's internals with _names and controlling attribute access with @property.
+summary: Hide an object's internals with _names, and control attribute access with @property.
 order: 19
 aliases: [property, private attributes, getters and setters, name mangling]
 related: [Classes, property(), attribute, Descriptors & class creation]
 status: draft
 ---
-Encapsulation means an object manages its own data, so outside code doesn't depend on (or break) how it's stored inside.
+Encapsulation means an object manages its own data. Outside code doesn't depend on how the data is stored inside, so it can't break it.
 
 ## Python's privacy is a convention
 
 Python has no truly private attributes. Instead:
 
-- **`_name`** (one underscore) means "internal, please don't touch". Nothing stops you; it's a signal to other programmers.
-- **`__name`** (two underscores) triggers *name mangling*: Python renames it to `_ClassName__name` so subclasses don't clash with it by accident.
+- **`_name`** (one underscore) means "internal, please don't touch". Nothing stops you. It's a signal to other programmers.
+- **`__name`** (two underscores) turns on *name mangling*: Python renames it to `_ClassName__name`, so a subclass can't clash with it by accident.
 
 ```python
 class Account:
@@ -37,7 +37,7 @@ False
 
 ## `@property`: attributes with rules
 
-A [[property()]] looks like an attribute from outside but runs a method. That lets you add checks or computed values **without changing how callers use the class**.
+A [[property()]] looks like an attribute from outside, but it runs a method. This lets you add checks or worked-out values **without changing how callers use the class**.
 
 ```python
 class Thermostat:
@@ -73,8 +73,8 @@ below absolute zero
 ```
 
 - `fahrenheit` has no setter, so it's **read-only**: `t.fahrenheit = 5` raises [[AttributeError]].
-- Even `__init__` goes through the setter, so the check can't be skipped.
+- `__init__` also goes through the setter, so the check can't be skipped.
 
 ## Don't write getters and setters by default
 
-In Java you'd write `get_x()` / `set_x()` for everything "just in case". In Python, start with a plain attribute. If you later need a rule, turn it into a property, and no calling code has to change.
+In Java you'd write `get_x()` / `set_x()` for everything "just in case". In Python, start with a plain attribute. If you need a rule later, turn it into a property. No calling code has to change.

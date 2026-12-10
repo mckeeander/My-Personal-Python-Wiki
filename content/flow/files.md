@@ -1,6 +1,6 @@
 ---
 title: Files
-summary: Reading and writing text files, paths with pathlib, and the CSV and JSON formats.
+summary: Read and write text files, build paths with pathlib, and use the CSV and JSON formats.
 order: 22
 aliases: [file handling, reading files, writing files]
 related: [open(), Context managers, FileNotFoundError, UnicodeDecodeError]
@@ -8,7 +8,7 @@ status: draft
 ---
 ## Writing and reading
 
-Use [[open()]] inside a `with` block, and always pass `encoding="utf-8"` for text:
+Use [[open()]] inside a `with` block. For text, always pass `encoding="utf-8"`:
 
 ```python
 with open("todo.txt", "w", encoding="utf-8") as f:
@@ -25,21 +25,21 @@ buy milk
 call Ana
 ```
 
-Looping over a file gives one line at a time, including its `\n`. `rstrip("\n")` removes it. (`print` adds its own.)
+Looping over a file gives you one line at a time, with its `\n` on the end. `rstrip("\n")` removes it. (`print` adds its own.)
 
 ## Modes
 
-| Mode | Means |
+| Mode | Meaning |
 |---|---|
-| `"r"` | read (default). Fails if missing. |
+| `"r"` | read (the default). Fails if the file is missing. |
 | `"w"` | write. **Erases** the file first, or creates it. |
-| `"a"` | append to the end. |
-| `"x"` | create; fails if it exists. |
+| `"a"` | add to the end. |
+| `"x"` | create. Fails if the file exists. |
 | add `"b"` | binary (bytes), e.g. `"rb"` for images. |
 
 ## pathlib: the modern way
 
-`pathlib.Path` represents a path as an object. `/` joins parts, and it has handy one-liners:
+`pathlib.Path` treats a path as an object. `/` joins parts, and it has one-line methods for common jobs:
 
 ```python
 from pathlib import Path
@@ -59,7 +59,7 @@ day1.txt day1 .txt
 ['day1.txt']
 ```
 
-`/` also works on Windows: pathlib uses the right separator for you.
+`/` works on Windows too: pathlib uses the right separator for you.
 
 ## CSV
 
@@ -82,7 +82,7 @@ Ana 90
 Ben 70
 ```
 
-CSV values always come back as strings, hence `int(...)`. The `newline=""` stops blank lines appearing on Windows.
+CSV values always come back as strings, so the numbers need `int(...)`. `newline=""` stops blank lines from appearing on Windows.
 
 ## JSON
 

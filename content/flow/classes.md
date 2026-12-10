@@ -1,12 +1,12 @@
 ---
 title: Classes
-summary: Bundling data and the functions that work on it into your own types.
+summary: Make your own types that bundle data with the functions that work on it.
 order: 17
 aliases: [object-oriented programming, OOP, objects]
 related: [class, self, instance, method, attribute, Inheritance, dataclass]
 status: draft
 ---
-A class is a blueprint for making your own kind of object. Each object made from it (an [[instance]]) has its own data (**attributes**) and shares the class's functions (**methods**).
+A class is a blueprint for your own kind of object. Each object made from it (an [[instance]]) has its own data (**attributes**) and shares the class's functions (**methods**).
 
 ```python
 class Dog:
@@ -36,17 +36,17 @@ Fido is 7 canine
 
 ## The pieces
 
-- **`__init__`** runs when you create an object. It sets up the starting attributes.
-- **`self`** is the object the method was called on. `rex.describe()` is really `Dog.describe(rex)`, so `self` is `rex`. You must write it as the first parameter of every method.
+- **`__init__`** runs when you create an object. It sets the starting attributes.
+- **`self`** is the object the method was called on. `rex.describe()` is the same as `Dog.describe(rex)`, so `self` is `rex`. It must be the first parameter of every method.
 - **Instance attributes** (`self.name`) belong to one object. **Class attributes** (`species`) are shared by all of them.
 
 ## Why classes?
 
-They keep data and the code that works on it together. Instead of a dict plus loose functions that must be kept in sync, the object knows how to do its own jobs.
+A class keeps data and the code that works on it together. Without one, you'd have a dict and some loose functions that you have to keep in step. With one, the object does its own jobs.
 
 ## Make it print nicely
 
-By default, printing an object shows something like `<__main__.Dog object at 0x7f...>`. Define `__repr__` to fix that (see [[Representation]]):
+By default, printing an object shows something like `<__main__.Dog object at 0x7f...>`. Define `__repr__` to change that (see [[Representation]]):
 
 ```python
 class Point:
@@ -68,7 +68,7 @@ True
 
 ## Shortcut: dataclasses
 
-For classes that are mostly data, [[dataclass]] writes `__init__`, `__repr__` and `__eq__` for you:
+For classes that mostly hold data, [[dataclass]] writes `__init__`, `__repr__` and `__eq__` for you:
 
 ```python
 from dataclasses import dataclass
@@ -108,4 +108,4 @@ print(t.celsius, Temperature.is_freezing(-3))
 100.0 True
 ```
 
-A **classmethod** gets the class (`cls`) instead of an instance, and is commonly used for alternative constructors. A **staticmethod** gets neither; it's just a function that lives in the class for organisation.
+A **classmethod** gets the class (`cls`) instead of an instance. It's often used to give a class another way to create objects. A **staticmethod** gets neither. It's a plain function kept in the class to keep things organised.

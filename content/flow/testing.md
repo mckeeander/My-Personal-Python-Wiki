@@ -1,14 +1,14 @@
 ---
 title: Testing
-summary: Writing code that checks your code: assert, pytest and unittest.
+summary: Write code that checks your code: assert, pytest and unittest.
 order: 28
 aliases: [unit tests, pytest, unittest, tests]
 related: [assert, Debugging, AssertionError, Exception handling]
 status: draft
 ---
-A test is a small piece of code that runs your code and checks the result. Once written, it re-checks everything in a second, every time you change something. That's how you change code without fear of breaking it.
+A test is a small piece of code that runs your code and checks the result. Once it's written, it checks everything again in a second, every time you change something. This lets you change code without worrying that you've broken it.
 
-(This wiki does it too: `tools/check_examples.py` is a test that runs every example on these pages.)
+(This wiki has tests too: `tools/check_examples.py` runs every example on these pages.)
 
 ## The simplest test: `assert`
 
@@ -27,7 +27,7 @@ all tests passed
 
 ## pytest
 
-`pytest` is the most popular test tool (install with `pip install pytest`). Put functions named `test_...` in files named `test_*.py`, use plain `assert`, and run `pytest`:
+`pytest` is the most popular test tool (install it with `pip install pytest`). Put functions named `test_...` in files named `test_*.py`, use plain `assert`, and run `pytest`:
 
 ```python norun
 # test_slugify.py
@@ -59,11 +59,11 @@ test_slugify.py .....                       [100%]
 5 passed in 0.01s
 ```
 
-When a test fails, pytest shows both values, so you see exactly what differed.
+When a test fails, pytest shows both values, so you can see what was different.
 
 ## `unittest` (built in)
 
-The standard library has `unittest`, which needs no install but is wordier:
+The standard library has `unittest`. It needs no install, but it takes more code:
 
 ```python
 import unittest
@@ -88,8 +88,8 @@ True 2
 
 ## What to test
 
-- The **normal** case, then the **edges**: empty input, zero, one item, huge values.
+- The **normal** case, then the **edge** cases: empty input, zero, one item, huge values.
 - That bad input raises the right error.
-- Every bug you fix: write a test that fails first, then fix the code until it passes. The bug can never silently come back.
+- Every bug you fix. Write a test that fails first, then fix the code until it passes. The bug can't come back without you knowing.
 
-Small functions that `return` values (instead of printing) are much easier to test, which is another reason to write them that way.
+Small functions that `return` values (instead of printing them) are much easier to test. This is another reason to write them that way.

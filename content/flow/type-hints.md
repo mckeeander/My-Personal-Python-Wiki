@@ -1,12 +1,12 @@
 ---
 title: Type hints
-summary: Annotating what types variables and functions expect, for editors and type checkers.
+summary: Mark what types variables and functions expect, for editors and type checkers.
 order: 23
 aliases: [type annotations, mypy]
 related: [type-hint, Abstract classes & protocols, dataclass, type]
 status: draft
 ---
-[[type-hint|Type hints]] say what types a function expects and returns. **Python ignores them when running**: they're for you, your editor (better autocomplete and warnings) and tools like mypy that check your code.
+[[type-hint|Type hints]] say what types a function takes and returns. **Python ignores them when it runs the code.** They're for you, your editor (better autocomplete and warnings), and tools like mypy that check your code.
 
 ```python
 def greet(name: str, times: int = 1) -> str:
@@ -21,7 +21,7 @@ Hi Ana! Hi Ana!
 {'name': <class 'str'>, 'times': <class 'int'>, 'return': <class 'str'>}
 ```
 
-Python just stores the hints in `__annotations__`. Calling `greet(5)` would still crash, but on `"Hi " + 5`, not because of the hint. A type checker would warn you before you run anything.
+Python only stores the hints, in `__annotations__`. `greet(5)` would still crash, but on `"Hi " + 5`, not because of the hint. A type checker would warn you before you run anything.
 
 ## Common hints
 
@@ -44,13 +44,13 @@ print(total([1.5, 2.0]), lookup({"a": 1}, "b"), apply(abs, (-1, 2)))
 3.5 None [1, 2]
 ```
 
-| Hint | Means |
+| Hint | Meaning |
 |---|---|
 | `list[int]`, `dict[str, float]`, `tuple[int, str]` | containers and what's in them |
 | `int \| None` | an int or None (older code writes `Optional[int]`) |
 | `Iterable[str]` | anything you can loop over to get strings |
-| `Callable[[int], str]` | a function taking an int and returning a str |
-| `Any` | anything; switches checking off |
+| `Callable[[int], str]` | a function that takes an int and returns a str |
+| `Any` | anything. Turns checking off. |
 
 ## Variables and classes
 
@@ -76,7 +76,7 @@ Item(name='tea', price=0.0)
 
 ## Type aliases
 
-The [[type]] soft keyword (3.12+) names a complicated hint:
+The [[type]] soft keyword (3.12+) gives a long hint a short name:
 
 ```python
 type Grid = list[list[int]]
@@ -93,4 +93,4 @@ print(size([[1, 2], [3, 4]]))
 
 ## Should you use them?
 
-For small scripts, they're optional. For anything you'll come back to, they make code easier to read and catch many bugs early. A good start: annotate function parameters and return values.
+For small scripts, they're optional. For code you'll come back to, they make it easier to read and catch many bugs early. Start by adding hints to function parameters and return values.

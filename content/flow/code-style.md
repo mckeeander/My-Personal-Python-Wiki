@@ -6,7 +6,7 @@ aliases: [PEP 8, style guide, naming conventions, Zen of Python]
 related: [docstring, indentation, Type hints]
 status: draft
 ---
-Code is read far more often than it's written, by other people and by future you. PEP 8 is Python's official style guide. Following it makes your code look like everyone else's, so it's easy to read.
+Code is read far more often than it's written, by other people and by you later on. PEP 8 is Python's official style guide. When you follow it, your code looks like everyone else's, so it's easy to read.
 
 ## Naming
 
@@ -18,15 +18,15 @@ Code is read far more often than it's written, by other people and by future you
 | internal | leading `_` | `_cache` |
 | clash with a keyword | trailing `_` | `class_`, `type_` |
 
-Names should say what something **is** or **does**: `seconds_left`, not `s` or `data2`. Short names like `i` or `x` are fine for tiny loops.
+A name should say what something **is** or **does**: `seconds_left`, not `s` or `data2`. Short names like `i` or `x` are fine for tiny loops.
 
 ## Layout
 
 - 4 spaces per indent, never tabs.
 - Lines up to about 79–99 characters. Break long lines inside brackets.
-- Two blank lines between top-level functions and classes; one between methods.
-- Spaces around operators and after commas: `x = a + b`, `f(a, b)`. But no spaces in keyword arguments: `f(a, key=1)`.
-- Imports at the top, one per line: standard library, then third-party, then your own.
+- Two blank lines between top-level functions and classes. One between methods.
+- Spaces around operators and after commas: `x = a + b`, `f(a, b)`. No spaces in keyword arguments: `f(a, key=1)`.
+- Imports at the top, one per line: standard library first, then third-party, then your own.
 
 ```python
 def total_cost(prices, tax_rate=0.2):
@@ -63,12 +63,12 @@ no value
 
 ## Let tools do it
 
-You don't have to memorise PEP 8. Formatters fix layout automatically, and linters point out problems:
+You don't have to memorise PEP 8. Formatters fix the layout for you, and linters point out problems:
 
 - **ruff**: a very fast linter and formatter (`ruff check .`, `ruff format .`).
-- **black**: the original "no arguments" formatter.
+- **black**: the original formatter, with almost no settings to choose.
 
-Turn on "format on save" in your editor and forget about spacing.
+Turn on "format on save" in your editor, and you won't have to think about spacing.
 
 ## The Zen of Python
 
