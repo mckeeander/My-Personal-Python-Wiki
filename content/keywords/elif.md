@@ -5,7 +5,7 @@ signature: elif condition:
 related: [if, else, match]
 status: draft
 ---
-`elif` adds another branch to an [[if]]. Python checks the conditions top to bottom and runs the first one that's true; the rest are skipped.
+`elif` adds another branch to an [[if]]. Python checks the conditions from top to bottom and runs the first one that's true. It skips the rest.
 
 ```python
 def grade(score):
@@ -29,7 +29,7 @@ A B C F
 
 ## `elif` vs several `if`s
 
-Separate `if`s are each checked independently, so more than one can run.
+Separate `if`s are each checked on their own, so more than one can run.
 
 ```python
 n = 15
@@ -52,4 +52,4 @@ only this
 
 ## Long `elif` chains
 
-If you're comparing one value against many options, a dict lookup or [[match]] is often clearer than ten `elif`s.
+When you're comparing one value against many options, a dict lookup or [[match]] is often clearer than ten `elif`s.

@@ -27,7 +27,7 @@ print(ages)
 
 ## Deleting a name
 
-`del x` removes the *name* `x`. Using it afterwards is a `NameError`.
+`del x` removes the *name* `x`. Using `x` afterwards raises `NameError`.
 
 ```python
 x = 10
@@ -43,7 +43,7 @@ NameError: name 'x' is not defined
 
 ## Gotcha: `del` removes a name, not the object
 
-If another name still points at the object, it stays alive. Python frees objects only when nothing refers to them any more.
+If another name still refers to the object, the object stays. Python only frees an object when nothing refers to it any more.
 
 ```python
 a = [1, 2]
@@ -58,4 +58,4 @@ print(b)
 
 ## `del` or `pop()`?
 
-`del items[i]` and `del d[key]` just remove. `items.pop(i)` and `d.pop(key)` remove **and** give you the value back.
+`del items[i]` and `del d[key]` only remove. `items.pop(i)` and `d.pop(key)` remove **and** give you the value back.

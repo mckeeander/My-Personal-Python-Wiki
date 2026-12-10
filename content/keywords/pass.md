@@ -1,6 +1,6 @@
 ---
 title: pass
-summary: Does nothing. A placeholder where Python needs a statement but you have nothing to put.
+summary: Does nothing. A placeholder where Python needs a statement but you have nothing to put there.
 signature: pass
 related: [continue, def, class, Ellipsis]
 status: draft
@@ -26,9 +26,9 @@ None
 
 ## Typical uses
 
-- Sketching code: write the function names first, fill them in later.
+- Sketching code: write the function names first and fill them in later.
 - Defining a simple exception or an empty class.
-- Deliberately ignoring an error (use with care).
+- Ignoring an error on purpose (be careful with this).
 
 ```python
 class AppError(Exception):
@@ -47,4 +47,4 @@ kept going
 
 ## `pass` vs `...`
 
-`...` (the [[Ellipsis]]) also works as a placeholder body, and many people use it for "not written yet". `pass` reads as "intentionally empty".
+`...` (the [[Ellipsis]]) also works as a placeholder body, and many people use it for "not written yet". `pass` reads as "empty on purpose".

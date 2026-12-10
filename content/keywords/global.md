@@ -5,7 +5,7 @@ signature: global name
 related: [nonlocal, def, globals()]
 status: draft
 ---
-Assigning to a name inside a function creates a **local** variable, even if a global one has the same name. `global name` tells Python "assignments to this name inside the function mean the module-level variable".
+Assigning to a name inside a function creates a **local** variable, even if a global one has the same name. `global name` tells Python that assigning to this name inside the function means the module-level variable.
 
 ```python
 count = 0
@@ -45,7 +45,7 @@ UnboundLocalError: cannot access local variable 'count' where it is not associat
 
 ## Should you use it?
 
-Rarely. Functions that change globals are hard to test and reason about. Usually it's better to pass values in and `return` results out:
+Rarely. Functions that change globals are hard to test and follow. It's usually better to pass values in and `return` results out:
 
 ```python
 def increment(count):

@@ -6,7 +6,7 @@ since: 3.0
 related: [global, def, lambda]
 status: draft
 ---
-When one function is defined inside another, the inner one can *read* the outer one's variables, but assigning would create a new local. `nonlocal` says "assignments to this name mean the enclosing function's variable".
+When one function is defined inside another, the inner one can *read* the outer one's variables. Assigning to them would create a new local instead. `nonlocal` says that assigning to this name means the enclosing function's variable.
 
 ```python
 def make_counter():
@@ -29,7 +29,7 @@ print(counter())
 3
 ```
 
-`count` lives on inside `increment` even after `make_counter` has finished. That's called a *closure*.
+`count` stays alive inside `increment` even after `make_counter` has finished. This is called a *closure*.
 
 ## Without it
 
@@ -58,4 +58,4 @@ UnboundLocalError: cannot access local variable 'total' where it is not associat
 | `global` | the module's top level |
 | `nonlocal` | the nearest enclosing function |
 
-Neither is needed just to *read* an outer variable, or to change a mutable object in place (like `items.append(x)`).
+You don't need either one just to *read* an outer variable, or to change a mutable object in place (like `items.append(x)`).

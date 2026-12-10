@@ -5,7 +5,7 @@ signature: finally:
 related: [try, except, with]
 status: draft
 ---
-`finally` is for clean-up that must happen no matter what: closing files, releasing locks, printing a summary. It runs whether the `try` succeeded, raised an exception, or even hit `return`.
+`finally` is for clean-up that must always happen: closing files, releasing locks, printing a summary. It runs whether the `try` succeeded, raised an exception, or hit `return`.
 
 ```python
 def divide(a, b):
@@ -27,7 +27,7 @@ finished dividing 1 0
 oops
 ```
 
-The `finally` message printed *before* the result, because it runs on the way out of the function.
+The `finally` message printed *before* the result, because it runs as the function exits.
 
 ## Even when the error isn't caught
 
@@ -51,4 +51,4 @@ The exception still crashes the program, but only after `finally` ran.
 
 ## `finally` vs `with`
 
-For files and similar resources, a [[with]] block does the clean-up for you and is usually clearer. Reach for `finally` when there's no context manager for what you need to undo.
+For files and similar resources, a [[with]] block does the clean-up for you and is usually clearer. Use `finally` when there's no context manager for what you need to undo.

@@ -4,7 +4,7 @@ summary: The boolean value for "yes". It's also equal to the integer 1.
 related: [False, None, bool(), if]
 status: draft
 ---
-`True` is one of the two boolean values (the other is [[False]]). Comparisons produce it, and `if` and `while` run their block when a condition is true.
+`True` is one of the two boolean values (the other is [[False]]). Comparisons produce it. `if` and `while` run their block when a condition is true.
 
 ```python
 print(3 > 2)
@@ -18,7 +18,7 @@ True
 <class 'bool'>
 ```
 
-It's a keyword, so it's spelled with a capital T and you can't assign to it. `true` (lowercase) is just an undefined name.
+It's a keyword, so it's spelled with a capital T and you can't assign to it. `true` (lowercase) is an undefined name.
 
 ```python
 print(true)
@@ -47,4 +47,4 @@ True 2
 
 ## Gotcha: don't write `== True`
 
-`if done == True:` works but is redundant; `if done:` says the same thing. To check for exactly `True` (not just any truthy value), use `is True`.
+`if done == True:` works, but it's repetitive. `if done:` says the same thing. To check for exactly `True` (not any truthy value), use `is True`.

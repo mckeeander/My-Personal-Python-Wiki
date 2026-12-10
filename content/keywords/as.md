@@ -4,7 +4,7 @@ summary: Gives something a name, in imports, with blocks, except clauses and mat
 related: [import, with, except, match]
 status: draft
 ---
-`as` doesn't do anything by itself; it attaches a name in four places.
+`as` doesn't do anything by itself. It gives something a name in four places:
 
 ## 1. Renaming an import
 
@@ -18,7 +18,7 @@ print(stats.mean([1, 2, 3]), root(9))
 2 3.0
 ```
 
-Common conventions: `import numpy as np`, `import pandas as pd`.
+Common conventions are `import numpy as np` and `import pandas as pd`.
 
 ## 2. Naming what a `with` block opens
 

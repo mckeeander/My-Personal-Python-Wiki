@@ -5,7 +5,7 @@ signature: lambda parameters: expression
 related: [def, sorted(), map(), filter()]
 status: draft
 ---
-`lambda` builds a function on the spot, without a name or a `def`. The body is a single expression, and its value is returned automatically.
+`lambda` builds a function where you need it, without a name or a `def`. The body is a single expression, and its value is returned for you.
 
 ```python
 square = lambda x: x * x
@@ -21,11 +21,11 @@ print(square_def(5))
 25
 ```
 
-The two do the same thing. (Assigning a lambda to a name like this works, but style guides prefer `def` when you want a name.)
+The two do the same thing. Assigning a lambda to a name like this works, but style guides prefer `def` when you want a name.
 
 ## Where lambdas shine
 
-As a quick throwaway function passed to something else, especially a `key=`.
+Use it for a quick throwaway function that you pass to something else, especially a `key=`.
 
 ```python
 people = [("Ana", 31), ("Ben", 27), ("Cal", 45)]
@@ -41,7 +41,7 @@ Cal
 ## Limits
 
 - Only one expression: no statements, no `if` blocks, no loops (a conditional expression like `a if c else b` is fine).
-- No name, so tracebacks just say `<lambda>`.
+- No name, so tracebacks only say `<lambda>`.
 
 If a lambda gets hard to read, switch to `def`.
 
@@ -62,4 +62,4 @@ print([f() for f in funcs])
 [0, 1, 2]
 ```
 
-The `i=i` default captures the value at creation time.
+The `i=i` default saves the value when the lambda is made.

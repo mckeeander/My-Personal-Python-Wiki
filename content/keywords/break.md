@@ -5,7 +5,7 @@ signature: break
 related: [continue, for, while, else]
 status: draft
 ---
-`break` stops a loop right away; the program carries on after the loop.
+`break` stops a loop right away. The program carries on after the loop.
 
 ```python
 for n in [4, 7, 12, 3]:
@@ -23,11 +23,11 @@ found 12
 done
 ```
 
-`3` was never checked: the loop ended at `12`.
+`3` was never checked, because the loop ended at `12`.
 
 ## With `while True`
 
-A common pattern: loop forever and `break` out when a condition is met.
+A common pattern is to loop forever and `break` out when a condition is met:
 
 ```python
 count = 0
@@ -44,7 +44,7 @@ print(count)
 
 ## Only the innermost loop
 
-In nested loops, `break` exits just one level.
+In nested loops, `break` only exits one level.
 
 ```python
 for row in range(3):

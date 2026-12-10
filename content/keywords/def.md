@@ -5,7 +5,7 @@ signature: def name(parameters):
 related: [return, lambda, class, yield]
 status: draft
 ---
-`def` creates a function. The names in brackets are *parameters*; the values you pass when calling are *arguments*. [[return]] sends a result back.
+`def` creates a function. The names in brackets are *parameters*. The values you pass when you call it are *arguments*. [[return]] sends a result back.
 
 ```python
 def area(width, height):
@@ -56,7 +56,7 @@ report(1, 2, colour="green")
 
 ## Functions are values
 
-A function is an object like any other: you can store it in a variable, put it in a list, or pass it to another function.
+A function is an object like any other. You can store it in a variable, put it in a list, or pass it to another function.
 
 ```python
 def shout(text):
@@ -89,4 +89,4 @@ None
 
 ## Gotcha: mutable defaults
 
-Default values are created **once**, when `def` runs, not on each call. A list default is shared between calls; use `None` instead (see [[None]]).
+Default values are created **once**, when `def` runs, not on each call. So a list default is shared between calls. Use `None` instead (see [[None]]).

@@ -5,7 +5,7 @@ signature: try:
 related: [except, else, finally, raise, with]
 status: draft
 ---
-`try` marks a block of code where you expect something might go wrong. It's followed by at least one [[except]] (to handle errors) or [[finally]] (to clean up), and optionally [[else]].
+`try` marks a block of code that might go wrong. It's followed by at least one [[except]] (to handle errors) or [[finally]] (to clean up), and optionally [[else]].
 
 ```python
 text = "42"
@@ -35,7 +35,7 @@ done checking
 
 ## Keep `try` blocks small
 
-Put only the line that might fail inside `try`. Then an `except ValueError` can't accidentally catch a different `ValueError` from somewhere unrelated.
+Put only the line that might fail inside `try`. Then an `except ValueError` can't catch a different `ValueError` from somewhere else by accident.
 
 ## Asking forgiveness
 

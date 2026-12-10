@@ -1,11 +1,11 @@
 ---
 title: and
-summary: Logical AND. True only if both sides are truthy; stops early if the left side is falsy.
+summary: Logical AND. True only if both sides are truthy. Stops early if the left side is falsy.
 signature: a and b
 related: [or, not, if, all()]
 status: draft
 ---
-`and` combines two conditions: the result is truthy only when both are.
+`and` combines two conditions. The result is truthy only when both are.
 
 ```python
 age = 25
@@ -39,7 +39,7 @@ The empty string printed as a blank line.
 
 ## Short-circuiting
 
-If the left side is falsy, Python doesn't even evaluate the right side. That makes guards like this safe:
+When the left side is falsy, Python doesn't evaluate the right side at all. That makes guards like this safe:
 
 ```python
 items = []
@@ -53,7 +53,7 @@ else:
 empty or not x
 ```
 
-Without the short-circuit, `items[0]` would raise `IndexError` on the empty list.
+Without stopping early, `items[0]` would raise `IndexError` on the empty list.
 
 ## Chained comparisons
 

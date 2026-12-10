@@ -1,6 +1,6 @@
 ---
 title: or
-summary: Logical OR. True if either side is truthy; stops early if the left side is truthy.
+summary: Logical OR. True if either side is truthy. Stops early if the left side is truthy.
 signature: a or b
 related: [and, not, any()]
 status: draft
@@ -18,11 +18,11 @@ True
 True
 ```
 
-The second line is the tidier way to check "is it one of these?".
+The second line is a shorter way to check whether a value is one of several options.
 
 ## It returns one of its operands
 
-`or` returns the **first truthy value**, or the **last value** if none are truthy. That gives a handy shortcut for defaults:
+`or` returns the **first truthy value**, or the **last value** if none are truthy. This gives a shortcut for defaults:
 
 ```python
 name = ""

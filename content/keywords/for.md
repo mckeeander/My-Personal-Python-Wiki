@@ -6,7 +6,7 @@ aliases: [for loop]
 related: [in, while, break, continue, range, enumerate, zip]
 status: draft
 ---
-A `for` loop walks through an iterable (a list, a string, a range, a dict...) and runs its body once per item. Each time round, the loop variable is set to the next item.
+A `for` loop goes through an iterable (a list, a string, a range, a dict...) and runs its body once for each item. Each time, the loop variable is set to the next item.
 
 ```python
 for fruit in ["apple", "fig", "kiwi"]:
@@ -36,7 +36,7 @@ lap 2
 
 ## Getting the position too
 
-If you need the index as well as the item, use [[enumerate]] instead of `range(len(...))`.
+When you need the index as well as the item, use [[enumerate]] instead of `range(len(...))`.
 
 ```python
 for position, letter in enumerate("abc", start=1):
@@ -51,7 +51,7 @@ for position, letter in enumerate("abc", start=1):
 
 ## The `else` clause
 
-A `for` loop can have an `else` block. It runs only if the loop finished **without** hitting `break`. It reads oddly, so think of it as "no break".
+A `for` loop can have an `else` block. It runs only if the loop finished **without** hitting `break`. The name is confusing, so think of it as "no break".
 
 ```python
 for n in [3, 5, 7]:

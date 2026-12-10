@@ -6,7 +6,7 @@ since: 3.10
 related: [case, _, if, elif]
 status: draft
 ---
-`match` takes a value and tries it against a series of [[case]] patterns, top to bottom. The first pattern that fits runs. It's like a supercharged `if`/`elif` chain that can also look **inside** lists, tuples, dicts and objects.
+`match` takes a value and tries it against a series of [[case]] patterns, from top to bottom. The first pattern that fits runs. It's like an `if`/`elif` chain that can also look **inside** lists, tuples, dicts and objects.
 
 ```python
 def http_status(code):
@@ -31,7 +31,7 @@ Not Found Server error Something else
 
 ## Matching shapes
 
-This is where `match` beats `if`: patterns can check structure and pull values out at the same time.
+This is where `match` is better than `if`: patterns can check structure and pull out values at the same time.
 
 ```python
 def describe(command):
@@ -58,4 +58,4 @@ unknown command
 
 ## A soft keyword
 
-`match` is only a keyword at the start of a `match` statement. Elsewhere it's an ordinary name, so older code using `match` as a variable (like `re.match`) still works.
+`match` is only a keyword at the start of a `match` statement. Everywhere else it's an ordinary name, so older code that uses `match` as a name (like `re.match`) still works.

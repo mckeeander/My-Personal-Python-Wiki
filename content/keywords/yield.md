@@ -1,11 +1,11 @@
 ---
 title: yield
-summary: Turns a function into a generator that hands out values one at a time, pausing in between.
+summary: Turns a function into a generator that gives out values one at a time, pausing in between.
 signature: yield value
 related: [return, def, next(), iter()]
 status: draft
 ---
-A function containing `yield` is a *generator function*. Calling it doesn't run the body; it returns a generator. Each time the generator is asked for a value, the function runs until the next `yield`, hands out that value, and **pauses** right there, keeping all its variables.
+A function that contains `yield` is a *generator function*. Calling it doesn't run the body. It returns a generator. Each time the generator is asked for a value, the function runs until the next `yield`, gives out that value, and **pauses** there, keeping all its variables.
 
 ```python
 def countdown(n):
@@ -44,11 +44,11 @@ step 2
 b
 ```
 
-Nothing printed until the first `next()`: generators are lazy.
+Nothing printed until the first `next()`, because generators are lazy.
 
 ## Why use generators?
 
-They produce values on demand, so they can describe huge or even endless sequences without storing them.
+They make values when asked, so they can describe huge or even endless sequences without storing them.
 
 ```python
 def evens():
@@ -78,4 +78,4 @@ print(sum(squares))
 14
 ```
 
-`yield from other` hands out every item of another iterable; see [[from]].
+`yield from other` gives out every item of another iterable. See [[from]].

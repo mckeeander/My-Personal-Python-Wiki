@@ -6,7 +6,7 @@ since: 3.5
 related: [async, anext()]
 status: draft
 ---
-`await` can only be used inside an `async def` function. It says "wait here until this finishes, and let other tasks run in the meantime". The expression after it must be *awaitable*: a coroutine, a task, or a future.
+`await` only works inside an `async def` function. It means "wait here until this finishes, and let other tasks run in the meantime". The expression after it must be *awaitable*: a coroutine, a task or a future.
 
 ```python
 import asyncio
@@ -42,4 +42,4 @@ SyntaxError: 'await' outside function
 
 ## Gotcha: `await` runs things one after another
 
-Awaiting one coroutine and then another runs them in sequence. To run them at the same time, use `asyncio.gather()` or tasks; see [[async]].
+Awaiting one coroutine and then another runs them one after the other. To run them at the same time, use `asyncio.gather()` or tasks. See [[async]].

@@ -5,7 +5,7 @@ signature: class Name(Base):
 related: [def, super(), object(), property()]
 status: draft
 ---
-A class describes a kind of object: what data each one holds (attributes) and what it can do (methods). Calling the class makes a new object, an *instance*.
+A class describes a kind of object: what data each one holds (attributes) and what it can do (methods). Calling the class makes a new object, called an *instance*.
 
 ```python
 class Dog:
@@ -26,8 +26,8 @@ Rex says woof
 Fido
 ```
 
-- `__init__` runs when a new instance is made; it sets up the instance's data.
-- `self` is the instance the method was called on. Python passes it automatically: `rex.speak()` becomes `Dog.speak(rex)`.
+- `__init__` runs when a new instance is made. It sets up the instance's data.
+- `self` is the instance the method was called on. Python passes it for you: `rex.speak()` becomes `Dog.speak(rex)`.
 
 ## Class attributes vs instance attributes
 
@@ -49,7 +49,7 @@ canine canine A B
 
 ## Inheritance
 
-Put a base class in brackets to inherit its attributes and methods, then add or override.
+Put a base class in brackets to inherit its attributes and methods. Then add new ones or override them.
 
 ```python
 class Animal:
@@ -87,4 +87,4 @@ Traceback (most recent call last):
 TypeError: Counter.increment() takes 0 positional arguments but 1 was given
 ```
 
-The "1 was given" is the instance Python passed automatically.
+The "1 was given" is the instance that Python passed for you.

@@ -5,7 +5,7 @@ signature: while condition:
 related: [for, break, continue, else]
 status: draft
 ---
-`while` checks its condition, runs the block if it's true, then checks again, over and over until the condition is false.
+`while` checks its condition and runs the block if it's true. Then it checks again, and keeps going until the condition is false.
 
 ```python
 countdown = 3
@@ -25,7 +25,7 @@ liftoff
 ## `for` or `while`?
 
 - Use `for` when you're going through a collection or a known number of steps.
-- Use `while` when you don't know in advance how many times: "until the user quits", "until the value settles".
+- Use `while` when you don't know how many times in advance: "until the user quits", "until the value stops changing".
 
 ```python
 n = 27
@@ -60,6 +60,6 @@ unlocked
 
 ## Gotcha: infinite loops
 
-If nothing inside the loop ever makes the condition false, it runs forever. Press `Ctrl+C` to stop a stuck program. Check that something changes each time round.
+If nothing inside the loop ever makes the condition false, it runs forever. Press `Ctrl+C` to stop a stuck program. Make sure something changes each time through.
 
 A `while` loop can also have an [[else]] block, which runs if the loop ends without `break`.

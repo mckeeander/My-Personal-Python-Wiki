@@ -1,11 +1,11 @@
 ---
 title: is
-summary: Tests identity: whether two names refer to the very same object.
+summary: Tests identity: whether two names refer to the same object.
 signature: a is b
 related: [None, id(), in, not]
 status: draft
 ---
-`==` asks "are these equal?". `is` asks "are these the **same object**?". Two lists can be equal without being the same list.
+`==` checks whether two values are equal. `is` checks whether they're the **same object**. Two lists can be equal without being the same list.
 
 ```python
 a = [1, 2]
@@ -20,7 +20,7 @@ True False
 True
 ```
 
-`a is b` is `True` because `b = a` didn't copy anything; both names point at one list.
+`a is b` is `True` because `b = a` didn't copy anything. Both names refer to one list.
 
 ## Use `is` for `None`
 
@@ -39,7 +39,7 @@ False
 
 ## Gotcha: don't use `is` for numbers or strings
 
-Python caches some small integers and short strings, so `is` sometimes *seems* to work on them. It isn't reliable; always compare values with `==`.
+Python caches some small integers and short strings, so `is` sometimes *seems* to work on them. It isn't reliable. Always compare values with `==`.
 
 ```python
 x = 1000
@@ -51,4 +51,4 @@ print(x == y, x is y)
 True False
 ```
 
-`x is y` is literally `id(x) == id(y)`; see [[id()]].
+`x is y` is the same as `id(x) == id(y)`. See [[id()]].

@@ -21,7 +21,7 @@ False
 
 ## Checking for empty
 
-`if not items:` is the Pythonic way to ask "is this empty?".
+`if not items:` is the usual way to check whether something is empty.
 
 ```python
 cart = []
@@ -35,7 +35,7 @@ cart is empty
 
 ## `not in`, `is not`
 
-Two operators read like English: `x not in y` and `x is not y`. Prefer them over `not x in y`.
+Two operators read like English: `x not in y` and `x is not y`. Use them instead of `not x in y`.
 
 ```python
 print("z" not in "cat")
@@ -49,4 +49,4 @@ False
 
 ## Precedence
 
-`not` binds more loosely than comparisons, so `not a == b` means `not (a == b)`. It binds more tightly than `and`/`or`: `not a and b` means `(not a) and b`.
+`not` is applied after comparisons, so `not a == b` means `not (a == b)`. It's applied before `and`/`or`, so `not a and b` means `(not a) and b`.

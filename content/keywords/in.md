@@ -1,11 +1,11 @@
 ---
 title: in
-summary: Tests membership (x in container) and names the loop variable source in for loops.
+summary: Tests membership (x in container), and separates the loop variable from what you loop over in for loops.
 signature: x in container
 related: [for, not, is, set()]
 status: draft
 ---
-`in` has two jobs.
+`in` has two jobs:
 
 ## 1. Membership test
 
@@ -45,7 +45,7 @@ y
 
 ## Speed: lists vs sets
 
-`in` on a list or tuple checks items one by one, so it gets slower as the list grows. On a set or dict it's near-instant at any size. If you test membership a lot, convert to a set first.
+`in` on a list or tuple checks items one by one, so it gets slower as the list grows. On a set or dict it's almost instant at any size. If you check membership a lot, convert to a set first.
 
 ```python
 allowed = {"red", "green", "blue"}

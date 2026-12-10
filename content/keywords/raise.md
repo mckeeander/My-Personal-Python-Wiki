@@ -1,11 +1,11 @@
 ---
 title: raise
-summary: Raises an exception, signalling that something went wrong.
+summary: Raises an exception to signal that something went wrong.
 signature: raise ExceptionType("message")
 related: [try, except, assert, from]
 status: draft
 ---
-`raise` stops normal execution and sends an exception up the call stack until something catches it (or the program crashes with a traceback).
+`raise` stops the code and sends an exception up the call stack until something catches it. If nothing does, the program crashes with a traceback.
 
 ```python
 def set_age(age):
@@ -40,7 +40,7 @@ Or make your own: `class InsufficientFunds(Exception): pass`.
 
 ## Re-raising
 
-A bare `raise` inside `except` re-raises the current exception, after doing something with it, like logging.
+A bare `raise` inside `except` raises the current exception again. Use it after doing something with the error, like logging it.
 
 ```python
 try:
@@ -60,4 +60,4 @@ still raised: division by zero
 
 ## `raise ... from`
 
-`raise NewError(...) from err` keeps the original error attached as the cause, so the traceback tells the full story. See [[from]].
+`raise NewError(...) from err` keeps the original error attached as the cause, so the traceback shows both. See [[from]].

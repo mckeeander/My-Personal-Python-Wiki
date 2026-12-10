@@ -6,7 +6,7 @@ since: 3.12
 related: [type(), class]
 status: draft
 ---
-Since Python 3.12, `type` at the start of a line creates a **type alias**: a name for a type hint, so long hints don't have to be repeated.
+Since Python 3.12, `type` at the start of a line creates a **type alias**: a name for a type hint, so you don't have to repeat long hints.
 
 ```python
 type Point = tuple[float, float]
@@ -24,11 +24,11 @@ print(Point.__value__)
 tuple[float, float]
 ```
 
-Type hints like these don't change how the code runs; they document intent and let tools such as editors and type checkers catch mistakes.
+Type hints like these don't change how the code runs. They document what you meant, and tools like editors and type checkers use them to catch mistakes.
 
 ## Generic aliases
 
-Square brackets after the name declare type parameters.
+Square brackets after the name declare type parameters:
 
 ```python
 type Pair[T] = tuple[T, T]

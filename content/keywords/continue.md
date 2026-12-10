@@ -5,7 +5,7 @@ signature: continue
 related: [break, for, while, pass]
 status: draft
 ---
-`continue` abandons the current iteration and goes straight back to the top of the loop for the next item.
+`continue` stops the current iteration and goes straight back to the top of the loop for the next item.
 
 ```python
 for n in range(6):
@@ -22,7 +22,7 @@ for n in range(6):
 
 ## Skipping bad data
 
-It keeps the "happy path" from being buried in nested `if`s.
+It keeps the main code from being buried in nested `if`s.
 
 ```python
 lines = ["10", "", "# comment", "25"]
@@ -48,7 +48,7 @@ print(total)
 
 ## Gotcha: `while` loops
 
-In a `while` loop, make sure whatever moves the loop forward happens **before** `continue`, or you'll loop forever.
+In a `while` loop, make sure whatever moves the loop forward happens **before** `continue`. Otherwise you'll loop forever.
 
 ```python
 i = 0

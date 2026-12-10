@@ -6,7 +6,7 @@ since: 3.5
 related: [await, def, aiter(), anext()]
 status: draft
 ---
-`async def` creates a *coroutine function*. Calling it doesn't run the body; it returns a coroutine object that an event loop (like `asyncio`) runs. Inside, [[await]] marks the points where it can pause while waiting, for example for a network reply, letting other coroutines run meanwhile.
+`async def` creates a *coroutine function*. Calling it doesn't run the body. It returns a coroutine object, which an event loop (like `asyncio`) runs. Inside, [[await]] marks where it can pause while it waits, for example for a network reply. Other coroutines run in the meantime.
 
 ```python
 import asyncio
@@ -29,7 +29,7 @@ tea
 
 ## Doing things at the same time
 
-The payoff: while one task waits, another runs.
+The benefit is that while one task waits, another runs:
 
 ```python
 import asyncio
@@ -49,7 +49,7 @@ fast done
 slow done
 ```
 
-Both waits overlap, so this takes about 0.2 seconds, not 0.3.
+The two waits overlap, so this takes about 0.2 seconds, not 0.3.
 
 ## `async for` and `async with`
 
@@ -68,6 +68,6 @@ print(type(hello()).__name__)
 coroutine
 ```
 
-Calling it just made a coroutine object (Python also warns that it was never awaited).
+Calling it only made a coroutine object. Python also warns that it was never awaited.
 
-> **Note:** async is an advanced topic. It makes sense once functions, generators and `with` feel comfortable.
+> **Note:** async is an advanced topic. It makes more sense once functions, generators and `with` feel comfortable.

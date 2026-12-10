@@ -1,11 +1,11 @@
 ---
 title: with
-summary: Sets something up, runs a block, and guarantees the clean-up happens, even after an error.
+summary: Sets something up, runs a block, and makes sure the clean-up happens, even after an error.
 signature: with expression as name:
 related: [open(), try, finally, as]
 status: draft
 ---
-`with` works with *context managers*: objects that know how to set something up and tear it down. The classic example is a file, which `with` closes for you when the block ends, no matter how it ends.
+`with` works with *context managers*: objects that know how to set something up and clean it up. The common example is a file. `with` closes it when the block ends, however it ends.
 
 ```python
 with open("log.txt", "w", encoding="utf-8") as f:
@@ -21,7 +21,7 @@ after: True
 
 ## Why not just call `close()`?
 
-If an error happens before your `close()` line, it never runs. `with` is like a `try`/`finally` written for you.
+If an error happens before your `close()` line, `close()` never runs. `with` is like a `try`/`finally` written for you.
 
 ```python
 try:

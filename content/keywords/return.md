@@ -5,7 +5,7 @@ signature: return value
 related: [def, yield, None]
 status: draft
 ---
-`return` does two things: it stops the function immediately, and it hands a value back to the caller.
+`return` does two things: it stops the function right away, and it gives a value back to the caller.
 
 ```python
 def double(n):
@@ -39,7 +39,7 @@ print(low, high, avg)
 
 ## Returning early
 
-Code after `return` doesn't run, which makes early exits a clean way to handle special cases.
+Code after `return` doesn't run, so returning early is a clean way to handle special cases.
 
 ```python
 def describe(n):
@@ -58,4 +58,4 @@ negative zero positive
 
 ## `return` vs `print`
 
-`print` shows a value on screen; `return` gives it to the program. A function that only prints can't have its result stored or used in further calculations. No `return` at all means the function returns [[None]].
+`print` shows a value on the screen. `return` gives it to the program. When a function only prints, you can't store its result or use it in more calculations. With no `return` at all, the function returns [[None]].

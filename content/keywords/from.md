@@ -5,7 +5,7 @@ signature: from module import name
 related: [import, as, raise, yield]
 status: draft
 ---
-`from` mostly appears in imports, where it lets you bring specific names straight into your code.
+`from` is mostly used in imports, where it brings specific names straight into your code.
 
 ```python
 from math import pi, sqrt
@@ -18,7 +18,7 @@ print(sqrt(16))
 4.0
 ```
 
-Compare `import math`, after which you'd write `math.pi` and `math.sqrt`.
+With `import math` instead, you'd write `math.pi` and `math.sqrt`.
 
 ## Which style?
 

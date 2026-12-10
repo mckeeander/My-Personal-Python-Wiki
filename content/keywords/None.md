@@ -1,10 +1,10 @@
 ---
 title: None
-summary: Python's "no value here" marker, the only value of the type NoneType.
+summary: Python's "no value here" marker. It's the only value of the type NoneType.
 related: [is, NoneType, True, False]
 status: draft
 ---
-`None` means "nothing" or "not set yet". It's what a function returns when it doesn't return anything else, and a common default for optional arguments.
+`None` means "nothing" or "not set yet". A function returns it when it doesn't return anything else. It's also a common default for optional arguments.
 
 ```python
 def greet(name):
@@ -21,7 +21,7 @@ None
 
 ## Check for it with `is`
 
-There's only ever one `None` object, so compare with `is`, not `==`. It's faster, and it can't be fooled by objects that redefine `==`.
+There's only ever one `None` object, so compare with `is`, not `==`. It's faster, and objects that redefine `==` can't fool it.
 
 ```python
 value = None
@@ -55,7 +55,7 @@ print(add_item("fig"))
 ['fig']
 ```
 
-Using `basket=[]` as the default instead would share **one** list between every call, a classic bug. `None` plus a check avoids it.
+If you used `basket=[]` as the default instead, every call would share **one** list. This is a common bug. `None` plus a check avoids it.
 
 ## Gotcha: `None` isn't `0` or `""`
 

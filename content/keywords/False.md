@@ -4,7 +4,7 @@ summary: The boolean value for "no". It's also equal to the integer 0.
 related: [True, None, bool(), not]
 status: draft
 ---
-`False` is the other boolean value. Failed comparisons produce it, and it's one of Python's falsy values, alongside `None`, `0` and empty containers.
+`False` is the other boolean value. Comparisons that fail produce it. It's one of Python's falsy values, along with `None`, `0` and empty containers.
 
 ```python
 print(2 > 3)
@@ -20,7 +20,7 @@ True
 
 ## `False` vs falsy
 
-Plenty of values *act* false in an `if` without being `False`. Only `False` itself `is False`.
+Many values *act* false in an `if` without being `False`. Only `False` itself `is False`.
 
 ```python
 for value in [False, 0, "", None]:
@@ -36,4 +36,4 @@ None False False
 
 ## Gotcha: functions that return `False` or `0`
 
-When `0` is a valid answer, `if not result:` can't tell it apart from a failure. Return `None` for "no answer" and check `if result is None:`.
+When `0` is a valid answer, `if not result:` can't tell it apart from a failure. Return `None` for "no answer" and check `if result is None:` instead.

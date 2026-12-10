@@ -5,7 +5,7 @@ signature: assert condition, message
 related: [raise, try, if]
 status: draft
 ---
-`assert` states something you believe must be true at that point. If it's false, Python raises `AssertionError` with your optional message. It's a quick way to catch bugs early.
+`assert` states something you believe must be true at that point. If it's false, Python raises `AssertionError` with your message, if you gave one. It's a quick way to catch bugs early.
 
 ```python
 def average(nums):
@@ -43,8 +43,8 @@ all tests passed
 
 ## Gotcha: asserts can be switched off
 
-Running Python with `-O` (optimise) removes every `assert`, and the built-in constant `__debug__` becomes `False`. So never use `assert` to check user input or anything that must always be enforced; use `if` and `raise` for that.
+Running Python with `-O` (optimise) removes every `assert`, and the built-in constant `__debug__` becomes `False`. So never use `assert` to check user input or anything that must always be checked. Use `if` and `raise` for that.
 
 ## Gotcha: no parentheses
 
-`assert (x > 0, "message")` is a tuple, and a non-empty tuple is always truthy, so it never fails. Python even warns you about it.
+`assert (x > 0, "message")` is a tuple. A non-empty tuple is always truthy, so it never fails. Python even warns you about it.

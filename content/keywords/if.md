@@ -6,7 +6,7 @@ aliases: [if statement]
 related: [elif, else, match, bool(), truthiness]
 status: draft
 ---
-`if` checks a condition. If it is true, the indented block runs. Add `elif` ("else if") for more checks and `else` for everything that's left. Python checks them top to bottom and runs **only the first** branch that matches.
+`if` checks a condition. If it's true, the indented block runs. Add `elif` ("else if") for more checks and `else` for everything that's left. Python checks them from top to bottom and runs **only the first** branch that matches.
 
 ```python
 score = 72

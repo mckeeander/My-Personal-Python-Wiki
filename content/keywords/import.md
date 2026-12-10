@@ -5,7 +5,7 @@ signature: import module
 related: [from, as, __import__()]
 status: draft
 ---
-A module is a file of Python code. `import` runs it (once) and gives you a name to reach everything inside it.
+A module is a file of Python code. `import` runs it (once) and gives you a name to use everything inside it.
 
 ```python
 import math
@@ -47,11 +47,11 @@ print(Counter("hello")["l"])
 
 ## Modules run once
 
-Importing the same module again reuses it; its top-level code doesn't run a second time.
+Importing the same module again reuses it. Its top-level code doesn't run a second time.
 
 ## Gotcha: naming your file after a module
 
-If you save your script as `random.py`, then `import random` imports *your file* instead of the standard library, and things break mysteriously. Avoid naming files after modules you use.
+If you save your script as `random.py`, `import random` imports *your file* instead of the standard library, and things break in confusing ways. Don't name your files after modules you use.
 
 ```python
 import missing_module_xyz
